@@ -1,3 +1,8 @@
+import { createBrowserRouter, RouterProvider } from 'react-router';
+import { routes } from './routes';
+
+const router = createBrowserRouter(routes);
+
 export function App() {
-  return <main className="p-8 text-3xl font-bold">TypingSpace</main>;
+  return <RouterProvider router={router} />;
 }
