@@ -1,0 +1,114 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, screen } from '@testing-library/react';
+import { renderApp } from '../../test/renderApp';
+import { useSettings } from '../../store/settings';
+
+function typingArea() {
+  return screen.getByRole('textbox', { name: /typing area/i });
+}
+
+function targetText(): string {
+  const id = typingArea().getAttribute('aria-describedby') ?? '';
+  return document.getElementById(id)?.textContent ?? '';
+}
+
+/** Press keys one by one, `stepMs` apart. */
+function press(chars: string, stepMs = 200) {
+  for (const key of chars) {
+    act(() => {
+      vi.advanceTimersByTime(stepMs);
+    });
+    fireEvent.keyDown(typingArea(), { key, code: key === ' ' ? 'Space' : `Key${key}` });
+  }
+}
+
+function wait(ms: number) {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+}
+
+describe('Speed Test page', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    useSettings.setState({ uiLang: 'en', typingLang: 'en', muted: false });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('runs a 15 second test and shows the result', () => {
+    renderApp('/test');
+    fireEvent.click(screen.getByRole('button', { name: '15 seconds' }));
+    expect(screen.getByText(/start typing to begin/i)).toBeInTheDocument();
+
+    const text = targetText();
+    press(text.slice(0, 20)); // 20 correct characters, 200 ms apart
+    press('#'); // one mistake
+    wait(15_000);
+
+    expect(screen.getByRole('heading', { name: /well done/i })).toHaveFocus();
+    // The test lasts the full 15 s: (20 / 5) / 0.25 min = 16 WPM.
+    expect(screen.getByText('16')).toBeInTheDocument();
+    expect(screen.getByText('20 of 21 letters right')).toBeInTheDocument();
+    expect(screen.getByText('Time: 15 seconds')).toBeInTheDocument();
+    expect(screen.getByText(/keys to practise/i)).toBeInTheDocument();
+  });
+
+  it('pauses when the window loses focus; the next key resumes without typing', () => {
+    renderApp('/test');
+    const text = targetText();
+    press(text.slice(0, 3));
+    fireEvent.blur(window);
+    expect(screen.getByText('Paused')).toBeInTheDocument();
+    expect(screen.getByText(/press any key to restart/i)).toBeInTheDocument();
+
+    const timeLeft = () => screen.getByText('Time left').nextElementSibling?.textContent;
+    const before = timeLeft();
+    wait(10_000);
+    expect(timeLeft()).toBe(before); // the clock is stopped
+
+    fireEvent.keyDown(typingArea(), { key: 'z', code: 'KeyZ' });
+    expect(screen.queryByText('Paused')).not.toBeInTheDocument();
+    // The resume key was not typed: typing the next correct letter still works.
+    press(text.slice(3, 4));
+    wait(30_000);
+    expect(screen.getByText('4 of 4 letters right')).toBeInTheDocument();
+  });
+
+  it('does not pause before the first key', () => {
+    renderApp('/test');
+    fireEvent.blur(window);
+    expect(screen.queryByText('Paused')).not.toBeInTheDocument();
+  });
+
+  it('blocks paste with a friendly message', () => {
+    renderApp('/test');
+    fireEvent.paste(typingArea());
+    expect(screen.getByRole('status')).toHaveTextContent(/pasting is turned off/i);
+    wait(3500);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('Enter on the result starts a new test (after a short grace period)', () => {
+    renderApp('/test');
+    fireEvent.click(screen.getByRole('button', { name: '15 seconds' }));
+    press(targetText().slice(0, 2));
+    wait(15_000);
+    fireEvent.keyDown(window, { key: 'Enter' }); // too soon: ignored
+    expect(screen.getByRole('heading', { name: /well done/i })).toBeInTheDocument();
+    wait(1000);
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(screen.queryByRole('heading', { name: /well done/i })).not.toBeInTheDocument();
+    expect(typingArea()).toBeInTheDocument();
+  });
+
+  it('shows a friendly notice when the typing language is Khmer', () => {
+    useSettings.setState({ typingLang: 'km' });
+    renderApp('/test');
+    expect(screen.getByText(/khmer test is coming soon/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /type in english/i }));
+    expect(useSettings.getState().typingLang).toBe('en');
+    expect(typingArea()).toBeInTheDocument();
+  });
+});

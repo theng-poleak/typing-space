@@ -1,0 +1,29 @@
+{
+  "_note": "TEMPORARY Phase 1 sentence pool for the English Speed Test. Moves into content/sentences/en.json with the Phase 3 content schema.",
+  "sentences": [
+    "The cat sat in the sun.",
+    "I like to read books at night.",
+    "We can play ball in the park.",
+    "My dog runs fast and jumps high.",
+    "The sky is blue and the grass is green.",
+    "She has a red kite with a long tail.",
+    "Fish swim in the cool river.",
+    "We eat rice and soup for lunch.",
+    "The bird sings a happy song.",
+    "Please close the door when you go out.",
+    "He drew a big tree with ten apples.",
+    "It is fun to ride a bike with friends.",
+    "The moon is bright tonight.",
+    "Mom made a cake for my birthday.",
+    "Bees make sweet honey.",
+    "I put my shoes by the door.",
+    "The train goes up the hill.",
+    "We saw a frog jump into the pond.",
+    "Rain makes the flowers grow.",
+    "My best friend lives next door.",
+    "Turtles walk slowly but they never stop.",
+    "The baby duck follows its mother.",
+    "I can count to one hundred.",
+    "Our class planted beans in a jar."
+  ]
+}

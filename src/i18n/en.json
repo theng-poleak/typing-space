@@ -62,7 +62,7 @@
   "result.title": "Well done!",
   "result.wpm": "Words per minute",
   "result.accuracy": "Accuracy",
-  "result.firstTry": "Right first time: {n}%",
+  "result.firstTry": "Right first time: {n}",
   "result.letters": "{correct} of {typed} letters right",
   "result.fixed": "You fixed {n} mistakes",
   "result.time": "Time: {n} seconds",

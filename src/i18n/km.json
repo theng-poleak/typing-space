@@ -53,7 +53,7 @@
   "result.title": "[placeholder] Well done!",
   "result.wpm": "[placeholder] Words per minute",
   "result.accuracy": "[placeholder] Accuracy",
-  "result.firstTry": "[placeholder] Right first time: {n}%",
+  "result.firstTry": "[placeholder] Right first time: {n}",
   "result.letters": "[placeholder] {correct} of {typed} letters right",
   "result.fixed": "[placeholder] You fixed {n} mistakes",
   "result.time": "[placeholder] Time: {n} seconds",
