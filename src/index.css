@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import '@fontsource/lexend/400.css';
+@import '@fontsource/lexend/600.css';
+@import '@fontsource/lexend/700.css';
+
+/* Bright but calm palette. Text colours meet WCAG AA on their backgrounds. */
+@theme {
+  --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fffdf7;
+  --color-ink: #1f2a37;
+  --color-ink-soft: #4b5563;
+  --color-sea-50: #ecfdf9;
+  --color-sea-100: #ccf7ee;
+  --color-sea-500: #0ea5a4;
+  --color-sea-700: #0b6e6d;
+  --color-sun-100: #fff4c7;
+  --color-sun-400: #fbbf24;
+  --color-sun-700: #92600a;
+  --color-berry-100: #fde7ef;
+  --color-berry-600: #be185d;
+  --color-sky-100: #e0f2fe;
+  --color-sky-700: #0369a1;
+  --color-good: #15803d;
+  --color-oops: #c2410c;
+  --color-oops-bg: #ffedd5;
+
+  --animate-shake: shake 0.3s ease-in-out;
+  --animate-caret: caret 1s steps(1) infinite;
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-3px);
+    }
+    75% {
+      transform: translateX(3px);
+    }
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Always-visible, high-contrast focus ring for keyboard users. */
+  :focus-visible {
+    outline: 4px solid var(--color-sky-700);
+    outline-offset: 3px;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
