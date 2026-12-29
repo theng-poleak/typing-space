@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Keyboard, Moon, Palette, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useT } from '../i18n/useT';
+import { playSound } from '../lib/sound';
 import { useSettings } from '../store/settings';
 import { storage } from '../store/storage';
 import { Segmented } from '../components/ui/Segmented';
@@ -55,7 +56,10 @@ export function SettingsPage() {
               { value: 'on', label: t('settings.on'), icon: Volume2 },
             ]}
             onChange={(v) => {
-              if ((v === 'off') !== muted) toggleMuted();
+              if ((v === 'off') !== muted) {
+                toggleMuted();
+                if (v === 'on') playSound('on', false);
+              }
             }}
           />
         </Row>
