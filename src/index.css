@@ -111,3 +111,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Unlayered, so it wins over the underline-offset utility. Khmer subscripts hang below
+   the baseline: put the typing underlines under them. */
+[lang='km'] .typing-mark {
+  text-underline-offset: 0.6em;
+}

@@ -10,6 +10,8 @@ interface TypingTextProps {
   lang: 'en' | 'km';
   /** Khmer: target indices where a line may break (from U+200B in the source text). */
   breaks?: ReadonlySet<number> | undefined;
+  /** Smaller text when the on-screen keyboard is shown, so both fit on one screen. */
+  compact?: boolean;
 }
 
 /**
@@ -20,9 +22,11 @@ interface TypingTextProps {
 const STATE_CLASS: Record<ClusterState, string> = {
   pending: 'text-muted',
   correct: 'text-text',
-  incorrect: 'text-error underline decoration-error decoration-2 underline-offset-[6px]',
+  incorrect:
+    'typing-mark text-error underline decoration-error decoration-2 underline-offset-[6px]',
   current: 'rounded-[4px] bg-primary text-on-primary',
-  progress: 'text-text underline decoration-primary decoration-4 underline-offset-[6px]',
+  progress:
+    'typing-mark text-text underline decoration-primary decoration-4 underline-offset-[6px]',
 };
 /** A wrong space is shown as a middle dot so the mistake can be seen. */
 const WRONG_SPACE = '\u00B7';
@@ -70,7 +74,14 @@ const WordMemo = memo(WordView, (prev, next) => {
 });
 
 /** The practice text. Shows three lines and keeps the cursor's line in view. */
-export function TypingText({ target, status, position, lang, breaks }: TypingTextProps) {
+export function TypingText({
+  target,
+  status,
+  position,
+  lang,
+  breaks,
+  compact = false,
+}: TypingTextProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const words = useMemo(() => splitWords(segmentClusters(target), breaks), [target, breaks]);
 
@@ -87,7 +98,7 @@ export function TypingText({ target, status, position, lang, breaks }: TypingTex
       ref={boxRef}
       lang={lang}
       data-testid="typing-text"
-      className={`relative mx-auto h-[5.6em] max-w-[var(--typing-max)] overflow-hidden text-28 font-medium md:text-36 ${font}`}
+      className={`relative mx-auto h-[5.6em] max-w-[var(--typing-max)] overflow-hidden text-28 font-medium ${compact ? '' : 'md:text-36'} ${font}`}
     >
       {words.map((word) => (
         <WordMemo key={word.start} word={word} status={status} position={position} />

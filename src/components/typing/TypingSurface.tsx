@@ -44,7 +44,7 @@ export function TypingSurface({
         e.preventDefault();
         ref.current?.focus();
       }}
-      className={`relative cursor-text rounded-card border-2 bg-surface px-6 py-8 transition-colors duration-[var(--motion-fast)] ${
+      className={`relative cursor-text rounded-card border-2 bg-surface px-6 py-5 transition-colors duration-[var(--motion-fast)] ${
         focused ? 'border-link' : 'border-border'
       } ${className}`}
     >

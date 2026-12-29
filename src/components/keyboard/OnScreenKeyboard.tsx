@@ -123,7 +123,11 @@ function NextKeyCaption({ lang, hint }: { lang: KbLang; hint: KeyHint | null }) 
  * primary; a wrong key gets an error border and a small ×. Nothing moves or animates.
  * Screen readers get the next key as one sentence instead of 60 keys.
  */
-export function OnScreenKeyboard({ lang, hint, wrongCode }: OnScreenKeyboardProps) {
+export const OnScreenKeyboard = memo(function OnScreenKeyboard({
+  lang,
+  hint,
+  wrongCode,
+}: OnScreenKeyboardProps) {
   const t = useT();
   const nextCodes = new Set<string>();
   if (hint) {
@@ -154,4 +158,4 @@ export function OnScreenKeyboard({ lang, hint, wrongCode }: OnScreenKeyboardProp
       <NextKeyCaption lang={lang} hint={hint} />
     </section>
   );
-}
+});

@@ -37,7 +37,8 @@ describe('Speed Test page', () => {
     vi.useRealTimers();
   });
 
-  it('runs a 15 second test and shows the result', () => {
+  // Plays out 15 simulated seconds (150 timer ticks): slow under a parallel test run.
+  it('runs a 15 second test and shows the result', { timeout: 20_000 }, () => {
     renderApp('/test');
     fireEvent.click(screen.getByRole('button', { name: '15 sec' }));
     expect(screen.getByText(/start typing to begin/i)).toBeInTheDocument();

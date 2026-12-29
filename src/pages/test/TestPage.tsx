@@ -13,9 +13,9 @@ export function TestPage() {
   const [duration, setDuration] = useState<Duration>(30);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="display text-64">{t('test.title')}</h1>
+        <h1 className="display text-40 md:text-64">{t('test.title')}</h1>
         <div className="flex flex-wrap items-end gap-4">
           {typingLang === 'km' && <KhmerInputSwitch />}
           <DurationPicker value={duration} onChange={setDuration} />

@@ -68,6 +68,7 @@ export function SpeedTestRunner(options: SpeedTestOptions) {
             position={state.position}
             lang={lang}
             breaks={test.breaks}
+            compact={showKeyboard && !test.touch}
           />
         </TypingSurface>
         {phase === 'paused' && (

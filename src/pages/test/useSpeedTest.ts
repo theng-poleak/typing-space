@@ -180,7 +180,11 @@ export function useSpeedTest(options: SpeedTestOptions) {
     () => (lang === 'km' ? zwspBreakPoints(run.raw) : undefined),
     [lang, run.raw],
   );
-  const hint = nextKeyHint(state.target, state.position, REVERSE[lang]);
+  // Memoised so the keyboard (a memo component) skips the 10-per-second timer ticks.
+  const hint = useMemo(
+    () => nextKeyHint(state.target, state.position, REVERSE[lang]),
+    [state.target, state.position, lang],
+  );
   const last = state.log[state.log.length - 1];
   const wrongCode =
     last && !last.ok && last.input !== BACKSPACE
