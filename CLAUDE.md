@@ -77,6 +77,7 @@ npm run typecheck
 npm run format         # Prettier
 npm run i18n:review    # regenerate docs/km-ui-review.md
 npm run layouts:nida   # regenerate src/layouts/khmer-nida.json from scripts/data (XKB)
+npm run content:check  # validate lessons/words/sentences against the keys taught so far
 ```
 
 `lint`, `test` and `build` must all pass before every commit. Do not push or deploy unless

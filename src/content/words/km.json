@@ -1,0 +1,21 @@
+{
+  "_note": "Khmer words, written by the owner. \"level\" = index of the first lesson after which every key in the word is taught (npm run content:check verifies it).",
+  "lang": "km",
+  "items": [
+    {
+      "text": "[KHMER TEXT: word 1]",
+      "level": 0,
+      "placeholder": true
+    },
+    {
+      "text": "[KHMER TEXT: word 2]",
+      "level": 0,
+      "placeholder": true
+    },
+    {
+      "text": "[KHMER TEXT: word 3]",
+      "level": 0,
+      "placeholder": true
+    }
+  ]
+}

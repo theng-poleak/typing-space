@@ -1,0 +1,194 @@
+{
+  "_note": "Edit freely; npm run content:check validates every line against the keys taught so far.",
+  "lang": "en",
+  "lessons": [
+    {
+      "id": "home-f-j",
+      "newKeys": ["KeyF", "KeyJ"],
+      "lines": [
+        "fff jjj fff jjj fj jf fj jf",
+        "jfj fjj fff fff jjf fjf jfj fjj fff",
+        "ff jj jj jj fj jf ff jf fj",
+        "jj fj jf fj ff jj ff jj ff",
+        "ff jj fj ff fj jf jf fj ff"
+      ]
+    },
+    {
+      "id": "home-d-k",
+      "newKeys": ["KeyD", "KeyK"],
+      "lines": [
+        "ddd kkk ddd kkk dk kd dk kd",
+        "dkd dkd dfd ddk dfk kkk djk kdd kfd",
+        "dd kk kd dk kk kf df dj dj",
+        "kj kj kd df df kk kj kj df",
+        "kj dd kj dk kf dk kd df kj"
+      ]
+    },
+    {
+      "id": "home-s-l",
+      "newKeys": ["KeyS", "KeyL"],
+      "lines": [
+        "sss lll sss lll sl ls sl ls",
+        "ljs sjl lls lfl sfl skl lks sds lfl",
+        "sf lf sl sj sd sf sk sk ll",
+        "sl ll ll ll lk lj sf ss ls",
+        "sf lj ls ls sd ls lf lf sd"
+      ]
+    },
+    {
+      "id": "home-a-semicolon",
+      "newKeys": ["KeyA", "Semicolon"],
+      "lines": [
+        "aaa ;;; aaa ;;; a; ;a a; ;a",
+        "ala ;l; ;da al; ;f; ;da ala ;k; af;",
+        "fad a as as all a ads all lad salad",
+        "ad lads salad fall salad salad a",
+        "lads ad lads all flask sad ads all"
+      ]
+    },
+    {
+      "id": "home-g-h",
+      "newKeys": ["KeyG", "KeyH"],
+      "lines": [
+        "ggg hhh ggg hhh gh hg gh hg",
+        "hdg hhh gdg glh gjg gjg hkg hlh hsg",
+        "jag gas gas hash has dash gas gal",
+        "hall lag shall lag sag flag dash",
+        "dash all gas lag gas sad flag lag"
+      ]
+    },
+    {
+      "id": "top-e-i",
+      "newKeys": ["KeyE", "KeyI"],
+      "lines": [
+        "eee iii eee iii ei ie ei ie",
+        "eei ise ele iki ise efe iji eke eli",
+        "dig egg leaf dig file idle life egg",
+        "isle sell she kid dish isle sled",
+        "slash leg glad side idle had shell"
+      ]
+    },
+    {
+      "id": "top-r-u",
+      "newKeys": ["KeyR", "KeyU"],
+      "lines": [
+        "rrr uuu rrr uuu ru ur ru ur",
+        "usu uur uru reu ufr rer uju rgu ulu",
+        "deer sure hard fire sure surf rug",
+        "sir rug free huge hard deer dull rug",
+        "ski hid hair eggs drag drag kid hash"
+      ]
+    },
+    {
+      "id": "top-t-y",
+      "newKeys": ["KeyT", "KeyY"],
+      "lines": [
+        "ttt yyy ttt yyy ty yt ty yt",
+        "tty tgt yyy yfy yft thy tut tly tut",
+        "state fit fit state star tag jet yes",
+        "tug tiger start just street tug lift",
+        "seed eat gift rug fall lake let this"
+      ]
+    },
+    {
+      "id": "top-w-o",
+      "newKeys": ["KeyW", "KeyO"],
+      "lines": [
+        "www ooo www ooo wo ow wo ow",
+        "oaw wtw wfo wgo wgw otw oho odo ooo",
+        "good story what wide dog door owl",
+        "hot tooth will hot west fool gold",
+        "is isle lads feet dish rule art file"
+      ]
+    },
+    {
+      "id": "top-q-p",
+      "newKeys": ["KeyQ", "KeyP"],
+      "lines": [
+        "qqq ppp qqq ppp qp pq qp pq",
+        "qqq qsp peq qlq qjq qkp psq qfp qyp",
+        "pop hop sleep please quit pet tap",
+        "stop up quest stop quiet ship puppy",
+        "had play dolls work fad play tree"
+      ]
+    },
+    {
+      "id": "bottom-v-m",
+      "newKeys": ["KeyV", "KeyM"],
+      "lines": [
+        "vvv mmm vvv mmm vm mv vm mv",
+        "vev vum mlm vtv vmv mtm vtv muv vuv",
+        "mat meat live milk view vase my mud",
+        "mat my miss view mom have vote meat",
+        "mom easy shall state free sort milk"
+      ]
+    },
+    {
+      "id": "bottom-c-n",
+      "newKeys": ["KeyC", "KeyN"],
+      "lines": [
+        "ccc nnn ccc nnn cn nc cn nc",
+        "nnc cnn njn cnn cqn cyc nln nnn ckn",
+        "come sing one ten king no song nine",
+        "money ant face can queen spoon king",
+        "my hike no move money jag road a"
+      ]
+    },
+    {
+      "id": "bottom-b-comma",
+      "newKeys": ["KeyB", "Comma"],
+      "lines": [
+        "bbb ,,, bbb ,,, b, ,b b, ,b",
+        "brb brb bfb bh, ,t, ,mb bmb bj, ,sb",
+        "bike but ball bed brown bell brown",
+        "bird ball bag bat bus bubble bird",
+        "dig who red ring tool seed kitty"
+      ]
+    },
+    {
+      "id": "bottom-x-period",
+      "newKeys": ["KeyX", "Period"],
+      "lines": [
+        "xxx ... xxx ... x. .x x. .x",
+        ".f. .ox xg. .sx xv. xhx .px xa. xl.",
+        "wax fix ax fox taxi box taxi ax ax",
+        "fox fox box mix wax taxi fix wax box",
+        "noon pea live snow song ads pea doll"
+      ]
+    },
+    {
+      "id": "bottom-z-slash",
+      "newKeys": ["KeyZ", "Slash"],
+      "lines": [
+        "zzz /// zzz /// z/ /z z/ /z",
+        "ztz zuz /hz zh/ zbz /sz zdz /iz zo/",
+        "zebra buzz pizza puzzle zip puzzle",
+        "puzzle puzzle zebra pizza pizza zoo",
+        "skid box net toad seal cut dial"
+      ]
+    },
+    {
+      "id": "shift-capitals",
+      "newKeys": ["ShiftLeft", "ShiftRight", "Quote"],
+      "shift": true,
+      "lines": [
+        "West Joke Bed Shop Map Quiet Joke",
+        "Step Pop Kitty Fur Else Green Nut",
+        "\"Yes,\" said Sam. \"Let's go.\"",
+        "We wash our hands before we eat.",
+        "Look at the screen, not at your hands."
+      ]
+    },
+    {
+      "id": "sentences",
+      "newKeys": [],
+      "lines": [
+        "The yellow bus stops at our school.",
+        "Fish swim in the cool river.",
+        "Dad reads us a story at bedtime.",
+        "The moon is bright tonight.",
+        "A little seed can grow into a big tree."
+      ]
+    }
+  ]
+}

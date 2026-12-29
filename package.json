@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "i18n:review": "node scripts/km-review.mjs",
-    "layouts:nida": "node scripts/build-nida.mjs"
+    "layouts:nida": "node scripts/build-nida.mjs",
+    "content:check": "node scripts/content-check.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^6.0.1",

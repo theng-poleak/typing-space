@@ -1,0 +1,31 @@
+{
+  "_note": "Khmer sentences (lessons, placement check, Speed Test). Written by the TypingSpace owner only. Separate words with U+200B (zero-width space) so lines can break between words; it never has to be typed.",
+  "lang": "km",
+  "items": [
+    {
+      "text": "[KHMER TEXT: speed test sentence 1]",
+      "level": 16,
+      "placeholder": true
+    },
+    {
+      "text": "[KHMER TEXT: speed test sentence 2]",
+      "level": 16,
+      "placeholder": true
+    },
+    {
+      "text": "[KHMER TEXT: speed test sentence 3]",
+      "level": 16,
+      "placeholder": true
+    },
+    {
+      "text": "[KHMER TEXT: speed test sentence 4]",
+      "level": 16,
+      "placeholder": true
+    },
+    {
+      "text": "[KHMER TEXT: speed test sentence 5]",
+      "level": 16,
+      "placeholder": true
+    }
+  ]
+}

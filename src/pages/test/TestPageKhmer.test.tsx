@@ -5,8 +5,8 @@ import { useSettings } from '../../store/settings';
 
 // Test fixture only (not practice content): short Khmer strings that cover a coeng stack,
 // a left-drawn vowel, a visible space and a U+200B word break.
-vi.mock('../../content/speedtest/km.json', () => ({
-  default: { placeholder: true, sentences: ['ក្រ\u200Bកេ ក'] },
+vi.mock('../../content/sentences/km.json', () => ({
+  default: { lang: 'km', items: [{ text: 'ក្រ\u200Bកេ ក', level: 16 }] },
 }));
 
 function typingArea() {
@@ -36,11 +36,11 @@ describe('Khmer Speed Test', () => {
     vi.useRealTimers();
   });
 
-  it('shows the Khmer keys switch, the NiDA note and the placeholder notice', () => {
+  it('shows the Khmer keys switch and the NiDA note (no placeholder notice for real text)', () => {
     renderApp('/test');
     expect(screen.getByRole('group', { name: 'Khmer keys' })).toBeInTheDocument();
     expect(screen.getByText(/Shift \+ Space for a real space/)).toBeInTheDocument();
-    expect(screen.getByText(/placeholder sentences/)).toBeInTheDocument();
+    expect(screen.queryByText(/placeholder sentences/)).toBeNull();
   });
 
   it('shows the text as whole clusters and the next key on the keyboard', () => {

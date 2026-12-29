@@ -1,0 +1,1486 @@
+{
+  "_note": "\"level\" = index of the first lesson after which every key in the word is taught.",
+  "lang": "en",
+  "items": [
+    {
+      "text": "a",
+      "level": 3
+    },
+    {
+      "text": "ad",
+      "level": 3
+    },
+    {
+      "text": "add",
+      "level": 3
+    },
+    {
+      "text": "ads",
+      "level": 3
+    },
+    {
+      "text": "all",
+      "level": 3
+    },
+    {
+      "text": "as",
+      "level": 3
+    },
+    {
+      "text": "ask",
+      "level": 3
+    },
+    {
+      "text": "fad",
+      "level": 3
+    },
+    {
+      "text": "fall",
+      "level": 3
+    },
+    {
+      "text": "flask",
+      "level": 3
+    },
+    {
+      "text": "glad",
+      "level": 4
+    },
+    {
+      "text": "gal",
+      "level": 4
+    },
+    {
+      "text": "had",
+      "level": 4
+    },
+    {
+      "text": "has",
+      "level": 4
+    },
+    {
+      "text": "hall",
+      "level": 4
+    },
+    {
+      "text": "half",
+      "level": 4
+    },
+    {
+      "text": "lad",
+      "level": 3
+    },
+    {
+      "text": "lads",
+      "level": 3
+    },
+    {
+      "text": "lag",
+      "level": 4
+    },
+    {
+      "text": "lash",
+      "level": 4
+    },
+    {
+      "text": "sad",
+      "level": 3
+    },
+    {
+      "text": "salad",
+      "level": 3
+    },
+    {
+      "text": "sag",
+      "level": 4
+    },
+    {
+      "text": "shall",
+      "level": 4
+    },
+    {
+      "text": "slash",
+      "level": 4
+    },
+    {
+      "text": "dash",
+      "level": 4
+    },
+    {
+      "text": "flag",
+      "level": 4
+    },
+    {
+      "text": "gas",
+      "level": 4
+    },
+    {
+      "text": "hash",
+      "level": 4
+    },
+    {
+      "text": "jag",
+      "level": 4
+    },
+    {
+      "text": "age",
+      "level": 5
+    },
+    {
+      "text": "aide",
+      "level": 5
+    },
+    {
+      "text": "aisle",
+      "level": 5
+    },
+    {
+      "text": "dial",
+      "level": 5
+    },
+    {
+      "text": "die",
+      "level": 5
+    },
+    {
+      "text": "dig",
+      "level": 5
+    },
+    {
+      "text": "dish",
+      "level": 5
+    },
+    {
+      "text": "egg",
+      "level": 5
+    },
+    {
+      "text": "eggs",
+      "level": 5
+    },
+    {
+      "text": "else",
+      "level": 5
+    },
+    {
+      "text": "fed",
+      "level": 5
+    },
+    {
+      "text": "feel",
+      "level": 5
+    },
+    {
+      "text": "fig",
+      "level": 5
+    },
+    {
+      "text": "file",
+      "level": 5
+    },
+    {
+      "text": "fish",
+      "level": 5
+    },
+    {
+      "text": "flea",
+      "level": 5
+    },
+    {
+      "text": "flee",
+      "level": 5
+    },
+    {
+      "text": "gift",
+      "level": 7
+    },
+    {
+      "text": "hid",
+      "level": 5
+    },
+    {
+      "text": "hide",
+      "level": 5
+    },
+    {
+      "text": "hike",
+      "level": 5
+    },
+    {
+      "text": "ice",
+      "level": 11
+    },
+    {
+      "text": "idea",
+      "level": 5
+    },
+    {
+      "text": "idle",
+      "level": 5
+    },
+    {
+      "text": "if",
+      "level": 5
+    },
+    {
+      "text": "is",
+      "level": 5
+    },
+    {
+      "text": "isle",
+      "level": 5
+    },
+    {
+      "text": "jade",
+      "level": 5
+    },
+    {
+      "text": "jail",
+      "level": 5
+    },
+    {
+      "text": "keg",
+      "level": 5
+    },
+    {
+      "text": "kid",
+      "level": 5
+    },
+    {
+      "text": "kids",
+      "level": 5
+    },
+    {
+      "text": "kite",
+      "level": 7
+    },
+    {
+      "text": "lake",
+      "level": 5
+    },
+    {
+      "text": "leaf",
+      "level": 5
+    },
+    {
+      "text": "led",
+      "level": 5
+    },
+    {
+      "text": "leg",
+      "level": 5
+    },
+    {
+      "text": "lid",
+      "level": 5
+    },
+    {
+      "text": "life",
+      "level": 5
+    },
+    {
+      "text": "like",
+      "level": 5
+    },
+    {
+      "text": "lime",
+      "level": 10
+    },
+    {
+      "text": "side",
+      "level": 5
+    },
+    {
+      "text": "sigh",
+      "level": 5
+    },
+    {
+      "text": "sled",
+      "level": 5
+    },
+    {
+      "text": "slide",
+      "level": 5
+    },
+    {
+      "text": "ski",
+      "level": 5
+    },
+    {
+      "text": "sea",
+      "level": 5
+    },
+    {
+      "text": "seal",
+      "level": 5
+    },
+    {
+      "text": "see",
+      "level": 5
+    },
+    {
+      "text": "seed",
+      "level": 5
+    },
+    {
+      "text": "she",
+      "level": 5
+    },
+    {
+      "text": "shed",
+      "level": 5
+    },
+    {
+      "text": "skid",
+      "level": 5
+    },
+    {
+      "text": "sell",
+      "level": 5
+    },
+    {
+      "text": "shell",
+      "level": 5
+    },
+    {
+      "text": "are",
+      "level": 6
+    },
+    {
+      "text": "art",
+      "level": 7
+    },
+    {
+      "text": "dear",
+      "level": 6
+    },
+    {
+      "text": "deer",
+      "level": 6
+    },
+    {
+      "text": "drag",
+      "level": 6
+    },
+    {
+      "text": "dull",
+      "level": 6
+    },
+    {
+      "text": "dust",
+      "level": 7
+    },
+    {
+      "text": "far",
+      "level": 6
+    },
+    {
+      "text": "fire",
+      "level": 6
+    },
+    {
+      "text": "free",
+      "level": 6
+    },
+    {
+      "text": "fur",
+      "level": 6
+    },
+    {
+      "text": "fuse",
+      "level": 6
+    },
+    {
+      "text": "glue",
+      "level": 6
+    },
+    {
+      "text": "hair",
+      "level": 6
+    },
+    {
+      "text": "hard",
+      "level": 6
+    },
+    {
+      "text": "her",
+      "level": 6
+    },
+    {
+      "text": "hug",
+      "level": 6
+    },
+    {
+      "text": "huge",
+      "level": 6
+    },
+    {
+      "text": "jug",
+      "level": 6
+    },
+    {
+      "text": "just",
+      "level": 7
+    },
+    {
+      "text": "red",
+      "level": 6
+    },
+    {
+      "text": "ride",
+      "level": 6
+    },
+    {
+      "text": "rule",
+      "level": 6
+    },
+    {
+      "text": "rug",
+      "level": 6
+    },
+    {
+      "text": "rush",
+      "level": 6
+    },
+    {
+      "text": "sir",
+      "level": 6
+    },
+    {
+      "text": "sure",
+      "level": 6
+    },
+    {
+      "text": "surf",
+      "level": 6
+    },
+    {
+      "text": "use",
+      "level": 6
+    },
+    {
+      "text": "user",
+      "level": 6
+    },
+    {
+      "text": "us",
+      "level": 6
+    },
+    {
+      "text": "urge",
+      "level": 6
+    },
+    {
+      "text": "dirt",
+      "level": 7
+    },
+    {
+      "text": "duty",
+      "level": 7
+    },
+    {
+      "text": "easy",
+      "level": 7
+    },
+    {
+      "text": "eat",
+      "level": 7
+    },
+    {
+      "text": "fast",
+      "level": 7
+    },
+    {
+      "text": "fat",
+      "level": 7
+    },
+    {
+      "text": "feet",
+      "level": 7
+    },
+    {
+      "text": "fit",
+      "level": 7
+    },
+    {
+      "text": "gate",
+      "level": 7
+    },
+    {
+      "text": "get",
+      "level": 7
+    },
+    {
+      "text": "guy",
+      "level": 7
+    },
+    {
+      "text": "hat",
+      "level": 7
+    },
+    {
+      "text": "heat",
+      "level": 7
+    },
+    {
+      "text": "hit",
+      "level": 7
+    },
+    {
+      "text": "hurt",
+      "level": 7
+    },
+    {
+      "text": "jet",
+      "level": 7
+    },
+    {
+      "text": "kitty",
+      "level": 7
+    },
+    {
+      "text": "let",
+      "level": 7
+    },
+    {
+      "text": "light",
+      "level": 7
+    },
+    {
+      "text": "late",
+      "level": 7
+    },
+    {
+      "text": "lift",
+      "level": 7
+    },
+    {
+      "text": "salty",
+      "level": 7
+    },
+    {
+      "text": "stay",
+      "level": 7
+    },
+    {
+      "text": "sit",
+      "level": 7
+    },
+    {
+      "text": "star",
+      "level": 7
+    },
+    {
+      "text": "start",
+      "level": 7
+    },
+    {
+      "text": "state",
+      "level": 7
+    },
+    {
+      "text": "story",
+      "level": 8
+    },
+    {
+      "text": "street",
+      "level": 7
+    },
+    {
+      "text": "sty",
+      "level": 7
+    },
+    {
+      "text": "tag",
+      "level": 7
+    },
+    {
+      "text": "tail",
+      "level": 7
+    },
+    {
+      "text": "tea",
+      "level": 7
+    },
+    {
+      "text": "teeth",
+      "level": 7
+    },
+    {
+      "text": "the",
+      "level": 7
+    },
+    {
+      "text": "they",
+      "level": 7
+    },
+    {
+      "text": "this",
+      "level": 7
+    },
+    {
+      "text": "tie",
+      "level": 7
+    },
+    {
+      "text": "tiger",
+      "level": 7
+    },
+    {
+      "text": "toy",
+      "level": 8
+    },
+    {
+      "text": "try",
+      "level": 7
+    },
+    {
+      "text": "tree",
+      "level": 7
+    },
+    {
+      "text": "true",
+      "level": 7
+    },
+    {
+      "text": "tug",
+      "level": 7
+    },
+    {
+      "text": "yard",
+      "level": 7
+    },
+    {
+      "text": "yay",
+      "level": 7
+    },
+    {
+      "text": "year",
+      "level": 7
+    },
+    {
+      "text": "yes",
+      "level": 7
+    },
+    {
+      "text": "yet",
+      "level": 7
+    },
+    {
+      "text": "yellow",
+      "level": 8
+    },
+    {
+      "text": "yeti",
+      "level": 7
+    },
+    {
+      "text": "dog",
+      "level": 8
+    },
+    {
+      "text": "door",
+      "level": 8
+    },
+    {
+      "text": "doll",
+      "level": 8
+    },
+    {
+      "text": "dolls",
+      "level": 8
+    },
+    {
+      "text": "food",
+      "level": 8
+    },
+    {
+      "text": "fool",
+      "level": 8
+    },
+    {
+      "text": "foot",
+      "level": 8
+    },
+    {
+      "text": "fork",
+      "level": 8
+    },
+    {
+      "text": "four",
+      "level": 8
+    },
+    {
+      "text": "frog",
+      "level": 8
+    },
+    {
+      "text": "glow",
+      "level": 8
+    },
+    {
+      "text": "goat",
+      "level": 8
+    },
+    {
+      "text": "gold",
+      "level": 8
+    },
+    {
+      "text": "good",
+      "level": 8
+    },
+    {
+      "text": "grow",
+      "level": 8
+    },
+    {
+      "text": "hello",
+      "level": 8
+    },
+    {
+      "text": "hold",
+      "level": 8
+    },
+    {
+      "text": "home",
+      "level": 10
+    },
+    {
+      "text": "hot",
+      "level": 8
+    },
+    {
+      "text": "how",
+      "level": 8
+    },
+    {
+      "text": "jog",
+      "level": 8
+    },
+    {
+      "text": "joke",
+      "level": 8
+    },
+    {
+      "text": "look",
+      "level": 8
+    },
+    {
+      "text": "low",
+      "level": 8
+    },
+    {
+      "text": "owl",
+      "level": 8
+    },
+    {
+      "text": "road",
+      "level": 8
+    },
+    {
+      "text": "roof",
+      "level": 8
+    },
+    {
+      "text": "room",
+      "level": 10
+    },
+    {
+      "text": "rose",
+      "level": 8
+    },
+    {
+      "text": "row",
+      "level": 8
+    },
+    {
+      "text": "slow",
+      "level": 8
+    },
+    {
+      "text": "snow",
+      "level": 11
+    },
+    {
+      "text": "sow",
+      "level": 8
+    },
+    {
+      "text": "soft",
+      "level": 8
+    },
+    {
+      "text": "solo",
+      "level": 8
+    },
+    {
+      "text": "sore",
+      "level": 8
+    },
+    {
+      "text": "sort",
+      "level": 8
+    },
+    {
+      "text": "tool",
+      "level": 8
+    },
+    {
+      "text": "tooth",
+      "level": 8
+    },
+    {
+      "text": "top",
+      "level": 9
+    },
+    {
+      "text": "tow",
+      "level": 8
+    },
+    {
+      "text": "toad",
+      "level": 8
+    },
+    {
+      "text": "two",
+      "level": 8
+    },
+    {
+      "text": "west",
+      "level": 8
+    },
+    {
+      "text": "wet",
+      "level": 8
+    },
+    {
+      "text": "what",
+      "level": 8
+    },
+    {
+      "text": "who",
+      "level": 8
+    },
+    {
+      "text": "wide",
+      "level": 8
+    },
+    {
+      "text": "wild",
+      "level": 8
+    },
+    {
+      "text": "will",
+      "level": 8
+    },
+    {
+      "text": "wish",
+      "level": 8
+    },
+    {
+      "text": "with",
+      "level": 8
+    },
+    {
+      "text": "wolf",
+      "level": 8
+    },
+    {
+      "text": "word",
+      "level": 8
+    },
+    {
+      "text": "work",
+      "level": 8
+    },
+    {
+      "text": "world",
+      "level": 8
+    },
+    {
+      "text": "yo",
+      "level": 8
+    },
+    {
+      "text": "you",
+      "level": 8
+    },
+    {
+      "text": "your",
+      "level": 8
+    },
+    {
+      "text": "open",
+      "level": 11
+    },
+    {
+      "text": "paper",
+      "level": 9
+    },
+    {
+      "text": "park",
+      "level": 9
+    },
+    {
+      "text": "part",
+      "level": 9
+    },
+    {
+      "text": "party",
+      "level": 9
+    },
+    {
+      "text": "pea",
+      "level": 9
+    },
+    {
+      "text": "peach",
+      "level": 11
+    },
+    {
+      "text": "pear",
+      "level": 9
+    },
+    {
+      "text": "pet",
+      "level": 9
+    },
+    {
+      "text": "pie",
+      "level": 9
+    },
+    {
+      "text": "pig",
+      "level": 9
+    },
+    {
+      "text": "pink",
+      "level": 11
+    },
+    {
+      "text": "plate",
+      "level": 9
+    },
+    {
+      "text": "play",
+      "level": 9
+    },
+    {
+      "text": "please",
+      "level": 9
+    },
+    {
+      "text": "pool",
+      "level": 9
+    },
+    {
+      "text": "pop",
+      "level": 9
+    },
+    {
+      "text": "post",
+      "level": 9
+    },
+    {
+      "text": "pot",
+      "level": 9
+    },
+    {
+      "text": "puppy",
+      "level": 9
+    },
+    {
+      "text": "queen",
+      "level": 11
+    },
+    {
+      "text": "quest",
+      "level": 9
+    },
+    {
+      "text": "quick",
+      "level": 11
+    },
+    {
+      "text": "quiet",
+      "level": 9
+    },
+    {
+      "text": "quit",
+      "level": 9
+    },
+    {
+      "text": "quote",
+      "level": 9
+    },
+    {
+      "text": "shop",
+      "level": 9
+    },
+    {
+      "text": "ship",
+      "level": 9
+    },
+    {
+      "text": "sleep",
+      "level": 9
+    },
+    {
+      "text": "spoon",
+      "level": 11
+    },
+    {
+      "text": "step",
+      "level": 9
+    },
+    {
+      "text": "stop",
+      "level": 9
+    },
+    {
+      "text": "tap",
+      "level": 9
+    },
+    {
+      "text": "trip",
+      "level": 9
+    },
+    {
+      "text": "up",
+      "level": 9
+    },
+    {
+      "text": "hop",
+      "level": 9
+    },
+    {
+      "text": "help",
+      "level": 9
+    },
+    {
+      "text": "kept",
+      "level": 9
+    },
+    {
+      "text": "move",
+      "level": 10
+    },
+    {
+      "text": "mom",
+      "level": 10
+    },
+    {
+      "text": "more",
+      "level": 10
+    },
+    {
+      "text": "my",
+      "level": 10
+    },
+    {
+      "text": "miss",
+      "level": 10
+    },
+    {
+      "text": "mud",
+      "level": 10
+    },
+    {
+      "text": "music",
+      "level": 11
+    },
+    {
+      "text": "magic",
+      "level": 11
+    },
+    {
+      "text": "mat",
+      "level": 10
+    },
+    {
+      "text": "map",
+      "level": 10
+    },
+    {
+      "text": "me",
+      "level": 10
+    },
+    {
+      "text": "meat",
+      "level": 10
+    },
+    {
+      "text": "milk",
+      "level": 10
+    },
+    {
+      "text": "mix",
+      "level": 13
+    },
+    {
+      "text": "money",
+      "level": 11
+    },
+    {
+      "text": "moon",
+      "level": 11
+    },
+    {
+      "text": "monkey",
+      "level": 11
+    },
+    {
+      "text": "vase",
+      "level": 10
+    },
+    {
+      "text": "very",
+      "level": 10
+    },
+    {
+      "text": "view",
+      "level": 10
+    },
+    {
+      "text": "vote",
+      "level": 10
+    },
+    {
+      "text": "love",
+      "level": 10
+    },
+    {
+      "text": "live",
+      "level": 10
+    },
+    {
+      "text": "give",
+      "level": 10
+    },
+    {
+      "text": "have",
+      "level": 10
+    },
+    {
+      "text": "cake",
+      "level": 11
+    },
+    {
+      "text": "can",
+      "level": 11
+    },
+    {
+      "text": "candy",
+      "level": 11
+    },
+    {
+      "text": "cat",
+      "level": 11
+    },
+    {
+      "text": "clock",
+      "level": 11
+    },
+    {
+      "text": "cold",
+      "level": 11
+    },
+    {
+      "text": "come",
+      "level": 11
+    },
+    {
+      "text": "cook",
+      "level": 11
+    },
+    {
+      "text": "cool",
+      "level": 11
+    },
+    {
+      "text": "corn",
+      "level": 11
+    },
+    {
+      "text": "count",
+      "level": 11
+    },
+    {
+      "text": "cup",
+      "level": 11
+    },
+    {
+      "text": "cut",
+      "level": 11
+    },
+    {
+      "text": "dance",
+      "level": 11
+    },
+    {
+      "text": "face",
+      "level": 11
+    },
+    {
+      "text": "nice",
+      "level": 11
+    },
+    {
+      "text": "nose",
+      "level": 11
+    },
+    {
+      "text": "not",
+      "level": 11
+    },
+    {
+      "text": "now",
+      "level": 11
+    },
+    {
+      "text": "nut",
+      "level": 11
+    },
+    {
+      "text": "in",
+      "level": 11
+    },
+    {
+      "text": "an",
+      "level": 11
+    },
+    {
+      "text": "and",
+      "level": 11
+    },
+    {
+      "text": "on",
+      "level": 11
+    },
+    {
+      "text": "no",
+      "level": 11
+    },
+    {
+      "text": "one",
+      "level": 11
+    },
+    {
+      "text": "nine",
+      "level": 11
+    },
+    {
+      "text": "ten",
+      "level": 11
+    },
+    {
+      "text": "ant",
+      "level": 11
+    },
+    {
+      "text": "ants",
+      "level": 11
+    },
+    {
+      "text": "nest",
+      "level": 11
+    },
+    {
+      "text": "net",
+      "level": 11
+    },
+    {
+      "text": "noon",
+      "level": 11
+    },
+    {
+      "text": "run",
+      "level": 11
+    },
+    {
+      "text": "sun",
+      "level": 11
+    },
+    {
+      "text": "fun",
+      "level": 11
+    },
+    {
+      "text": "sing",
+      "level": 11
+    },
+    {
+      "text": "song",
+      "level": 11
+    },
+    {
+      "text": "king",
+      "level": 11
+    },
+    {
+      "text": "ring",
+      "level": 11
+    },
+    {
+      "text": "wing",
+      "level": 11
+    },
+    {
+      "text": "green",
+      "level": 11
+    },
+    {
+      "text": "town",
+      "level": 11
+    },
+    {
+      "text": "bag",
+      "level": 12
+    },
+    {
+      "text": "ball",
+      "level": 12
+    },
+    {
+      "text": "bat",
+      "level": 12
+    },
+    {
+      "text": "be",
+      "level": 12
+    },
+    {
+      "text": "bed",
+      "level": 12
+    },
+    {
+      "text": "bee",
+      "level": 12
+    },
+    {
+      "text": "bell",
+      "level": 12
+    },
+    {
+      "text": "big",
+      "level": 12
+    },
+    {
+      "text": "bike",
+      "level": 12
+    },
+    {
+      "text": "bird",
+      "level": 12
+    },
+    {
+      "text": "boat",
+      "level": 12
+    },
+    {
+      "text": "book",
+      "level": 12
+    },
+    {
+      "text": "box",
+      "level": 13
+    },
+    {
+      "text": "bus",
+      "level": 12
+    },
+    {
+      "text": "but",
+      "level": 12
+    },
+    {
+      "text": "by",
+      "level": 12
+    },
+    {
+      "text": "bear",
+      "level": 12
+    },
+    {
+      "text": "blue",
+      "level": 12
+    },
+    {
+      "text": "brown",
+      "level": 12
+    },
+    {
+      "text": "bread",
+      "level": 12
+    },
+    {
+      "text": "bring",
+      "level": 12
+    },
+    {
+      "text": "bubble",
+      "level": 12
+    },
+    {
+      "text": "fox",
+      "level": 13
+    },
+    {
+      "text": "six",
+      "level": 13
+    },
+    {
+      "text": "fix",
+      "level": 13
+    },
+    {
+      "text": "ax",
+      "level": 13
+    },
+    {
+      "text": "wax",
+      "level": 13
+    },
+    {
+      "text": "taxi",
+      "level": 13
+    },
+    {
+      "text": "zoo",
+      "level": 14
+    },
+    {
+      "text": "zip",
+      "level": 14
+    },
+    {
+      "text": "zebra",
+      "level": 14
+    },
+    {
+      "text": "fizz",
+      "level": 14
+    },
+    {
+      "text": "buzz",
+      "level": 14
+    },
+    {
+      "text": "lazy",
+      "level": 14
+    },
+    {
+      "text": "pizza",
+      "level": 14
+    },
+    {
+      "text": "puzzle",
+      "level": 14
+    },
+    {
+      "text": "prize",
+      "level": 14
+    }
+  ]
+}

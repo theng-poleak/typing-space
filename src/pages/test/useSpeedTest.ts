@@ -25,8 +25,7 @@ import type { CaptureMode } from '../../components/typing/useTypingCapture';
 import { ENGLISH_QWERTY, KHMER_NIDA, toKeyMap } from '../../layouts';
 import type { KhmerInput } from '../../store/settings';
 import type { Lang } from '../../lib/lang';
-import enPool from '../../content/speedtest/en.json';
-import kmPool from '../../content/speedtest/km.json';
+import { sentencePool } from '../../content';
 
 export const DURATIONS = [15, 30, 60] as const;
 export type Duration = (typeof DURATIONS)[number];
@@ -36,9 +35,12 @@ export type TestPhase = 'ready' | 'running' | 'paused' | 'done';
 const LOOKAHEAD = 120;
 const TICK_MS = 100;
 
-const POOLS: Record<Lang, readonly string[]> = { en: enPool.sentences, km: kmPool.sentences };
+const POOLS: Record<Lang, readonly string[]> = {
+  en: sentencePool('en').sentences,
+  km: sentencePool('km').sentences,
+};
 /** True while the Khmer sentences are still the owner's placeholders. */
-export const KHMER_PLACEHOLDER = kmPool.placeholder;
+export const KHMER_PLACEHOLDER = sentencePool('km').placeholder;
 
 const REVERSE = { en: buildReverseMap(ENGLISH_QWERTY), km: buildReverseMap(KHMER_NIDA) };
 const QWERTY_MAP = toKeyMap(ENGLISH_QWERTY);

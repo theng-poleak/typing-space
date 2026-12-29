@@ -1,0 +1,211 @@
+{
+  "_note": "Khmer lessons. Practice text is written by the TypingSpace owner only. The key order (physical keys, same as English) is a proposal by Claude for the owner to change: Khmer may need Shift and the coeng (J) earlier. Remove \"placeholder\": true from a lesson once its lines are real.",
+  "lang": "km",
+  "lessons": [
+    {
+      "id": "home-f-j",
+      "newKeys": ["KeyF", "KeyJ"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 1 line 1]",
+        "[KHMER TEXT: lesson 1 line 2]",
+        "[KHMER TEXT: lesson 1 line 3]",
+        "[KHMER TEXT: lesson 1 line 4]",
+        "[KHMER TEXT: lesson 1 line 5]"
+      ]
+    },
+    {
+      "id": "home-d-k",
+      "newKeys": ["KeyD", "KeyK"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 2 line 1]",
+        "[KHMER TEXT: lesson 2 line 2]",
+        "[KHMER TEXT: lesson 2 line 3]",
+        "[KHMER TEXT: lesson 2 line 4]",
+        "[KHMER TEXT: lesson 2 line 5]"
+      ]
+    },
+    {
+      "id": "home-s-l",
+      "newKeys": ["KeyS", "KeyL"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 3 line 1]",
+        "[KHMER TEXT: lesson 3 line 2]",
+        "[KHMER TEXT: lesson 3 line 3]",
+        "[KHMER TEXT: lesson 3 line 4]",
+        "[KHMER TEXT: lesson 3 line 5]"
+      ]
+    },
+    {
+      "id": "home-a-semicolon",
+      "newKeys": ["KeyA", "Semicolon"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 4 line 1]",
+        "[KHMER TEXT: lesson 4 line 2]",
+        "[KHMER TEXT: lesson 4 line 3]",
+        "[KHMER TEXT: lesson 4 line 4]",
+        "[KHMER TEXT: lesson 4 line 5]"
+      ]
+    },
+    {
+      "id": "home-g-h",
+      "newKeys": ["KeyG", "KeyH"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 5 line 1]",
+        "[KHMER TEXT: lesson 5 line 2]",
+        "[KHMER TEXT: lesson 5 line 3]",
+        "[KHMER TEXT: lesson 5 line 4]",
+        "[KHMER TEXT: lesson 5 line 5]"
+      ]
+    },
+    {
+      "id": "top-e-i",
+      "newKeys": ["KeyE", "KeyI"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 6 line 1]",
+        "[KHMER TEXT: lesson 6 line 2]",
+        "[KHMER TEXT: lesson 6 line 3]",
+        "[KHMER TEXT: lesson 6 line 4]",
+        "[KHMER TEXT: lesson 6 line 5]"
+      ]
+    },
+    {
+      "id": "top-r-u",
+      "newKeys": ["KeyR", "KeyU"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 7 line 1]",
+        "[KHMER TEXT: lesson 7 line 2]",
+        "[KHMER TEXT: lesson 7 line 3]",
+        "[KHMER TEXT: lesson 7 line 4]",
+        "[KHMER TEXT: lesson 7 line 5]"
+      ]
+    },
+    {
+      "id": "top-t-y",
+      "newKeys": ["KeyT", "KeyY"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 8 line 1]",
+        "[KHMER TEXT: lesson 8 line 2]",
+        "[KHMER TEXT: lesson 8 line 3]",
+        "[KHMER TEXT: lesson 8 line 4]",
+        "[KHMER TEXT: lesson 8 line 5]"
+      ]
+    },
+    {
+      "id": "top-w-o",
+      "newKeys": ["KeyW", "KeyO"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 9 line 1]",
+        "[KHMER TEXT: lesson 9 line 2]",
+        "[KHMER TEXT: lesson 9 line 3]",
+        "[KHMER TEXT: lesson 9 line 4]",
+        "[KHMER TEXT: lesson 9 line 5]"
+      ]
+    },
+    {
+      "id": "top-q-p",
+      "newKeys": ["KeyQ", "KeyP"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 10 line 1]",
+        "[KHMER TEXT: lesson 10 line 2]",
+        "[KHMER TEXT: lesson 10 line 3]",
+        "[KHMER TEXT: lesson 10 line 4]",
+        "[KHMER TEXT: lesson 10 line 5]"
+      ]
+    },
+    {
+      "id": "bottom-v-m",
+      "newKeys": ["KeyV", "KeyM"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 11 line 1]",
+        "[KHMER TEXT: lesson 11 line 2]",
+        "[KHMER TEXT: lesson 11 line 3]",
+        "[KHMER TEXT: lesson 11 line 4]",
+        "[KHMER TEXT: lesson 11 line 5]"
+      ]
+    },
+    {
+      "id": "bottom-c-n",
+      "newKeys": ["KeyC", "KeyN"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 12 line 1]",
+        "[KHMER TEXT: lesson 12 line 2]",
+        "[KHMER TEXT: lesson 12 line 3]",
+        "[KHMER TEXT: lesson 12 line 4]",
+        "[KHMER TEXT: lesson 12 line 5]"
+      ]
+    },
+    {
+      "id": "bottom-b-comma",
+      "newKeys": ["KeyB", "Comma"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 13 line 1]",
+        "[KHMER TEXT: lesson 13 line 2]",
+        "[KHMER TEXT: lesson 13 line 3]",
+        "[KHMER TEXT: lesson 13 line 4]",
+        "[KHMER TEXT: lesson 13 line 5]"
+      ]
+    },
+    {
+      "id": "bottom-x-period",
+      "newKeys": ["KeyX", "Period"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 14 line 1]",
+        "[KHMER TEXT: lesson 14 line 2]",
+        "[KHMER TEXT: lesson 14 line 3]",
+        "[KHMER TEXT: lesson 14 line 4]",
+        "[KHMER TEXT: lesson 14 line 5]"
+      ]
+    },
+    {
+      "id": "bottom-z-slash",
+      "newKeys": ["KeyZ", "Slash"],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 15 line 1]",
+        "[KHMER TEXT: lesson 15 line 2]",
+        "[KHMER TEXT: lesson 15 line 3]",
+        "[KHMER TEXT: lesson 15 line 4]",
+        "[KHMER TEXT: lesson 15 line 5]"
+      ]
+    },
+    {
+      "id": "shift-capitals",
+      "newKeys": ["ShiftLeft", "ShiftRight", "Quote"],
+      "shift": true,
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 16 line 1]",
+        "[KHMER TEXT: lesson 16 line 2]",
+        "[KHMER TEXT: lesson 16 line 3]",
+        "[KHMER TEXT: lesson 16 line 4]",
+        "[KHMER TEXT: lesson 16 line 5]"
+      ]
+    },
+    {
+      "id": "sentences",
+      "newKeys": [],
+      "placeholder": true,
+      "lines": [
+        "[KHMER TEXT: lesson 17 line 1]",
+        "[KHMER TEXT: lesson 17 line 2]",
+        "[KHMER TEXT: lesson 17 line 3]",
+        "[KHMER TEXT: lesson 17 line 4]",
+        "[KHMER TEXT: lesson 17 line 5]"
+      ]
+    }
+  ]
+}
