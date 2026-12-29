@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { ClipboardX, Info, Pause, RotateCcw, Smartphone } from 'lucide-react';
+import { ClipboardX, Info, Keyboard, Pause, RotateCcw, Smartphone } from 'lucide-react';
 import { useT } from '../../i18n/useT';
 import { getTopMissed } from '../../engine';
 import { TypingSurface } from '../../components/typing/TypingSurface';
@@ -7,7 +7,9 @@ import { TypingText } from '../../components/typing/TypingText';
 import { Button } from '../../components/ui/Button';
 import { LiveStats } from './LiveStats';
 import { SpeedResult } from './SpeedResult';
-import { useSpeedTest, type Duration } from './useSpeedTest';
+import { KHMER_PLACEHOLDER, useSpeedTest, type SpeedTestOptions } from './useSpeedTest';
+import { OnScreenKeyboard } from '../../components/keyboard/OnScreenKeyboard';
+import { useSettings } from '../../store/settings';
 
 const PASTE_NOTICE_MS = 3000;
 
@@ -20,10 +22,12 @@ function Notice({ icon: Icon, children }: { icon: typeof Info; children: string 
   );
 }
 
-export function SpeedTestRunner({ duration }: { duration: Duration }) {
+export function SpeedTestRunner(options: SpeedTestOptions) {
   const t = useT();
   const textId = useId();
-  const test = useSpeedTest(duration);
+  const { lang } = options;
+  const test = useSpeedTest(options);
+  const showKeyboard = useSettings((s) => s.showKeyboard);
   const { state, phase, stats, remainingMs, restart } = test;
   const [pasteNotice, setPasteNotice] = useState(false);
 
@@ -38,12 +42,12 @@ export function SpeedTestRunner({ duration }: { duration: Duration }) {
   }, [pasteNotice]);
 
   if (phase === 'done') {
-    return <SpeedResult stats={stats} missed={getTopMissed(state)} onAgain={restart} />;
+    return <SpeedResult lang={lang} stats={stats} missed={getTopMissed(state)} onAgain={restart} />;
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <LiveStats stats={stats} remainingMs={remainingMs} />
+      <LiveStats lang={lang} stats={stats} remainingMs={remainingMs} />
 
       <p id={textId} className="sr-only">
         {state.target.join('')}
@@ -62,7 +66,8 @@ export function SpeedTestRunner({ duration }: { duration: Duration }) {
             target={state.target}
             status={state.status}
             position={state.position}
-            lang="en"
+            lang={lang}
+            breaks={test.breaks}
           />
         </TypingSurface>
         {phase === 'paused' && (
@@ -83,11 +88,23 @@ export function SpeedTestRunner({ duration }: { duration: Duration }) {
         )}
       </div>
 
+      {showKeyboard && !test.touch ? (
+        <OnScreenKeyboard lang={lang} hint={test.hint} wrongCode={test.wrongCode} />
+      ) : null}
+
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           {phase === 'ready' && <Notice icon={Info}>{t('test.startHint')}</Notice>}
           {test.usingQwertyMap && <Notice icon={Info}>{t('test.layoutFallback')}</Notice>}
-          {test.captureMode === 'text' && <Notice icon={Smartphone}>{t('test.phoneNote')}</Notice>}
+          {test.touch && <Notice icon={Smartphone}>{t('test.phoneNote')}</Notice>}
+          {lang === 'km' && (
+            <Notice icon={Keyboard}>
+              {t(options.khmerInput === 'nida' ? 'test.nidaNote' : 'test.systemNote')}
+            </Notice>
+          )}
+          {lang === 'km' && KHMER_PLACEHOLDER && (
+            <Notice icon={Info}>{t('test.placeholderNote')}</Notice>
+          )}
         </div>
         <Button icon={RotateCcw} onClick={restart}>
           {t('test.newTest')}

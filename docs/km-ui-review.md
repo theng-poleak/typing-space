@@ -65,9 +65,6 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `test.pasteBlocked` | Pasting is turned off. Type it yourself! | មិនអាចបិទភ្ជាប់បានទេ។ សូមវាយដោយខ្លួនឯង! | draft |
 | `test.layoutFallback` | Your keyboard is set to another language. We'll read your keys as English. | ក្ដារចុចរបស់អ្នកកំណត់ជាភាសាផ្សេង។ យើងនឹងអានគ្រាប់ចុចរបស់អ្នកជាភាសាអង់គ្លេស។ | draft |
 | `test.phoneNote` | You can practise here, but a real keyboard is better for learning. | អ្នកអាចហាត់នៅទីនេះបាន ប៉ុន្តែក្ដារចុចពិតល្អជាងសម្រាប់ការរៀន។ | draft |
-| `test.khmerSoon.title` | Khmer test is coming soon | តេស្តភាសាខ្មែរនឹងមកដល់ឆាប់ៗ | draft |
-| `test.khmerSoon.body` | Switch “Type in” to English to try the Speed Test now. | ប្ដូរ “វាយជា” ទៅភាសាអង់គ្លេស ដើម្បីសាកល្បងតេស្តល្បឿនឥឡូវនេះ។ | draft |
-| `test.khmerSoon.cta` | Type in English | វាយជាភាសាអង់គ្លេស | draft |
 | `result.title` | Time's up | អស់ម៉ោងហើយ | draft |
 | `result.wpm` | words per minute | ពាក្យក្នុងមួយនាទី | draft |
 | `result.accuracy` | Accuracy | ភាពត្រឹមត្រូវ | draft |
@@ -100,3 +97,31 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `styleguide.keyWrong` | Wrong key | គ្រាប់ចុចខុស | draft |
 | `styleguide.progress` | Progress | វឌ្ឍនភាព | draft |
 | `styleguide.tiles` | Game tile | ប្លុកហ្គេម | draft |
+| `keyboard.label` | On-screen keyboard | ក្ដារចុចលើអេក្រង់ | draft |
+| `keyboard.next` | Next: {key} · {finger} | បន្ទាប់៖ {key} · {finger} | draft |
+| `keyboard.nextShift` | Next: Shift + {key} · {finger} | បន្ទាប់៖ Shift + {key} · {finger} | draft |
+| `keyboard.backspace` | Backspace | Backspace | draft |
+| `keyboard.tab` | Tab | Tab | draft |
+| `keyboard.caps` | Caps | Caps | draft |
+| `keyboard.enter` | Enter | Enter | draft |
+| `keyboard.shift` | Shift | Shift | draft |
+| `keyboard.space` | Space | ដកឃ្លា | draft |
+| `finger.L5` | left little finger | ម្រាមដៃកូនឆ្វេង | draft |
+| `finger.L4` | left ring finger | ម្រាមដៃនាងឆ្វេង | draft |
+| `finger.L3` | left middle finger | ម្រាមដៃកណ្ដាលឆ្វេង | draft |
+| `finger.L2` | left index finger | ម្រាមដៃចង្អុលឆ្វេង | draft |
+| `finger.R2` | right index finger | ម្រាមដៃចង្អុលស្ដាំ | draft |
+| `finger.R3` | right middle finger | ម្រាមដៃកណ្ដាលស្ដាំ | draft |
+| `finger.R4` | right ring finger | ម្រាមដៃនាងស្ដាំ | draft |
+| `finger.R5` | right little finger | ម្រាមដៃកូនស្ដាំ | draft |
+| `finger.thumb` | thumb | មេដៃ | draft |
+| `test.kpm` | Keys/min | គ្រាប់ចុច/នាទី | draft |
+| `test.nidaNote` | Built-in NiDA keys work with any computer layout. Space between words is optional; press Shift + Space for a real space. | គ្រាប់ចុច NiDA ក្នុងកម្មវិធី ប្រើបានជាមួយក្ដារចុចកុំព្យូទ័រណាមួយ។ ដកឃ្លារវាងពាក្យមិនចាំបាច់ទេ ចុច Shift + Space សម្រាប់ដកឃ្លាពិត។ | draft |
+| `test.systemNote` | Using your computer's Khmer keyboard. Turn it on in your computer's settings first. | កំពុងប្រើក្ដារចុចខ្មែររបស់កុំព្យូទ័រអ្នក។ សូមបើកវានៅក្នុងការកំណត់កុំព្យូទ័រជាមុនសិន។ | draft |
+| `test.placeholderNote` | These are placeholder sentences. The real Khmer sentences are coming soon. | ទាំងនេះជាប្រយោគបណ្ដោះអាសន្ន។ ប្រយោគខ្មែរពិតនឹងមកដល់ឆាប់ៗ។ | draft |
+| `result.kpm` | correct keys per minute | គ្រាប់ចុចត្រឹមត្រូវក្នុងមួយនាទី | draft |
+| `result.keystrokeWpm` | {n} WPM (keystrokes ÷ 5) | {n} WPM (គ្រាប់ចុច ÷ 5) | draft |
+| `settings.khmerInput` | Khmer keys | គ្រាប់ចុចខ្មែរ | draft |
+| `settings.khmerInputHint` | Built-in NiDA works with any computer layout. Or use the Khmer keyboard on your computer. | NiDA ក្នុងកម្មវិធី ប្រើបានជាមួយក្ដារចុចកុំព្យូទ័រណាមួយ។ ឬប្រើក្ដារចុចខ្មែរនៅលើកុំព្យូទ័ររបស់អ្នក។ | draft |
+| `settings.inputNida` | Built-in NiDA | NiDA ក្នុងកម្មវិធី | draft |
+| `settings.inputSystem` | My computer's keyboard | ក្ដារចុចកុំព្យូទ័ររបស់ខ្ញុំ | draft |

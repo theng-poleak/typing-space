@@ -10,10 +10,7 @@ export interface Word {
  * Group clusters into words. A word ends after a space and, for Khmer, at a U+200B break
  * point, so lines wrap between words and never inside a cluster.
  */
-export function splitWords(
-  clusters: readonly Cluster[],
-  breaks?: ReadonlySet<number>,
-): Word[] {
+export function splitWords(clusters: readonly Cluster[], breaks?: ReadonlySet<number>): Word[] {
   const words: Word[] = [];
   let current: Cluster[] = [];
   const flush = () => {

@@ -58,9 +58,6 @@
   "test.pasteBlocked": "Pasting is turned off. Type it yourself!",
   "test.layoutFallback": "Your keyboard is set to another language. We'll read your keys as English.",
   "test.phoneNote": "You can practise here, but a real keyboard is better for learning.",
-  "test.khmerSoon.title": "Khmer test is coming soon",
-  "test.khmerSoon.body": "Switch “Type in” to English to try the Speed Test now.",
-  "test.khmerSoon.cta": "Type in English",
   "result.title": "Time's up",
   "result.wpm": "words per minute",
   "result.accuracy": "Accuracy",
@@ -110,5 +107,15 @@
   "finger.R3": "right middle finger",
   "finger.R4": "right ring finger",
   "finger.R5": "right little finger",
-  "finger.thumb": "thumb"
+  "finger.thumb": "thumb",
+  "test.kpm": "Keys/min",
+  "test.nidaNote": "Built-in NiDA keys work with any computer layout. Space between words is optional; press Shift + Space for a real space.",
+  "test.systemNote": "Using your computer's Khmer keyboard. Turn it on in your computer's settings first.",
+  "test.placeholderNote": "These are placeholder sentences. The real Khmer sentences are coming soon.",
+  "result.kpm": "correct keys per minute",
+  "result.keystrokeWpm": "{n} WPM (keystrokes ÷ 5)",
+  "settings.khmerInput": "Khmer keys",
+  "settings.khmerInputHint": "Built-in NiDA works with any computer layout. Or use the Khmer keyboard on your computer.",
+  "settings.inputNida": "Built-in NiDA",
+  "settings.inputSystem": "My computer's keyboard"
 }

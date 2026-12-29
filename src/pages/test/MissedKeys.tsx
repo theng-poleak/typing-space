@@ -2,9 +2,10 @@ import { X } from 'lucide-react';
 import type { MissedKey } from '../../engine';
 import { useT } from '../../i18n/useT';
 import { keyLabel } from '../../lib/keyLabel';
+import { capText } from '../../components/keyboard/keyCaps';
 
 /** Most-missed keys as keyboard keys: error border and a small × (DESIGN.md). */
-export function MissedKeys({ missed }: { missed: readonly MissedKey[] }) {
+export function MissedKeys({ lang, missed }: { lang: 'en' | 'km'; missed: readonly MissedKey[] }) {
   const t = useT();
   if (missed.length === 0) return null;
   return (
@@ -13,8 +14,11 @@ export function MissedKeys({ missed }: { missed: readonly MissedKey[] }) {
       <ul className="flex flex-wrap gap-3">
         {missed.map(({ char, count }) => (
           <li key={char} className="flex items-center gap-2">
-            <kbd className="relative flex min-h-12 min-w-12 items-center justify-center rounded-key border-2 border-error bg-bg px-3 font-typing-en text-20">
-              {keyLabel(char, t)}
+            <kbd
+              lang={lang}
+              className={`relative flex min-h-12 min-w-12 items-center justify-center rounded-key border-2 border-error bg-bg px-3 text-20 ${lang === 'km' ? 'font-typing-km' : 'font-typing-en'}`}
+            >
+              {keyLabel(capText(char) || char, t)}
               <X
                 aria-hidden="true"
                 className="absolute -top-2 -right-2 size-4 rounded-full bg-error text-bg"

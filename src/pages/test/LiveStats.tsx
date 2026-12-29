@@ -16,12 +16,23 @@ function Stat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; v
   );
 }
 
-export function LiveStats({ stats, remainingMs }: { stats: TypingStats; remainingMs: number }) {
+interface LiveStatsProps {
+  lang: 'en' | 'km';
+  stats: TypingStats;
+  remainingMs: number;
+}
+
+/** English shows WPM; Khmer shows correct keys per minute (its main number). */
+export function LiveStats({ lang, stats, remainingMs }: LiveStatsProps) {
   const t = useT();
   return (
     <div className="flex flex-wrap gap-x-10 gap-y-3">
       <Stat icon={Timer} label={t('test.timeLeft')} value={String(Math.ceil(remainingMs / 1000))} />
-      <Stat icon={Gauge} label={t('test.wpm')} value={String(roundStat(stats.wpm))} />
+      {lang === 'km' ? (
+        <Stat icon={Gauge} label={t('test.kpm')} value={String(roundStat(stats.kpm))} />
+      ) : (
+        <Stat icon={Gauge} label={t('test.wpm')} value={String(roundStat(stats.wpm))} />
+      )}
       <Stat icon={Target} label={t('test.accuracy')} value={formatPercent(stats.rawAccuracy)} />
     </div>
   );

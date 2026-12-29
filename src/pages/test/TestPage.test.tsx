@@ -135,13 +135,4 @@ describe('Speed Test page', () => {
     expect(screen.queryByRole('heading', { name: /time's up/i })).not.toBeInTheDocument();
     expect(typingArea()).toBeInTheDocument();
   });
-
-  it('shows a friendly notice when the typing language is Khmer', () => {
-    useSettings.setState({ typingLang: 'km' });
-    renderApp('/test');
-    expect(screen.getByText(/khmer test is coming soon/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /type in english/i }));
-    expect(useSettings.getState().typingLang).toBe('en');
-    expect(typingArea()).toBeInTheDocument();
-  });
 });

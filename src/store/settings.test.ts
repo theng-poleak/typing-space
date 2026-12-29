@@ -13,6 +13,7 @@ describe('settings store', () => {
       theme: 'dark',
       muted: true,
       showKeyboard: true,
+      khmerInput: 'nida',
     });
   });
 
@@ -29,17 +30,19 @@ describe('settings store', () => {
     s.toggleMuted();
     s.setTheme('light');
     s.setShowKeyboard(false);
+    s.setKhmerInput('system');
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') as {
       state: unknown;
       version: number;
     };
-    expect(saved.version).toBe(2);
+    expect(saved.version).toBe(3);
     expect(saved.state).toEqual({
       uiLang: 'en',
       typingLang: 'en',
       theme: 'light',
       muted: false,
       showKeyboard: false,
+      khmerInput: 'system',
     });
   });
 
@@ -55,6 +58,20 @@ describe('settings store', () => {
       muted: true,
       theme: 'dark',
       showKeyboard: true,
+      khmerInput: 'nida',
+    });
+  });
+
+  it('migrates v2 settings: keeps a sound choice, adds the Khmer input default', async () => {
+    localStorage.setItem(
+      SETTINGS_KEY,
+      JSON.stringify({ state: { muted: false, theme: 'light' }, version: 2 }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState()).toMatchObject({
+      muted: false,
+      theme: 'light',
+      khmerInput: 'nida',
     });
   });
 });

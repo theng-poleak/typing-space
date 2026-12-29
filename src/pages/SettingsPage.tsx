@@ -5,6 +5,7 @@ import { useSettings } from '../store/settings';
 import { storage } from '../store/storage';
 import { Segmented } from '../components/ui/Segmented';
 import { TypingLanguageSwitch, UiLanguageSwitch } from '../components/LanguageSwitches';
+import { KhmerInputSwitch } from '../components/KhmerInputSwitch';
 
 function Row({ children, hint }: { children: ReactNode; hint?: string }) {
   return (
@@ -28,6 +29,9 @@ export function SettingsPage() {
         </Row>
         <Row hint={t('settings.typingLanguageHint')}>
           <TypingLanguageSwitch />
+        </Row>
+        <Row hint={t('settings.khmerInputHint')}>
+          <KhmerInputSwitch />
         </Row>
         <Row>
           <Segmented

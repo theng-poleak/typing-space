@@ -7,17 +7,19 @@ import { Button } from '../../components/ui/Button';
 import type { MissedKey, TypingStats } from '../../engine';
 import { MissedKeys } from './MissedKeys';
 import { keyLabel } from '../../lib/keyLabel';
+import { capText } from '../../components/keyboard/keyCaps';
 
 /** Ignore Enter for a moment, so a key pressed as time runs out doesn't skip the result. */
 const ENTER_GRACE_MS = 800;
 
 interface SpeedResultProps {
+  lang: 'en' | 'km';
   stats: TypingStats;
   missed: readonly MissedKey[];
   onAgain: () => void;
 }
 
-export function SpeedResult({ stats, missed, onAgain }: SpeedResultProps) {
+export function SpeedResult({ lang, stats, missed, onAgain }: SpeedResultProps) {
   const t = useT();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -39,7 +41,7 @@ export function SpeedResult({ stats, missed, onAgain }: SpeedResultProps) {
       ? t('result.noMistakes')
       : t(stats.errors === 1 ? 'result.oneMistake' : 'result.mistakes', {
           n: stats.errors,
-          key: keyLabel(top.char, t),
+          key: keyLabel(capText(top.char) || top.char, t),
         });
 
   return (
@@ -51,9 +53,16 @@ export function SpeedResult({ stats, missed, onAgain }: SpeedResultProps) {
       <div className="flex flex-wrap items-end gap-x-12 gap-y-6">
         <p className="flex flex-col">
           <span lang="en" className="display text-96 leading-none text-primary">
-            {roundStat(stats.wpm)}
+            {roundStat(lang === 'km' ? stats.kpm : stats.wpm)}
           </span>
-          <span className="text-20 font-semibold">{t('result.wpm')}</span>
+          <span className="text-20 font-semibold">
+            {t(lang === 'km' ? 'result.kpm' : 'result.wpm')}
+          </span>
+          {lang === 'km' && (
+            <span className="text-16 text-muted">
+              {t('result.keystrokeWpm', { n: roundStat(stats.keystrokeWpm) })}
+            </span>
+          )}
         </p>
         <dl className="flex flex-wrap gap-x-10 gap-y-3 pb-2 text-20">
           <div className="flex items-center gap-2">
@@ -73,7 +82,7 @@ export function SpeedResult({ stats, missed, onAgain }: SpeedResultProps) {
 
       <div className="flex flex-col gap-4 rounded-card bg-surface p-6">
         <p className="text-20 font-semibold">{advice}</p>
-        <MissedKeys missed={missed} />
+        <MissedKeys lang={lang} missed={missed} />
         <p className="text-14 text-muted">
           {t('result.letters', { correct: stats.correctChars, typed: stats.typedChars })}
           {stats.correctedErrors > 0 && ` · ${t('result.fixed', { n: stats.correctedErrors })}`}
