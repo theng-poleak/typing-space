@@ -10,6 +10,7 @@ import { FocusLayout } from './components/FocusLayout';
 import { LearnPage } from './pages/learn/LearnPage';
 import { LessonPage } from './pages/learn/LessonPage';
 import { PlacementPage } from './pages/learn/PlacementPage';
+import { ProgressPage } from './pages/ProgressPage';
 
 /**
  * Dev-only pages. `import.meta.env.DEV` is false in production builds, so this list is
@@ -35,7 +36,7 @@ export const routes: RouteObject[] = [
       { path: 'settings', element: <SettingsPage /> },
       // Not linked from the app: a reference page for every token and component.
       { path: 'styleguide', element: <StyleguidePage /> },
-      { path: 'progress', element: <ComingSoonPage title="nav.progress" /> },
+      { path: 'progress', element: <ProgressPage /> },
       { path: 'help', element: <ComingSoonPage title="nav.help" /> },
       { path: 'about', element: <ComingSoonPage title="nav.about" /> },
       { path: 'privacy', element: <ComingSoonPage title="nav.privacy" /> },

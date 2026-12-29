@@ -125,3 +125,65 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `settings.khmerInputHint` | Built-in NiDA works with any computer layout. Or use the Khmer keyboard on your computer. | NiDA ក្នុងកម្មវិធី ប្រើបានជាមួយក្ដារចុចកុំព្យូទ័រណាមួយ។ ឬប្រើក្ដារចុចខ្មែរនៅលើកុំព្យូទ័ររបស់អ្នក។ | draft |
 | `settings.inputNida` | Built-in NiDA | NiDA ក្នុងកម្មវិធី | draft |
 | `settings.inputSystem` | My computer's keyboard | ក្ដារចុចកុំព្យូទ័ររបស់ខ្ញុំ | draft |
+| `learn.title` | Learn | រៀន | draft |
+| `learn.intro` | Short lessons, from the home row to full sentences. Get {n}% accuracy to open the next lesson. | មេរៀនខ្លីៗ ចាប់ពីជួរគ្រាប់ចុចកណ្ដាល ដល់ប្រយោគពេញ។ ទទួលបានភាពត្រឹមត្រូវ {n}% ដើម្បីបើកមេរៀនបន្ទាប់។ | draft |
+| `learn.continue` | Continue: Lesson {n} | បន្ត៖ មេរៀនទី {n} | draft |
+| `learn.placementTitle` | Already type a little? | អ្នកចេះវាយខ្លះហើយមែនទេ? | draft |
+| `learn.placementBody` | Take a 30-second check and we'll open the lessons you don't need. | ធ្វើតេស្ត 30 វិនាទី ហើយយើងនឹងបើកមេរៀនដែលអ្នកមិនត្រូវការ។ | draft |
+| `learn.placementCta` | Placement check | តេស្តកម្រិត | draft |
+| `learn.list` | Lessons | មេរៀន | draft |
+| `learn.lesson` | Lesson {n} | មេរៀនទី {n} | draft |
+| `learn.newKeys` | New keys: {keys} | គ្រាប់ចុចថ្មី៖ {keys} | draft |
+| `learn.shift` | Shift and capital letters | Shift និងអក្សរធំ | draft |
+| `learn.review` | Full sentences | ប្រយោគពេញ | draft |
+| `learn.locked` | Locked | ចាក់សោ | draft |
+| `learn.stars` | {n} of 3 stars | {n} ក្នុងចំណោម 3 ផ្កាយ | draft |
+| `learn.best` | Best: {speed} · {accuracy} | ល្អបំផុត៖ {speed} · {accuracy} | draft |
+| `learn.khmerPlaceholder` | The Khmer lessons are still being written. Here is the plan. | មេរៀនខ្មែរកំពុងត្រូវបានសរសេរ។ នេះជាផែនការ។ | draft |
+| `lesson.exit` | Exit lesson | ចាកចេញពីមេរៀន | draft |
+| `lesson.progress` | Lesson progress | វឌ្ឍនភាពមេរៀន | draft |
+| `lesson.startHint` | Type the text. The cursor waits for the right key. | វាយអត្ថបទ។ ទស្សន៍ទ្រនិចរង់ចាំគ្រាប់ចុចត្រឹមត្រូវ។ | draft |
+| `lesson.notReady.title` | This lesson isn't ready yet | មេរៀននេះមិនទាន់រួចរាល់ទេ | draft |
+| `lesson.notReady.body` | Its Khmer text is still being written. Try the English lessons for now. | អត្ថបទខ្មែររបស់វាកំពុងត្រូវបានសរសេរ។ សូមសាកល្បងមេរៀនអង់គ្លេសសិន។ | draft |
+| `lesson.locked.title` | This lesson is locked | មេរៀននេះត្រូវបានចាក់សោ | draft |
+| `lesson.locked.body` | Pass the lesson before it to open this one. | ជាប់មេរៀនមុន ដើម្បីបើកមេរៀននេះ។ | draft |
+| `lesson.back` | All lessons | មេរៀនទាំងអស់ | draft |
+| `lessonResult.passed` | Lesson done | បញ្ចប់មេរៀន | draft |
+| `lessonResult.notPassed` | Almost there | ជិតដល់ហើយ | draft |
+| `lessonResult.passHint` | Get {n}% accuracy to pass and open the next lesson. | ទទួលបានភាពត្រឹមត្រូវ {n}% ដើម្បីជាប់ និងបើកមេរៀនបន្ទាប់។ | draft |
+| `lessonResult.speed` | Speed | ល្បឿន | draft |
+| `lessonResult.wpm` | {n} WPM | {n} WPM | draft |
+| `lessonResult.kpm` | {n} keys/min | {n} គ្រាប់ចុច/នាទី | draft |
+| `lessonResult.next` | Next lesson | មេរៀនបន្ទាប់ | draft |
+| `lessonResult.retry` | Try again | សាកម្ដងទៀត | draft |
+| `lessonResult.test` | Take a speed test | ធ្វើតេស្តល្បឿន | draft |
+| `placement.title` | Placement check | តេស្តកម្រិត | draft |
+| `placement.intro` | Type for 30 seconds. Don't worry about mistakes: this only decides where you start. | វាយរយៈពេល 30 វិនាទី។ កុំបារម្ភពីកំហុស៖ វាគ្រាន់តែកំណត់កន្លែងដែលអ្នកចាប់ផ្ដើម។ | draft |
+| `placement.englishOnly` | The placement check is in English for now. Khmer lessons start from Lesson 1. | តេស្តកម្រិតមានតែភាសាអង់គ្លេសសិន។ មេរៀនខ្មែរចាប់ផ្ដើមពីមេរៀនទី 1។ | draft |
+| `placement.resultTitle` | Your starting point | ចំណុចចាប់ផ្ដើមរបស់អ្នក | draft |
+| `placement.startAt` | Start at Lesson {n} | ចាប់ផ្ដើមនៅមេរៀនទី {n} | draft |
+| `placement.fromStart` | Start from Lesson 1. The first lessons teach where your fingers go. | ចាប់ផ្ដើមពីមេរៀនទី 1។ មេរៀនដំបូងបង្រៀនកន្លែងដាក់ម្រាមដៃ។ | draft |
+| `placement.skipped` | Lessons 1 to {n} are open for you, so you can skip or review them. | មេរៀនទី 1 ដល់ {n} បានបើកសម្រាប់អ្នក ដូច្នេះអ្នកអាចរំលង ឬរំលឹកវាបាន។ | draft |
+| `placement.measured` | You typed {wpm} WPM with {accuracy} accuracy. | អ្នកបានវាយ {wpm} WPM ជាមួយភាពត្រឹមត្រូវ {accuracy}។ | draft |
+| `progress.title` | Progress | វឌ្ឍនភាព | draft |
+| `progress.intro` | Your progress stays on this device. Nobody else can see it. | វឌ្ឍនភាពរបស់អ្នកនៅលើឧបករណ៍នេះ។ គ្មាននរណាម្នាក់ផ្សេងអាចមើលឃើញទេ។ | draft |
+| `progress.lessons` | Lessons | មេរៀន | draft |
+| `progress.passed` | {done} of {total} lessons passed | ជាប់ {done} ក្នុងចំណោម {total} មេរៀន | draft |
+| `progress.starsTotal` | {n} of {max} stars | {n} ក្នុងចំណោម {max} ផ្កាយ | draft |
+| `progress.lessonsBar` | Lessons passed | មេរៀនដែលបានជាប់ | draft |
+| `progress.continue` | Continue learning | បន្តរៀន | draft |
+| `progress.tests` | Speed tests | តេស្តល្បឿន | draft |
+| `progress.best` | Best | ល្អបំផុត | draft |
+| `progress.noTests` | No speed tests yet. | មិនទាន់មានតេស្តល្បឿនទេ។ | draft |
+| `progress.takeTest` | Take a speed test | ធ្វើតេស្តល្បឿន | draft |
+| `progress.recent` | Recent tests | តេស្តថ្មីៗ | draft |
+| `progress.date` | Date | កាលបរិច្ឆេទ | draft |
+| `progress.time` | Time | រយៈពេល | draft |
+| `progress.speed` | Speed | ល្បឿន | draft |
+| `progress.accuracy` | Accuracy | ភាពត្រឹមត្រូវ | draft |
+| `progress.language` | Language | ភាសា | draft |
+| `progress.clear` | Clear my progress | លុបវឌ្ឍនភាពរបស់ខ្ញុំ | draft |
+| `progress.clearConfirm` | Clear all lessons, stars and speed tests on this device? This cannot be undone. | លុបមេរៀន ផ្កាយ និងតេស្តល្បឿនទាំងអស់នៅលើឧបករណ៍នេះ? មិនអាចយកមកវិញបានទេ។ | draft |
+| `progress.clearYes` | Yes, clear it | បាទ/ចាស លុបវា | draft |
+| `progress.clearNo` | Keep it | ទុកវា | draft |
+| `progress.cleared` | Your progress was cleared. | វឌ្ឍនភាពរបស់អ្នកត្រូវបានលុប។ | draft |
