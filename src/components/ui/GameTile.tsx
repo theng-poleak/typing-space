@@ -13,7 +13,7 @@ export function GameTile({ to, name, description, best }: GameTileProps) {
   return (
     <Link
       to={to}
-      className="group relative flex flex-col gap-2 overflow-hidden rounded-card bg-surface p-6 pl-10"
+      className="group relative flex w-full flex-col gap-2 overflow-hidden rounded-card bg-surface p-6 pl-10"
     >
       <span
         aria-hidden="true"

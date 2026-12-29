@@ -102,6 +102,22 @@
   }
 }
 
+/* Key Garden: a flower grows up from the soil (off with reduced motion, below). */
+@keyframes grow-in {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.grow-in {
+  transform-origin: 50% 100%;
+  animation: grow-in var(--motion-slow) var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -81,7 +81,7 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `result.again` | Try again | សាកម្ដងទៀត | draft |
 | `result.againHint` | or press Enter | ឬចុច Enter | draft |
 | `game.keyGarden.name` | Key Garden | សួនគ្រាប់ចុច | draft |
-| `game.keyGarden.desc` | Press the glowing key to grow a flower. | ចុចគ្រាប់ចុចដែលភ្លឺ ដើម្បីដាំផ្កា។ | draft |
+| `game.keyGarden.desc` | Press the key that lights up to grow a flower. | ចុចគ្រាប់ចុចដែលភ្លឺ ដើម្បីដាំផ្កា។ | draft |
 | `game.best` | Best: {n} | ល្អបំផុត៖ {n} | draft |
 | `styleguide.title` | Styleguide | មគ្គុទ្ទេសក៍រចនា | draft |
 | `styleguide.colors` | Colours | ពណ៌ | draft |
@@ -187,3 +187,40 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `progress.clearYes` | Yes, clear it | បាទ/ចាស លុបវា | draft |
 | `progress.clearNo` | Keep it | ទុកវា | draft |
 | `progress.cleared` | Your progress was cleared. | វឌ្ឍនភាពរបស់អ្នកត្រូវបានលុប។ | draft |
+| `game.frame.howTo` | How to play | របៀបលេង | draft |
+| `game.frame.start` | Start | ចាប់ផ្ដើម | draft |
+| `game.frame.pauseHint` | Press Esc to pause. | ចុច Esc ដើម្បីផ្អាក។ | draft |
+| `game.frame.keyboardNeeded` | This game needs a real keyboard. On this device, try the lessons instead. | ហ្គេមនេះត្រូវការក្ដារចុចពិត។ នៅលើឧបករណ៍នេះ សូមសាកល្បងមេរៀនជំនួសវិញ។ | draft |
+| `game.frame.quit` | Quit game | ចាកចេញពីហ្គេម | draft |
+| `game.frame.resume` | Keep going | បន្ត | draft |
+| `game.frame.time` | Time | រយៈពេល | draft |
+| `game.frame.done` | Well done | ល្អណាស់ | draft |
+| `game.frame.newBest` | New best! | កំណត់ត្រាថ្មី! | draft |
+| `game.frame.again` | Play again | លេងម្ដងទៀត | draft |
+| `game.frame.allGames` | All games | ហ្គេមទាំងអស់ | draft |
+| `game.keyGarden.howTo` | A key lights up. Press it to grow a flower. Grow 10 flowers as fast as you can. | គ្រាប់ចុចមួយភ្លឺឡើង។ ចុចវា ដើម្បីដាំផ្កា។ ដាំផ្កា 10 ដើម ឲ្យលឿនតាមដែលអាចធ្វើបាន។ | draft |
+| `game.keyGarden.keys` | Keys | គ្រាប់ចុច | draft |
+| `game.keyGarden.rowHome` | Home row | ជួរកណ្ដាល | draft |
+| `game.keyGarden.rowTop` | Top row | ជួរលើ | draft |
+| `game.keyGarden.rowBottom` | Bottom row | ជួរក្រោម | draft |
+| `game.keyGarden.rowAll` | All letters | អក្សរទាំងអស់ | draft |
+| `game.keyGarden.press` | Press {key} | ចុច {key} | draft |
+| `game.keyGarden.garden` | Garden: {n} of 10 flowers | សួន៖ ផ្កា {n} ក្នុងចំណោម 10 | draft |
+| `game.keyGarden.scoreLabel` | seconds for 10 flowers | វិនាទីសម្រាប់ផ្កា 10 ដើម | draft |
+| `game.keyGarden.seconds` | {n} sec | {n} វិនាទី | draft |
+| `game.keyGarden.flowers` | Flowers | ផ្កា | draft |
+| `games.title` | Games | ហ្គេម | draft |
+| `games.intro` | Short games to practise your keys. Games need a real keyboard. | ហ្គេមខ្លីៗ ដើម្បីហាត់គ្រាប់ចុច។ ហ្គេមត្រូវការក្ដារចុចពិត។ | draft |
+| `games.soon` | Coming soon | នឹងមកដល់ឆាប់ៗ | draft |
+| `games.noBest` | No best yet | មិនទាន់មានកំណត់ត្រា | draft |
+| `game.letterRain.name` | Letter Rain | ភ្លៀងអក្សរ | draft |
+| `game.letterRain.desc` | Type the falling letters before they land. | វាយអក្សរដែលធ្លាក់ចុះ មុនពេលវាដល់ដី។ | draft |
+| `game.balloonPop.name` | Balloon Pop | បំបែកប៉េងប៉ោង | draft |
+| `game.balloonPop.desc` | Type a word to pop its balloon. | វាយពាក្យ ដើម្បីបំបែកប៉េងប៉ោងរបស់វា។ | draft |
+| `game.clusterBuilder.name` | Cluster Builder | សង់ព្យាង្គ | draft |
+| `game.clusterBuilder.desc` | Build Khmer clusters, key by key. | សង់ព្យាង្គខ្មែរ ម្ដងមួយគ្រាប់ចុច។ | draft |
+| `game.ghostRace.name` | Ghost Race | ប្រណាំងស្រមោល | draft |
+| `game.ghostRace.desc` | Race against your own best run. | ប្រណាំងជាមួយការវាយល្អបំផុតរបស់អ្នក។ | draft |
+| `game.dailySentence.name` | Daily Sentence | ប្រយោគប្រចាំថ្ងៃ | draft |
+| `game.dailySentence.desc` | One sentence for everyone, every day. | ប្រយោគមួយសម្រាប់គ្រប់គ្នា រៀងរាល់ថ្ងៃ។ | draft |
+| `game.frame.toLessons` | Go to lessons | ទៅកាន់មេរៀន | draft |

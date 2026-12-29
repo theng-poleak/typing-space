@@ -11,6 +11,8 @@ import { LearnPage } from './pages/learn/LearnPage';
 import { LessonPage } from './pages/learn/LessonPage';
 import { PlacementPage } from './pages/learn/PlacementPage';
 import { ProgressPage } from './pages/ProgressPage';
+import { KeyGarden } from './games/keyGarden/KeyGarden';
+import { GamesPage } from './pages/GamesPage';
 
 /**
  * Dev-only pages. `import.meta.env.DEV` is false in production builds, so this list is
@@ -31,7 +33,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'learn', element: <LearnPage /> },
-      { path: 'play', element: <ComingSoonPage title="nav.play" /> },
+      { path: 'play', element: <GamesPage /> },
       { path: 'test', element: <TestPage /> },
       { path: 'settings', element: <SettingsPage /> },
       // Not linked from the app: a reference page for every token and component.
@@ -50,6 +52,7 @@ export const routes: RouteObject[] = [
     children: [
       { path: 'learn/placement', element: <PlacementPage /> },
       { path: 'learn/:lang/:lessonId', element: <LessonPage /> },
+      { path: 'play/key-garden', element: <KeyGarden /> },
     ],
   },
 ];
