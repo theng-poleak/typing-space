@@ -26,6 +26,8 @@ export function playSound(name: SoundName, muted: boolean): void {
   if (muted) return;
   const ctx = audio();
   if (!ctx) return;
+  // Browsers may start audio paused until the page has had a key press or click.
+  if (ctx.state === 'suspended') void ctx.resume();
   let at = ctx.currentTime;
   for (const tone of TONES[name]) {
     const osc = ctx.createOscillator();
