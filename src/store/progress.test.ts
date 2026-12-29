@@ -1,0 +1,87 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { currentLessonIndex, isUnlocked, MAX_TESTS, PROGRESS_KEY, useProgress } from './progress';
+import { nextStep, placementStart, starsFor } from '../lib/lessonScore';
+
+const IDS = ['a', 'b', 'c', 'd'];
+
+describe('lesson scoring', () => {
+  it('gives stars by accuracy; below 85% is not passed', () => {
+    expect([null, 50, 84.9, 85, 92, 96.9, 97, 100].map(starsFor)).toEqual([0, 0, 0, 1, 2, 2, 3, 3]);
+  });
+
+  it('offers one next step', () => {
+    expect(nextStep(0, true)).toBe('retry');
+    expect(nextStep(2, true)).toBe('next');
+    expect(nextStep(3, false)).toBe('test');
+  });
+
+  it('placement starts cautious: slow or inaccurate typists start at lesson 1', () => {
+    const ids = ['home-f-j', 'top-e-i', 'bottom-v-m', 'shift-capitals'];
+    expect(placementStart(40, 80, ids)).toBe(0);
+    expect(placementStart(9, 99, ids)).toBe(0);
+    expect(placementStart(12, 95, ids)).toBe(1);
+    expect(placementStart(25, 95, ids)).toBe(2);
+    expect(placementStart(45, 95, ids)).toBe(3);
+    expect(placementStart(45, null, ids)).toBe(0);
+  });
+});
+
+describe('progress store', () => {
+  beforeEach(() => {
+    useProgress.getState().reset();
+  });
+
+  it('keeps the best result of each lesson and counts completions', () => {
+    const { recordLesson } = useProgress.getState();
+    recordLesson('en', 'a', { stars: 2, speed: 10, accuracy: 93 }, 1);
+    recordLesson('en', 'a', { stars: 1, speed: 14, accuracy: 88 }, 2);
+    expect(useProgress.getState().lessons.en.a).toEqual({
+      stars: 2,
+      bestSpeed: 14,
+      bestAccuracy: 93,
+      completions: 2,
+      lastAt: 2,
+    });
+    expect(useProgress.getState().lessons.km).toEqual({});
+  });
+
+  it('unlocks the next lesson once one is passed, per language', () => {
+    const s = () => useProgress.getState();
+    expect(isUnlocked(s(), 'en', IDS, 0)).toBe(true);
+    expect(isUnlocked(s(), 'en', IDS, 1)).toBe(false);
+    s().recordLesson('en', 'a', { stars: 0, speed: 5, accuracy: 70 }, 1);
+    expect(isUnlocked(s(), 'en', IDS, 1)).toBe(false);
+    s().recordLesson('en', 'a', { stars: 1, speed: 5, accuracy: 86 }, 2);
+    expect(isUnlocked(s(), 'en', IDS, 1)).toBe(true);
+    expect(isUnlocked(s(), 'km', IDS, 1)).toBe(false);
+    expect(currentLessonIndex(s(), 'en', IDS)).toBe(1);
+  });
+
+  it('placement opens lessons up to its start and continues from there', () => {
+    const s = () => useProgress.getState();
+    s().setPlacement('en', 2);
+    expect(isUnlocked(s(), 'en', IDS, 2)).toBe(true);
+    expect(isUnlocked(s(), 'en', IDS, 3)).toBe(false);
+    expect(currentLessonIndex(s(), 'en', IDS)).toBe(2);
+    s().setPlacement('en', 1); // a lower result never locks lessons again
+    expect(s().placement.en).toBe(2);
+  });
+
+  it('keeps the newest speed tests first, up to a limit, and saves through storage', () => {
+    for (let i = 0; i < MAX_TESTS + 5; i += 1) {
+      useProgress
+        .getState()
+        .recordTest({ lang: 'en', duration: 30, speed: i, accuracy: 90, at: i });
+    }
+    const { tests } = useProgress.getState();
+    expect(tests).toHaveLength(MAX_TESTS);
+    expect(tests[0]?.speed).toBe(MAX_TESTS + 4);
+    expect(localStorage.getItem(PROGRESS_KEY)).toContain('"tests"');
+  });
+
+  it('reset clears everything', () => {
+    useProgress.getState().recordLesson('en', 'a', { stars: 3, speed: 1, accuracy: 99 }, 1);
+    useProgress.getState().reset();
+    expect(useProgress.getState().lessons.en).toEqual({});
+  });
+});

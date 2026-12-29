@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { renderApp } from '../../test/renderApp';
 import { useSettings } from '../../store/settings';
+import { useProgress } from '../../store/progress';
 
 function typingArea() {
   return screen.getByRole('textbox', { name: /typing area/i });
@@ -55,6 +56,7 @@ describe('Speed Test page', () => {
     expect(screen.getByText('15 sec', { selector: 'dd' })).toBeInTheDocument();
     expect(screen.getByText('1 mistake. Try the', { exact: false })).toBeInTheDocument();
     expect(screen.getByText(/keys to practise/i)).toBeInTheDocument();
+    expect(useProgress.getState().tests[0]).toMatchObject({ lang: 'en', duration: 15, speed: 16 });
   });
 
   it('pauses when the window loses focus; the next key resumes without typing', () => {

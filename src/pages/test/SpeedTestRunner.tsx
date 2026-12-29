@@ -10,6 +10,7 @@ import { SpeedResult } from './SpeedResult';
 import { KHMER_PLACEHOLDER, useSpeedTest, type SpeedTestOptions } from './useSpeedTest';
 import { OnScreenKeyboard } from '../../components/keyboard/OnScreenKeyboard';
 import { useSettings } from '../../store/settings';
+import { useProgress } from '../../store/progress';
 
 const PASTE_NOTICE_MS = 3000;
 
@@ -40,6 +41,22 @@ export function SpeedTestRunner(options: SpeedTestOptions) {
       window.clearTimeout(id);
     };
   }, [pasteNotice]);
+
+  // Save the finished test once (a test that ends before any key press is not saved).
+  const recordTest = useProgress((p) => p.recordTest);
+  const saved = phase === 'done' && stats.keystrokes > 0;
+  useEffect(() => {
+    if (!saved) return;
+    recordTest({
+      lang,
+      duration: options.duration,
+      speed: lang === 'km' ? stats.kpm : stats.wpm,
+      accuracy: stats.rawAccuracy ?? 0,
+      at: Date.now(),
+    });
+    // Record once, when the test ends; stats are final at that point.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saved]);
 
   if (phase === 'done') {
     return <SpeedResult lang={lang} stats={stats} missed={getTopMissed(state)} onAgain={restart} />;
