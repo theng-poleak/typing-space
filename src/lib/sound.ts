@@ -2,9 +2,14 @@
  * Tiny game sounds made with the Web Audio API (no files, no third parties). Sound is off
  * until the player turns it on; every call checks `muted` first.
  */
-export type SoundName = 'good' | 'miss' | 'done';
+export type SoundName = 'key' | 'good' | 'miss' | 'done';
 
-const TONES: Record<SoundName, { freq: number; ms: number; type: OscillatorType }[]> = {
+const TONES: Record<
+  SoundName,
+  { freq: number; ms: number; type: OscillatorType; gain?: number }[]
+> = {
+  // A soft, short key click: the same for every key, right or wrong (no telling off).
+  key: [{ freq: 1400, ms: 25, type: 'triangle', gain: 0.05 }],
   good: [{ freq: 660, ms: 70, type: 'sine' }],
   miss: [{ freq: 180, ms: 90, type: 'triangle' }],
   done: [
@@ -35,7 +40,7 @@ export function playSound(name: SoundName, muted: boolean): void {
     osc.type = tone.type;
     osc.frequency.value = tone.freq;
     // Quiet, with a short fade so there is no click.
-    gain.gain.setValueAtTime(0.08, at);
+    gain.gain.setValueAtTime(tone.gain ?? 0.08, at);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + tone.ms / 1000);
     osc.connect(gain).connect(ctx.destination);
     osc.start(at);

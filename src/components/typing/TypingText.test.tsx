@@ -50,3 +50,21 @@ describe('TypingText (Khmer)', () => {
     expect(screen.getByTestId('typing-text').getAttribute('lang')).toBe('km');
   });
 });
+
+describe('TypingText line wrapping', () => {
+  it('makes every word an inline block, so long text wraps between words', () => {
+    // Regression: no-wrap word spans side by side gave the browser no place to break, so
+    // the whole text ran on one line and the cursor went off the screen.
+    render(
+      <TypingText
+        target={toCodePoints('one two three')}
+        status={pending(13)}
+        position={0}
+        lang="en"
+      />,
+    );
+    const words = Array.from(screen.getByTestId('typing-text').children);
+    expect(words).toHaveLength(3);
+    for (const w of words) expect(w).toHaveClass('inline-block', 'whitespace-pre');
+  });
+});

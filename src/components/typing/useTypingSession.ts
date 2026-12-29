@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   applyInput,
   BACKSPACE,
@@ -16,6 +16,8 @@ import { nextKeyHint } from '../../lib/keyHints';
 import type { KhmerInput } from '../../store/settings';
 import type { Lang } from '../../lib/lang';
 import { pickInput, REVERSE } from './inputSetup';
+import { playSound } from '../../lib/sound';
+import { useSettings } from '../../store/settings';
 
 export type TypingPhase = 'ready' | 'running' | 'paused' | 'done';
 
@@ -56,6 +58,12 @@ export function useTypingSession({ lang, khmerInput, create, extend }: TypingSes
   const [usingQwertyMap, setUsingQwertyMap] = useState(false);
   const state = run.session;
   const phase = phaseOf(state);
+  const muted = useSettings((st) => st.muted);
+  // The key handler needs the newest session to know whether a key will be typed.
+  const runRef = useRef(run);
+  useEffect(() => {
+    runRef.current = run;
+  }, [run]);
 
   const restart = useCallback(() => {
     setRun(create());
@@ -80,6 +88,10 @@ export function useTypingSession({ lang, khmerInput, create, extend }: TypingSes
       // Resolve outside the state updater: the auto resolver remembers the layout switch.
       const resolved = input.resolve(event);
       if (input.usingMap()) setUsingQwertyMap(true);
+      const live = runRef.current.session;
+      if (resolved.kind !== 'ignore' && !isPaused(live) && !isFinished(live)) {
+        playSound('key', muted);
+      }
       setRun((r) => {
         const s = r.session;
         // "Press any key to keep going": the key that resumes is not typed.
@@ -90,7 +102,7 @@ export function useTypingSession({ lang, khmerInput, create, extend }: TypingSes
       });
       setClock(event.timestamp);
     },
-    [input, extend],
+    [input, extend, muted],
   );
 
   // pause() does nothing before the first key or after the end.

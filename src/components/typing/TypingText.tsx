@@ -40,7 +40,7 @@ interface WordProps {
 function WordView({ word, status, position }: WordProps) {
   return (
     // A Khmer word never breaks inside; lines break between words only.
-    <span className="whitespace-pre">
+    <span className="inline-block whitespace-pre">
       {word.clusters.map((cluster) => {
         const state = clusterState(cluster, status, position);
         const marked = state === 'current' || state === 'progress';
@@ -88,8 +88,11 @@ export function TypingText({
   useLayoutEffect(() => {
     const box = boxRef.current;
     const caret = box?.querySelector<HTMLElement>('[data-current]');
-    if (!box || !caret) return;
-    box.scrollTop = Math.max(0, caret.offsetTop - caret.offsetHeight * 1.2);
+    // Each word is an inline block exactly one line tall: keep the cursor's line second
+    // from the top, scrolling by whole lines so no line is ever cut in half.
+    const word = caret?.parentElement;
+    if (!box || !word) return;
+    box.scrollTop = Math.max(0, word.offsetTop - word.offsetHeight);
   }, [position]);
 
   const font = lang === 'km' ? 'font-typing-km leading-[2]' : 'font-typing-en leading-[1.8]';
