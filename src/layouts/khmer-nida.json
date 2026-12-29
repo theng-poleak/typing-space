@@ -1,0 +1,352 @@
+{
+  "name": "Khmer (NiDA)",
+  "generatedBy": "scripts/build-nida.mjs — do not edit by hand; edit the script or sources.",
+  "sources": {
+    "xkb": {
+      "file": "scripts/data/xkb-symbols-kh.txt",
+      "url": "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/blob/cd594101c63e6b3134dfe11bd3f773a963d96ee4/symbols/kh",
+      "commit": "cd594101c63e6b3134dfe11bd3f773a963d96ee4",
+      "section": "xkb_symbols \"basic\""
+    },
+    "compose": {
+      "file": "scripts/data/libx11-compose-khmer.txt",
+      "url": "https://gitlab.freedesktop.org/xorg/lib/libx11/-/blob/be137dffa6f0b7640ce80b4266539009544bb045/nls/en_US.UTF-8/Compose.pre",
+      "commit": "be137dffa6f0b7640ce80b4266539009544bb045"
+    }
+  },
+  "notes": [
+    "Levels: normal, shift, altgr (right Alt), altgrShift (Shift + right Alt).",
+    "Values that type two code points come from the libX11 Compose digraphs.",
+    "The AltGr layers come from XKB but are not used in lessons; check them against Windows too."
+  ],
+  "keys": {
+    "Backquote": {
+      "xkb": "TLDE",
+      "normal": "«",
+      "shift": "»",
+      "altgr": "‍",
+      "verify": true,
+      "note": "XKB types « and » here. Check Windows NiDA types the same on this key."
+    },
+    "Digit1": {
+      "xkb": "AE01",
+      "normal": "១",
+      "shift": "!",
+      "altgr": "‌",
+      "altgrShift": "៱"
+    },
+    "Digit2": {
+      "xkb": "AE02",
+      "normal": "២",
+      "shift": "ៗ",
+      "altgr": "@",
+      "altgrShift": "៲"
+    },
+    "Digit3": {
+      "xkb": "AE03",
+      "normal": "៣",
+      "shift": "\"",
+      "altgr": "៑",
+      "altgrShift": "៳"
+    },
+    "Digit4": {
+      "xkb": "AE04",
+      "normal": "៤",
+      "shift": "៛",
+      "altgr": "$",
+      "altgrShift": "៴"
+    },
+    "Digit5": {
+      "xkb": "AE05",
+      "normal": "៥",
+      "shift": "%",
+      "altgr": "€",
+      "altgrShift": "៵"
+    },
+    "Digit6": {
+      "xkb": "AE06",
+      "normal": "៦",
+      "shift": "៍",
+      "altgr": "៙",
+      "altgrShift": "៶"
+    },
+    "Digit7": {
+      "xkb": "AE07",
+      "normal": "៧",
+      "shift": "័",
+      "altgr": "៚",
+      "altgrShift": "៷"
+    },
+    "Digit8": {
+      "xkb": "AE08",
+      "normal": "៨",
+      "shift": "៏",
+      "altgr": "*",
+      "altgrShift": "៸"
+    },
+    "Digit9": {
+      "xkb": "AE09",
+      "normal": "៩",
+      "shift": "(",
+      "altgr": "{",
+      "altgrShift": "៹"
+    },
+    "Digit0": {
+      "xkb": "AE10",
+      "normal": "០",
+      "shift": ")",
+      "altgr": "}",
+      "altgrShift": "៰"
+    },
+    "Minus": {
+      "xkb": "AE11",
+      "normal": "ឥ",
+      "shift": "៌",
+      "altgr": "x",
+      "verify": true,
+      "note": "XKB has a Latin \"x\" on AltGr here, which looks unusual. Check Windows NiDA."
+    },
+    "Equal": {
+      "xkb": "AE12",
+      "normal": "ឲ",
+      "shift": "=",
+      "altgr": "៎"
+    },
+    "KeyQ": {
+      "xkb": "AD01",
+      "normal": "ឆ",
+      "shift": "ឈ",
+      "altgr": "ៜ",
+      "altgrShift": "᧠"
+    },
+    "KeyW": {
+      "xkb": "AD02",
+      "normal": "ឹ",
+      "shift": "ឺ",
+      "altgr": "៝",
+      "altgrShift": "᧡"
+    },
+    "KeyE": {
+      "xkb": "AD03",
+      "normal": "េ",
+      "shift": "ែ",
+      "altgr": "ឯ",
+      "altgrShift": "᧢"
+    },
+    "KeyR": {
+      "xkb": "AD04",
+      "normal": "រ",
+      "shift": "ឬ",
+      "altgr": "ឫ",
+      "altgrShift": "᧣"
+    },
+    "KeyT": {
+      "xkb": "AD05",
+      "normal": "ត",
+      "shift": "ទ",
+      "altgr": "ឨ",
+      "altgrShift": "᧤"
+    },
+    "KeyY": {
+      "xkb": "AD06",
+      "normal": "យ",
+      "shift": "ួ",
+      "altgrShift": "᧥"
+    },
+    "KeyU": {
+      "xkb": "AD07",
+      "normal": "ុ",
+      "shift": "ូ",
+      "altgrShift": "᧦"
+    },
+    "KeyI": {
+      "xkb": "AD08",
+      "normal": "ិ",
+      "shift": "ី",
+      "altgr": "ឦ",
+      "altgrShift": "᧧"
+    },
+    "KeyO": {
+      "xkb": "AD09",
+      "normal": "ោ",
+      "shift": "ៅ",
+      "altgr": "ឱ",
+      "altgrShift": "᧨"
+    },
+    "KeyP": {
+      "xkb": "AD10",
+      "normal": "ផ",
+      "shift": "ភ",
+      "altgr": "ឰ",
+      "altgrShift": "᧩"
+    },
+    "BracketLeft": {
+      "xkb": "AD11",
+      "normal": "ៀ",
+      "shift": "ឿ",
+      "altgr": "ឩ",
+      "altgrShift": "᧪"
+    },
+    "BracketRight": {
+      "xkb": "AD12",
+      "normal": "ឪ",
+      "shift": "ឧ",
+      "altgr": "ឳ",
+      "altgrShift": "᧫"
+    },
+    "KeyA": {
+      "xkb": "AC01",
+      "normal": "ា",
+      "shift": "ាំ",
+      "altgrShift": "᧬",
+      "verify": true,
+      "note": "shift: XKB sends placeholder U+17FF (unassigned in Unicode); libX11 Compose expands it to U+17B6 + U+17C6."
+    },
+    "KeyS": {
+      "xkb": "AC02",
+      "normal": "ស",
+      "shift": "ៃ",
+      "altgrShift": "᧭"
+    },
+    "KeyD": {
+      "xkb": "AC03",
+      "normal": "ដ",
+      "shift": "ឌ",
+      "altgrShift": "᧮"
+    },
+    "KeyF": {
+      "xkb": "AC04",
+      "normal": "ថ",
+      "shift": "ធ",
+      "altgrShift": "᧯"
+    },
+    "KeyG": {
+      "xkb": "AC05",
+      "normal": "ង",
+      "shift": "អ",
+      "altgrShift": "᧰"
+    },
+    "KeyH": {
+      "xkb": "AC06",
+      "normal": "ហ",
+      "shift": "ះ",
+      "altgrShift": "᧱"
+    },
+    "KeyJ": {
+      "xkb": "AC07",
+      "normal": "្",
+      "shift": "ញ",
+      "altgrShift": "᧲"
+    },
+    "KeyK": {
+      "xkb": "AC08",
+      "normal": "ក",
+      "shift": "គ",
+      "altgr": "ឝ",
+      "altgrShift": "᧳"
+    },
+    "KeyL": {
+      "xkb": "AC09",
+      "normal": "ល",
+      "shift": "ឡ",
+      "altgrShift": "᧴"
+    },
+    "Semicolon": {
+      "xkb": "AC10",
+      "normal": "ើ",
+      "shift": "ោះ",
+      "altgr": "៖",
+      "altgrShift": "᧵",
+      "verify": true,
+      "note": "shift: XKB sends placeholder U+17FE (unassigned in Unicode); libX11 Compose expands it to U+17C4 + U+17C7."
+    },
+    "Quote": {
+      "xkb": "AC11",
+      "normal": "់",
+      "shift": "៉",
+      "altgr": "ៈ",
+      "altgrShift": "᧶"
+    },
+    "Backslash": {
+      "xkb": "BKSL",
+      "normal": "ឮ",
+      "shift": "ឭ",
+      "altgr": "\\"
+    },
+    "KeyZ": {
+      "xkb": "AB01",
+      "normal": "ឋ",
+      "shift": "ឍ",
+      "altgrShift": "᧷"
+    },
+    "KeyX": {
+      "xkb": "AB02",
+      "normal": "ខ",
+      "shift": "ឃ",
+      "altgrShift": "᧸"
+    },
+    "KeyC": {
+      "xkb": "AB03",
+      "normal": "ច",
+      "shift": "ជ",
+      "altgrShift": "᧹"
+    },
+    "KeyV": {
+      "xkb": "AB04",
+      "normal": "វ",
+      "shift": "េះ",
+      "altgrShift": "᧺",
+      "verify": true,
+      "note": "shift: XKB sends placeholder U+17FD (unassigned in Unicode); libX11 Compose expands it to U+17C1 + U+17C7."
+    },
+    "KeyB": {
+      "xkb": "AB05",
+      "normal": "ប",
+      "shift": "ព",
+      "altgr": "ឞ",
+      "altgrShift": "᧻"
+    },
+    "KeyN": {
+      "xkb": "AB06",
+      "normal": "ន",
+      "shift": "ណ",
+      "altgrShift": "᧼"
+    },
+    "KeyM": {
+      "xkb": "AB07",
+      "normal": "ម",
+      "shift": "ំ",
+      "altgrShift": "᧽"
+    },
+    "Comma": {
+      "xkb": "AB08",
+      "normal": "ុំ",
+      "shift": "ុះ",
+      "altgr": ",",
+      "altgrShift": "᧾",
+      "verify": true,
+      "note": "normal: XKB sends placeholder U+17FC (unassigned in Unicode); libX11 Compose expands it to U+17BB + U+17C6. shift: XKB sends placeholder U+17FB (unassigned in Unicode); libX11 Compose expands it to U+17BB + U+17C7."
+    },
+    "Period": {
+      "xkb": "AB09",
+      "normal": "។",
+      "shift": "៕",
+      "altgr": ".",
+      "altgrShift": "᧿"
+    },
+    "Slash": {
+      "xkb": "AB10",
+      "normal": "៊",
+      "shift": "?",
+      "altgr": "/"
+    },
+    "Space": {
+      "xkb": "SPCE",
+      "normal": "​",
+      "shift": " ",
+      "altgr": " ",
+      "verify": true,
+      "note": "XKB: Space = U+200B zero-width space, Shift+Space = visible space, AltGr+Space = no-break space. Check Windows NiDA does the same."
+    }
+  }
+}

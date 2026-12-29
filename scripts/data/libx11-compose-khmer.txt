@@ -1,0 +1,10 @@
+# Khmer digraph lines, vendored unchanged from libX11 nls/en_US.UTF-8/Compose.pre
+# (km_KH.UTF-8/Compose includes en_US.UTF-8/Compose).
+# Source: https://gitlab.freedesktop.org/xorg/lib/libx11/-/blob/be137dffa6f0b7640ce80b4266539009544bb045/nls/en_US.UTF-8/Compose.pre
+# Commit: be137dffa6f0b7640ce80b4266539009544bb045 (2024-07-20). Used by scripts/build-nida.mjs.
+XCOMM Khmer digraphs
+<U17ff>	: "ាំ"	# KHMER VOWEL SIGN AA plus KHMER SIGN NIKAHIT
+<U17fe>	: "ោះ"	# KHMER VOWEL SIGN OO plus KHMER SIGN REAHMUK
+<U17fd>	: "េះ"	# KHMER VOWEL SIGN E plus KHMER SIGN REAHMUK
+<U17fc>	: "ុំ"	# KHMER VOWEL SIGN U plus KHMER SIGN NIKAHIT
+<U17fb>	: "ុះ"	# KHMER VOWEL SIGN U plus KHMER SIGN REAHMUK
