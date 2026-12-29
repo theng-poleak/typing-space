@@ -2,3 +2,6 @@ dist
 coverage
 node_modules
 package-lock.json
+DESIGN.md
+docs/brief-v2.md
+public/brand
