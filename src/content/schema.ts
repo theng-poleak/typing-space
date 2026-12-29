@@ -18,6 +18,8 @@ export interface LessonDef {
   /** Practice lines, typed one after another. */
   lines: string[];
   placeholder?: boolean;
+  /** Written by Claude, not yet checked by the owner (Khmer only). */
+  draft?: boolean;
 }
 
 export interface LessonsFile {
@@ -30,6 +32,10 @@ export interface ItemDef {
   /** Index of the first lesson (0-based) after which every key in `text` is taught. */
   level: number;
   placeholder?: boolean;
+  /** Written by Claude, not yet checked by the owner (Khmer only). */
+  draft?: boolean;
+  /** English meaning, for the owner's review list. */
+  en?: string;
 }
 
 export interface ItemsFile {

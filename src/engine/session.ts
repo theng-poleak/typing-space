@@ -1,4 +1,6 @@
 import { toCodePoints } from './text';
+
+const WORD_MARK = '\u200B';
 import {
   BACKSPACE,
   type CaptureEvent,
@@ -147,7 +149,10 @@ function applyText(
   code: string | undefined,
   timestamp: number,
 ): SessionState {
-  const chars = toCodePoints(text);
+  // Plain Space on Khmer NiDA types U+200B. Where the text shows a real space, accept it,
+  // so beginners are never stuck on a gap (Shift+Space still works too).
+  const chars =
+    text === WORD_MARK && state.target[state.position] === ' ' ? [' '] : toCodePoints(text);
   // Nothing scorable (e.g. a lone zero-width space): not a keystroke at all.
   if (chars.length === 0 || state.position >= state.target.length) return state;
 

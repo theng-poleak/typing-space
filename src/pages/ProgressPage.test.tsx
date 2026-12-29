@@ -15,11 +15,12 @@ describe('Progress page', () => {
 
   it('shows empty states and links to learn and test', () => {
     renderApp('/progress');
-    expect(screen.getByText(`0 of ${String(EN.length)} lessons passed`)).toBeInTheDocument();
+    // English and Khmer both have 17 lessons, none passed yet.
+    expect(screen.getAllByText(`0 of ${String(EN.length)} lessons passed`)).toHaveLength(2);
     expect(screen.getByText('No speed tests yet.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Take a speed test' })).toBeInTheDocument();
-    // Khmer lessons are placeholders: no Khmer summary yet.
-    expect(screen.queryByRole('heading', { name: 'ខ្មែរ' })).toBeNull();
+    // Khmer lessons have text now, so Khmer gets its own summary too.
+    expect(screen.getByRole('heading', { name: 'ខ្មែរ' })).toBeInTheDocument();
   });
 
   it('summarises lessons and speed tests', () => {

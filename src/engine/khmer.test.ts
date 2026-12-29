@@ -85,9 +85,19 @@ describe('Khmer with the built-in NiDA map', () => {
     expect(s.errors).toBe(0);
   });
 
-  it('a visible space needs Shift+Space', () => {
-    const s = press(km('ក ក'), ['KeyK', 'Shift+Space', 'KeyK']);
-    expect(s.status).toEqual(['correct', 'correct', 'correct']);
+  it('a visible space takes Shift+Space or plain Space', () => {
+    const shifted = press(km('ក ក'), ['KeyK', 'Shift+Space', 'KeyK']);
+    expect(shifted.status).toEqual(['correct', 'correct', 'correct']);
+    const plain = press(km('ក ក', 'block'), ['KeyK', 'Space', 'KeyK']);
+    expect(plain.status).toEqual(['correct', 'correct', 'correct']);
+    expect(plain.keystrokes).toBe(3);
+    expect(plain.errors).toBe(0);
+  });
+
+  it('plain Space is still ignored where the text has no space', () => {
+    const s = press(km('កក', 'block'), ['KeyK', 'Space', 'KeyK']);
+    expect(s.status).toEqual(['correct', 'correct']);
+    expect(s.keystrokes).toBe(2);
   });
 
   it('block mode waits on a wrong key inside a cluster', () => {

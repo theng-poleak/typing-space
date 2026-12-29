@@ -1,21 +1,306 @@
 {
-  "_note": "Khmer words, written by the owner. \"level\" = index of the first lesson after which every key in the word is taught (npm run content:check verifies it).",
+  "_note": "Drafts by Claude (owner's decision, 2026-12-29). Every item with \"draft\": true waits for the owner's review (docs/km-content-review.md); remove \"draft\" once checked. \"level\" = first lesson index after which every key is taught.",
   "lang": "km",
   "items": [
     {
-      "text": "[KHMER TEXT: word 1]",
-      "level": 0,
-      "placeholder": true
+      "text": "ថា",
+      "en": "to say; that",
+      "level": 3,
+      "draft": true
     },
     {
-      "text": "[KHMER TEXT: word 2]",
-      "level": 0,
-      "placeholder": true
+      "text": "លា",
+      "en": "goodbye",
+      "level": 3,
+      "draft": true
     },
     {
-      "text": "[KHMER TEXT: word 3]",
-      "level": 0,
-      "placeholder": true
+      "text": "លើ",
+      "en": "on, above",
+      "level": 3,
+      "draft": true
+    },
+    {
+      "text": "កាល",
+      "en": "time, when",
+      "level": 3,
+      "draft": true
+    },
+    {
+      "text": "ហាង",
+      "en": "shop",
+      "level": 4,
+      "draft": true
+    },
+    {
+      "text": "ដង",
+      "en": "time (once, twice)",
+      "level": 4,
+      "draft": true
+    },
+    {
+      "text": "ដេក",
+      "en": "to sleep",
+      "level": 5,
+      "draft": true
+    },
+    {
+      "text": "លេង",
+      "en": "to play",
+      "level": 5,
+      "draft": true
+    },
+    {
+      "text": "រក",
+      "en": "to look for",
+      "level": 6,
+      "draft": true
+    },
+    {
+      "text": "ស្រុក",
+      "en": "home town, country",
+      "level": 6,
+      "draft": true
+    },
+    {
+      "text": "ក្រុង",
+      "en": "city",
+      "level": 6,
+      "draft": true
+    },
+    {
+      "text": "ការ",
+      "en": "work, matter",
+      "level": 6,
+      "draft": true
+    },
+    {
+      "text": "តា",
+      "en": "grandpa",
+      "level": 7,
+      "draft": true
+    },
+    {
+      "text": "យាយ",
+      "en": "grandma",
+      "level": 7,
+      "draft": true
+    },
+    {
+      "text": "យក",
+      "en": "to take",
+      "level": 7,
+      "draft": true
+    },
+    {
+      "text": "តុ",
+      "en": "table",
+      "level": 7,
+      "draft": true
+    },
+    {
+      "text": "ដើរ",
+      "en": "to walk",
+      "level": 6,
+      "draft": true
+    },
+    {
+      "text": "យើង",
+      "en": "we",
+      "level": 7,
+      "draft": true
+    },
+    {
+      "text": "ស្លឹក",
+      "en": "leaf",
+      "level": 8,
+      "draft": true
+    },
+    {
+      "text": "ដឹង",
+      "en": "to know",
+      "level": 8,
+      "draft": true
+    },
+    {
+      "text": "លោក",
+      "en": "sir; world",
+      "level": 8,
+      "draft": true
+    },
+    {
+      "text": "តោ",
+      "en": "lion",
+      "level": 8,
+      "draft": true
+    },
+    {
+      "text": "ផ្កា",
+      "en": "flower",
+      "level": 9,
+      "draft": true
+    },
+    {
+      "text": "ផ្កាយ",
+      "en": "star",
+      "level": 9,
+      "draft": true
+    },
+    {
+      "text": "ឆ្ងាយ",
+      "en": "far",
+      "level": 9,
+      "draft": true
+    },
+    {
+      "text": "មក",
+      "en": "to come",
+      "level": 10,
+      "draft": true
+    },
+    {
+      "text": "មើល",
+      "en": "to look",
+      "level": 10,
+      "draft": true
+    },
+    {
+      "text": "ម្ដាយ",
+      "en": "mother",
+      "level": 10,
+      "draft": true
+    },
+    {
+      "text": "ផ្សារ",
+      "en": "market",
+      "level": 9,
+      "draft": true
+    },
+    {
+      "text": "ចាន",
+      "en": "plate",
+      "level": 11,
+      "draft": true
+    },
+    {
+      "text": "ចេក",
+      "en": "banana",
+      "level": 11,
+      "draft": true
+    },
+    {
+      "text": "ក្មេង",
+      "en": "child",
+      "level": 10,
+      "draft": true
+    },
+    {
+      "text": "និយាយ",
+      "en": "to speak",
+      "level": 11,
+      "draft": true
+    },
+    {
+      "text": "បាយ",
+      "en": "rice, a meal",
+      "level": 12,
+      "draft": true
+    },
+    {
+      "text": "បង",
+      "en": "older sibling",
+      "level": 12,
+      "draft": true
+    },
+    {
+      "text": "ប្រុស",
+      "en": "boy, male",
+      "level": 12,
+      "draft": true
+    },
+    {
+      "text": "លេខ",
+      "en": "number",
+      "level": 13,
+      "draft": true
+    },
+    {
+      "text": "មុខ",
+      "en": "face",
+      "level": 13,
+      "draft": true
+    },
+    {
+      "text": "ខ្លា",
+      "en": "tiger",
+      "level": 13,
+      "draft": true
+    },
+    {
+      "text": "សុខសប្បាយ",
+      "en": "well and happy",
+      "level": 13,
+      "draft": true
+    },
+    {
+      "text": "ប៊ិច",
+      "en": "pen",
+      "level": 14,
+      "draft": true
+    },
+    {
+      "text": "ស៊ុប",
+      "en": "soup",
+      "level": 14,
+      "draft": true
+    },
+    {
+      "text": "ខ្ញុំ",
+      "en": "I, me",
+      "level": 15,
+      "draft": true
+    },
+    {
+      "text": "សាលា",
+      "en": "school",
+      "level": 3,
+      "draft": true
+    },
+    {
+      "text": "រៀន",
+      "en": "to study",
+      "level": 15,
+      "draft": true
+    },
+    {
+      "text": "ឆ្មា",
+      "en": "cat",
+      "level": 10,
+      "draft": true
+    },
+    {
+      "text": "ឆ្កែ",
+      "en": "dog",
+      "level": 15,
+      "draft": true
+    },
+    {
+      "text": "ថ្ងៃ",
+      "en": "day; sun",
+      "level": 15,
+      "draft": true
+    },
+    {
+      "text": "ទឹក",
+      "en": "water",
+      "level": 15,
+      "draft": true
+    },
+    {
+      "text": "អរគុណ",
+      "en": "thank you",
+      "level": 15,
+      "draft": true
     }
   ]
 }

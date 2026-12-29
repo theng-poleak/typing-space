@@ -59,9 +59,9 @@ describe('Khmer Speed Test', () => {
     expect(key('KeyR')?.dataset.next).toBe('true');
     press(['KeyR', 'KeyK', 'KeyE']);
     expect(first?.getAttribute('data-state')).toBe('correct');
-    // A visible space is next: Shift + Space, with the Shift key shown too.
+    // A visible space is next: plain Space types it, so no Shift key is shown.
     expect(key('Space')?.dataset.next).toBe('true');
-    expect(key('ShiftLeft')?.dataset.next).toBe('true');
+    expect(key('ShiftLeft')?.dataset.next).toBeUndefined();
   });
 
   it('marks the wrong key on the keyboard and shows keys per minute', () => {

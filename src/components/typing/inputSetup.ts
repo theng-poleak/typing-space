@@ -7,7 +7,11 @@ import type { Lang } from '../../lib/lang';
 import type { CaptureMode } from './useTypingCapture';
 
 /** Typed text -> physical key, per language (for next-key and wrong-key hints). */
-export const REVERSE = { en: buildReverseMap(ENGLISH_QWERTY), km: buildReverseMap(KHMER_NIDA) };
+export const REVERSE = {
+  en: buildReverseMap(ENGLISH_QWERTY),
+  // Plain Space also types a shown space on NiDA (the engine accepts it), so hint that.
+  km: new Map([...buildReverseMap(KHMER_NIDA), [' ', { code: 'Space', shift: false }]]),
+};
 const QWERTY_MAP = toKeyMap(ENGLISH_QWERTY);
 const NIDA_MAP = toKeyMap(KHMER_NIDA);
 const never = () => false;

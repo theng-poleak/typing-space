@@ -1,210 +1,210 @@
 {
-  "_note": "Khmer lessons. Practice text is written by the TypingSpace owner only. The key order (physical keys, same as English) is a proposal by Claude for the owner to change: Khmer may need Shift and the coeng (J) earlier. Remove \"placeholder\": true from a lesson once its lines are real.",
+  "_note": "Drafts by Claude (owner's decision, 2026-12-29). Every item with \"draft\": true waits for the owner's review (docs/km-content-review.md); remove \"draft\" once checked. Key order follows the English lessons; the ៀ key (BracketLeft) joins the Shift lesson.",
   "lang": "km",
   "lessons": [
     {
       "id": "home-f-j",
       "newKeys": ["KeyF", "KeyJ"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 1 line 1]",
-        "[KHMER TEXT: lesson 1 line 2]",
-        "[KHMER TEXT: lesson 1 line 3]",
-        "[KHMER TEXT: lesson 1 line 4]",
-        "[KHMER TEXT: lesson 1 line 5]"
+        "ថថថ ថថ ថ ថថថ ថ ថថ ថថថ",
+        "ថ ថថ ថថថ ថ ថថ ថ ថថថ",
+        "ថ្ថ ថ្ថ ថ ថ្ថ ថថ ថ្ថ",
+        "ថថ ថ្ថ ថ ថ្ថ ថថថ ថ្ថ",
+        "ថ្ថ ថ ថថ ថ្ថ ថ ថ្ថ ថថ"
       ]
     },
     {
       "id": "home-d-k",
       "newKeys": ["KeyD", "KeyK"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 2 line 1]",
-        "[KHMER TEXT: lesson 2 line 2]",
-        "[KHMER TEXT: lesson 2 line 3]",
-        "[KHMER TEXT: lesson 2 line 4]",
-        "[KHMER TEXT: lesson 2 line 5]"
+        "ដដដ កកក ដដដ កកក ដក កដ ដក",
+        "ក្ដ ក្ដ ដ្ដ ក្ក ក្ដ ដ្ដ",
+        "ថក ដថ កថ ក្ដ ថដ ដក",
+        "កក ដដ កដ ដក ក្ដ ដ្ដ ថថ",
+        "ក្ដ ដក កដ ថក ក្ក ដ្ដ ក"
       ]
     },
     {
       "id": "home-s-l",
       "newKeys": ["KeyS", "KeyL"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 3 line 1]",
-        "[KHMER TEXT: lesson 3 line 2]",
-        "[KHMER TEXT: lesson 3 line 3]",
-        "[KHMER TEXT: lesson 3 line 4]",
-        "[KHMER TEXT: lesson 3 line 5]"
+        "សសស លលល សសស លលល សល លស",
+        "ស្ដ ស្ក ស្ល ក្ល ស្ថ ថ្ល",
+        "កល សល លក ស្ដ ក្ល ថ្ល ដល",
+        "ស្ក ស្ល ស ល ស្ដ ថ្ល ក្ល",
+        "ដល កល ស្ដ ក្ល ថ្ល ស ល"
       ]
     },
     {
       "id": "home-a-semicolon",
       "newKeys": ["KeyA", "Semicolon"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 4 line 1]",
-        "[KHMER TEXT: lesson 4 line 2]",
-        "[KHMER TEXT: lesson 4 line 3]",
-        "[KHMER TEXT: lesson 4 line 4]",
-        "[KHMER TEXT: lesson 4 line 5]"
+        "កា ដា សា លា ថា កា ដា",
+        "កើ ដើ សើ លើ ថើ កើ លើ",
+        "ថា លា លើ កាល ដល",
+        "ស្លា ថ្លា ស្លាក កាល ថា",
+        "ថា លា លើ ស្លាក ថ្លា កាល"
       ]
     },
     {
       "id": "home-g-h",
       "newKeys": ["KeyG", "KeyH"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 5 line 1]",
-        "[KHMER TEXT: lesson 5 line 2]",
-        "[KHMER TEXT: lesson 5 line 3]",
-        "[KHMER TEXT: lesson 5 line 4]",
-        "[KHMER TEXT: lesson 5 line 5]"
+        "ងងង ហហហ ងង ហហ ង ហ",
+        "ហា ងា ហើ ងើ ហា ងា",
+        "ហាង កង ដង សង ហា",
+        "ថា ហាង លើ ដង កាល សង",
+        "កង ហាង ដង សង ថា លា"
       ]
     },
     {
       "id": "top-e-i",
       "newKeys": ["KeyE", "KeyI"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 6 line 1]",
-        "[KHMER TEXT: lesson 6 line 2]",
-        "[KHMER TEXT: lesson 6 line 3]",
-        "[KHMER TEXT: lesson 6 line 4]",
-        "[KHMER TEXT: lesson 6 line 5]"
+        "កេ ដេ សេ លេ ហេ ងេ",
+        "កិ ដិ សិ លិ ហិ ថិ",
+        "ដេក លេង ដេក លេង",
+        "លេង ដេក លើ ហាង",
+        "ដេក លេង ហាង កង សង"
       ]
     },
     {
       "id": "top-r-u",
       "newKeys": ["KeyR", "KeyU"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 7 line 1]",
-        "[KHMER TEXT: lesson 7 line 2]",
-        "[KHMER TEXT: lesson 7 line 3]",
-        "[KHMER TEXT: lesson 7 line 4]",
-        "[KHMER TEXT: lesson 7 line 5]"
+        "ររ រ រា រើ រុ រេ រិ",
+        "កុ ដុ សុ លុ ហុ ថុ",
+        "រក ការ សារ រាង រើស ក្រ",
+        "ស្រុក ក្រុង ស្រេក ក្ដារ",
+        "រក ការ លេង ក្រុង ស្រុក រើស"
       ]
     },
     {
       "id": "top-t-y",
       "newKeys": ["KeyT", "KeyY"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 8 line 1]",
-        "[KHMER TEXT: lesson 8 line 2]",
-        "[KHMER TEXT: lesson 8 line 3]",
-        "[KHMER TEXT: lesson 8 line 4]",
-        "[KHMER TEXT: lesson 8 line 5]"
+        "តត យយ តា យា តុ យុ",
+        "តា យាយ យក តុ តើ",
+        "ដើរ យើង ហើយ ហេតុ",
+        "យើង​ដើរ​លេង",
+        "តា យាយ យក តុ ដើរ យើង"
       ]
     },
     {
       "id": "top-w-o",
       "newKeys": ["KeyW", "KeyO"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 9 line 1]",
-        "[KHMER TEXT: lesson 9 line 2]",
-        "[KHMER TEXT: lesson 9 line 3]",
-        "[KHMER TEXT: lesson 9 line 4]",
-        "[KHMER TEXT: lesson 9 line 5]"
+        "កឹ ដឹ រឹ កោ ដោ សោ",
+        "ដឹង រឹង ស្លឹក ក្រោក",
+        "សោ តោ លោក ដោយ រោង",
+        "ក្រោក ក្រោយ លោកតា",
+        "លោកតា​ដឹង​ហើយ"
       ]
     },
     {
       "id": "top-q-p",
       "newKeys": ["KeyQ", "KeyP"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 10 line 1]",
-        "[KHMER TEXT: lesson 10 line 2]",
-        "[KHMER TEXT: lesson 10 line 3]",
-        "[KHMER TEXT: lesson 10 line 4]",
-        "[KHMER TEXT: lesson 10 line 5]"
+        "ឆឆ ផផ ឆា ផា ឆើ ផើ",
+        "ផ្កា ផ្កាយ ផើង ឆាក",
+        "ឆ្ងាយ ឆ្លើយ ឆ្លង ផ្សេង",
+        "ផ្កា ផ្សេង ផ្កាយ ឆ្ងាយ",
+        "ផ្កា​លើ​តុ"
       ]
     },
     {
       "id": "bottom-v-m",
       "newKeys": ["KeyV", "KeyM"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 11 line 1]",
-        "[KHMER TEXT: lesson 11 line 2]",
-        "[KHMER TEXT: lesson 11 line 3]",
-        "[KHMER TEXT: lesson 11 line 4]",
-        "[KHMER TEXT: lesson 11 line 5]"
+        "វវ មម វា មា វើ មើ",
+        "មក មើល វា វាល សម",
+        "ម្ដាយ ម្ដង ក្រមា ក្រហម",
+        "ផ្សារ ស្រមោល វាល មើល",
+        "ម្ដាយ​មក​ផ្សារ"
       ]
     },
     {
       "id": "bottom-c-n",
       "newKeys": ["KeyC", "KeyN"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 12 line 1]",
-        "[KHMER TEXT: lesson 12 line 2]",
-        "[KHMER TEXT: lesson 12 line 3]",
-        "[KHMER TEXT: lesson 12 line 4]",
-        "[KHMER TEXT: lesson 12 line 5]"
+        "ចច នន ចា នា ចិ និ",
+        "ចាន ចេក នាង ចិន មិន",
+        "ក្មេង ឆ្នេរ មនុស្ស ចិត្ត",
+        "និយាយ ចម្ការ ចេក ចាន",
+        "ក្មេង​ដើរ​លេង"
       ]
     },
     {
       "id": "bottom-b-comma",
       "newKeys": ["KeyB", "Comma"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 13 line 1]",
-        "[KHMER TEXT: lesson 13 line 2]",
-        "[KHMER TEXT: lesson 13 line 3]",
-        "[KHMER TEXT: lesson 13 line 4]",
-        "[KHMER TEXT: lesson 13 line 5]"
+        "បប បា បើ ដុំ សុំ",
+        "បាន បង បាយ បើក ប្រើ",
+        "ប្រុស ក្រមុំ ចាប ដុំ",
+        "បើ បាន សុំ ប្រើ បង",
+        "បង​ប្រុស​បើក​ហាង"
       ]
     },
     {
       "id": "bottom-x-period",
       "newKeys": ["KeyX", "Period"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 14 line 1]",
-        "[KHMER TEXT: lesson 14 line 2]",
-        "[KHMER TEXT: lesson 14 line 3]",
-        "[KHMER TEXT: lesson 14 line 4]",
-        "[KHMER TEXT: lesson 14 line 5]"
+        "ខខ ខា ខើ ខុ ខេ ខិ",
+        "លេខ មុខ ខ្លា ខាង ខុស",
+        "សុខ សុខសប្បាយ ខាង ក្រោយ",
+        "ម្ដាយ​មក​ផ្សារ។",
+        "យើង​ដើរ​លេង។"
       ]
     },
     {
       "id": "bottom-z-slash",
       "newKeys": ["KeyZ", "Slash"],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 15 line 1]",
-        "[KHMER TEXT: lesson 15 line 2]",
-        "[KHMER TEXT: lesson 15 line 3]",
-        "[KHMER TEXT: lesson 15 line 4]",
-        "[KHMER TEXT: lesson 15 line 5]"
+        "ឋឋ ឋា រដ្ឋ ឋាន",
+        "ប៊ិច ស៊ុប ហ៊ាន ហ៊ុន",
+        "រដ្ឋ និដ្ឋាន ឋាន ប៊ិច",
+        "ស៊ុប ហ៊ាន ប៊ិច ហ៊ុន រដ្ឋ",
+        "ក្មេង​ហ៊ាន​និយាយ។"
       ]
     },
     {
       "id": "shift-capitals",
-      "newKeys": ["ShiftLeft", "ShiftRight", "Quote"],
+      "newKeys": ["ShiftLeft", "ShiftRight", "Quote", "BracketLeft"],
       "shift": true,
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 16 line 1]",
-        "[KHMER TEXT: lesson 16 line 2]",
-        "[KHMER TEXT: lesson 16 line 3]",
-        "[KHMER TEXT: lesson 16 line 4]",
-        "[KHMER TEXT: lesson 16 line 5]"
+        "គោ ធំ ទឹក ភ្នំ ជើង",
+        "ខ្ញុំ អរគុណ ស្អាត ម៉ោង",
+        "ថ្ងៃ ឆ្កែ ឆ្មា ញ៉ាំ ប៉ា",
+        "រៀន សៀវភៅ ព្រះអាទិត្យ",
+        "អរគុណ​ម៉ាក់។"
       ]
     },
     {
       "id": "sentences",
       "newKeys": [],
-      "placeholder": true,
+      "draft": true,
       "lines": [
-        "[KHMER TEXT: lesson 17 line 1]",
-        "[KHMER TEXT: lesson 17 line 2]",
-        "[KHMER TEXT: lesson 17 line 3]",
-        "[KHMER TEXT: lesson 17 line 4]",
-        "[KHMER TEXT: lesson 17 line 5]"
+        "ខ្ញុំ​ទៅ​សាលា​រៀន។",
+        "ម្ដាយ​ទិញ​ផ្លែឈើ​នៅ​ផ្សារ។",
+        "ឆ្មា​ដេក​លើ​កៅអី។",
+        "យើង​អាន​សៀវភៅ​រាល់​ថ្ងៃ។",
+        "ព្រះអាទិត្យ​រះ​នៅ​ពេល​ព្រឹក។"
       ]
     }
   ]

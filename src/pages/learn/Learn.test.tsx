@@ -52,11 +52,11 @@ describe('Learn page', () => {
     expect(screen.getByRole('link', { name: /continue: lesson 6/i })).toBeInTheDocument();
   });
 
-  it('Khmer shows the plan with every lesson closed while the text is placeholders', () => {
+  it('Khmer shows the plan with the first lesson open', () => {
     useSettings.setState({ typingLang: 'km' });
     renderApp('/learn');
-    expect(screen.getByText(/khmer lessons are still being written/i)).toBeInTheDocument();
-    expect(within(screen.getByRole('list')).queryAllByRole('link')).toHaveLength(0);
+    expect(screen.queryByText(/khmer lessons are still being written/i)).toBeNull();
+    expect(within(screen.getByRole('list')).queryAllByRole('link').length).toBeGreaterThan(0);
   });
 });
 
@@ -120,9 +120,10 @@ describe('Lesson', () => {
     expect(screen.getByRole('heading', { name: /this lesson is locked/i })).toBeInTheDocument();
   });
 
-  it('a Khmer placeholder lesson says it is not ready', () => {
+  it('the first Khmer lesson opens with its practice text', () => {
     renderApp(`/learn/km/${first.id}`);
-    expect(screen.getByRole('heading', { name: /isn't ready yet/i })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /isn't ready yet/i })).toBeNull();
+    expect(screen.getByTestId('typing-text')).toBeInTheDocument();
   });
 
   it('an unknown lesson is a 404', () => {

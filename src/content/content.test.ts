@@ -28,10 +28,11 @@ describe('content files', () => {
     expect(wordsUpTo('en', 3).every((w) => /^[asdfjkl; ]+$/.test(w.text))).toBe(true);
   });
 
-  it('Khmer content is placeholders only until the owner writes it', () => {
-    expect(lessonsFor('km').every((l) => l.placeholder)).toBe(true);
-    expect(sentencePool('km').placeholder).toBe(true);
+  it('Khmer content is real text (Claude drafts for review), not placeholders', () => {
+    expect(lessonsFor('km').some((l) => l.placeholder)).toBe(false);
+    expect(sentencePool('km').placeholder).toBe(false);
     expect(sentencePool('en').placeholder).toBe(false);
+    expect(wordsUpTo('km', 16).length).toBeGreaterThan(0);
   });
 });
 

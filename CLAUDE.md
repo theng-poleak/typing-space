@@ -22,8 +22,11 @@ is in [docs/brief-v2.md](docs/brief-v2.md); resolved conflicts are in
   punctuation are allowed).
 - **Khmer UI labels:** Claude writes drafts in `km.json` and lists every one for the owner
   to review (`docs/km-ui-review.md`, regenerate with `npm run i18n:review`).
-- **Khmer practice text is written by the owner only.** Never write Khmer practice content.
-  Use placeholders like `[KHMER TEXT: home row lesson 1]` with `"placeholder": true`.
+- **Khmer practice text:** Claude drafts it (owner's decision, 2026-12-29), marked
+  `"draft": true`, and lists every piece for the owner to review (`docs/km-content-review.md`,
+  regenerate with `npm run content:review`). Keep it simple, everyday and child-safe. The
+  owner removes `"draft"` once a piece is checked. `[KHMER TEXT: …]` placeholders
+  (`"placeholder": true`) are still supported for text not written yet.
 - **UI language** (globe icon) and **typing language** (keyboard icon) are separate settings.
 - **Sound is off** until the user turns it on.
 - Never invent user numbers, reviews or testimonials.
@@ -76,6 +79,7 @@ npm run test:coverage  # coverage for src/engine and src/lib
 npm run typecheck
 npm run format         # Prettier
 npm run i18n:review    # regenerate docs/km-ui-review.md
+npm run content:review # regenerate docs/km-content-review.md
 npm run layouts:nida   # regenerate src/layouts/khmer-nida.json from scripts/data (XKB)
 npm run content:check  # validate lessons/words/sentences against the keys taught so far
 ```
