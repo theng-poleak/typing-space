@@ -1,21 +1,21 @@
-import { Link } from 'react-router';
-import { House, MapPinX } from 'lucide-react';
+import { House } from 'lucide-react';
 import { useT } from '../i18n/useT';
+import { LinkButton } from '../components/ui/Button';
 
 export function NotFoundPage() {
   const t = useT();
   return (
-    <section className="mx-auto flex max-w-xl flex-col items-center gap-5 text-center">
-      <MapPinX aria-hidden="true" className="size-16 text-berry-600" />
-      <h1 className="text-3xl font-bold">{t('notFound.title')}</h1>
-      <p className="text-lg">{t('notFound.body')}</p>
-      <Link
-        to="/"
-        className="flex min-h-14 items-center gap-2 rounded-2xl bg-sea-500 px-6 text-xl font-bold text-white hover:bg-sea-700"
-      >
-        <House aria-hidden="true" className="size-6" />
-        {t('notFound.cta')}
-      </Link>
+    <section className="flex max-w-2xl flex-col gap-6">
+      <p lang="en" aria-hidden="true" className="display text-96 text-muted">
+        404
+      </p>
+      <h1 className="display text-40">{t('notFound.title')}</h1>
+      <p className="text-20 text-muted">{t('notFound.body')}</p>
+      <div>
+        <LinkButton to="/" variant="primary" icon={House}>
+          {t('notFound.cta')}
+        </LinkButton>
+      </div>
     </section>
   );
 }

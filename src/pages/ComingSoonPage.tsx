@@ -1,24 +1,26 @@
-import { Link } from 'react-router';
 import { Gauge, Hammer } from 'lucide-react';
 import { useT } from '../i18n/useT';
 import type { TKey } from '../i18n/translate';
+import { LinkButton } from '../components/ui/Button';
 
-/** Friendly stand-in for pages built in later phases. */
+/** Stand-in for pages built in later phases. */
 export function ComingSoonPage({ title }: { title: TKey }) {
   const t = useT();
   return (
-    <section className="mx-auto flex max-w-xl flex-col items-center gap-5 rounded-3xl bg-sun-100 p-10 text-center">
-      <Hammer aria-hidden="true" className="size-16 text-sun-700" />
-      <h1 className="text-3xl font-bold">{t(title)}</h1>
-      <p className="text-xl font-semibold text-sun-700">{t('comingSoon.title')}</p>
-      <p className="text-lg">{t('comingSoon.body')}</p>
-      <Link
-        to="/test"
-        className="flex min-h-14 items-center gap-2 rounded-2xl bg-sea-500 px-6 text-xl font-bold text-white hover:bg-sea-700"
-      >
-        <Gauge aria-hidden="true" className="size-6" />
-        {t('comingSoon.cta')}
-      </Link>
+    <section className="flex max-w-2xl flex-col gap-6">
+      <h1 className="display text-64">{t(title)}</h1>
+      <div className="flex flex-col gap-4 rounded-card bg-surface p-8">
+        <p className="flex items-center gap-3 text-20 font-semibold">
+          <Hammer aria-hidden="true" className="size-6 text-muted" />
+          {t('comingSoon.title')}
+        </p>
+        <p className="text-16 text-muted">{t('comingSoon.body')}</p>
+        <div>
+          <LinkButton to="/test" variant="primary" icon={Gauge}>
+            {t('comingSoon.cta')}
+          </LinkButton>
+        </div>
+      </div>
     </section>
   );
 }

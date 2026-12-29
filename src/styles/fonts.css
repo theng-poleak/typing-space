@@ -1,0 +1,10 @@
+/* Only the faces and weights DESIGN.md uses. Fontsource sets font-display: swap.
+ * Khmer subsets are listed before Latin so Latin text picks the Latin files. */
+@import '@fontsource/kantumruy-pro/khmer-400.css';
+@import '@fontsource/kantumruy-pro/khmer-500.css';
+@import '@fontsource/kantumruy-pro/khmer-600.css';
+@import '@fontsource/kantumruy-pro/khmer-700.css';
+@import '@fontsource/kantumruy-pro/latin-400.css';
+@import '@fontsource/kantumruy-pro/latin-600.css';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';

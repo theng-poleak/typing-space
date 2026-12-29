@@ -1,38 +1,29 @@
 import { NavLink, Link } from 'react-router';
-import { Globe, Keyboard } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { useT } from '../i18n/useT';
-import { useSettings } from '../store/settings';
 import { MAIN_NAV } from './navItems';
-import { LanguageSwitch } from './LanguageSwitch';
+import { TypingLanguageSwitch, UiLanguageSwitch } from './LanguageSwitches';
 import { MuteButton } from './MuteButton';
+
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  `flex min-h-11 items-center gap-2 rounded-btn px-3 font-semibold transition-colors duration-[var(--motion-fast)] ${
+    isActive
+      ? 'bg-surface text-text underline decoration-primary decoration-2 underline-offset-8'
+      : 'text-muted hover:text-text'
+  }`;
 
 export function TopBar() {
   const t = useT();
-  const { uiLang, typingLang, setUiLang, setTypingLang } = useSettings();
-
   return (
-    <header className="border-b-2 border-sea-100 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-        <Link
-          to="/"
-          aria-label={t('a11y.home')}
-          className="flex items-center gap-2 text-2xl font-bold text-sea-700"
-        >
-          <img src="/favicon.svg" alt="" className="size-9" />
+    <header className="border-b border-border">
+      <div className="mx-auto flex max-w-[var(--content-max)] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
+        <Link to="/" aria-label={t('a11y.home')} lang="en" className="display text-28 text-text">
           TypingSpace
         </Link>
 
         <nav aria-label={t('a11y.mainMenu')} className="flex flex-wrap gap-1">
           {MAIN_NAV.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                `flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold ${
-                  isActive ? 'bg-sea-100 text-sea-700' : 'text-ink hover:bg-sea-50'
-                }`
-              }
-            >
+            <NavLink key={to} to={to} className={navClass}>
               <Icon aria-hidden="true" className="size-5" />
               {t(label)}
             </NavLink>
@@ -43,21 +34,13 @@ export function TopBar() {
           aria-label={t('a11y.settings')}
           className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2"
         >
-          <LanguageSwitch
-            icon={Globe}
-            label="settings.uiLanguage"
-            hint="settings.uiLanguageHint"
-            value={uiLang}
-            onChange={setUiLang}
-          />
-          <LanguageSwitch
-            icon={Keyboard}
-            label="settings.typingLanguage"
-            hint="settings.typingLanguageHint"
-            value={typingLang}
-            onChange={setTypingLang}
-          />
+          <UiLanguageSwitch />
+          <TypingLanguageSwitch />
           <MuteButton />
+          <NavLink to="/settings" className={navClass}>
+            <Settings aria-hidden="true" className="size-5" />
+            {t('nav.settings')}
+          </NavLink>
         </section>
       </div>
     </header>

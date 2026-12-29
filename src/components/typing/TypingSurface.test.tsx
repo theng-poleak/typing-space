@@ -38,8 +38,15 @@ describe('TypingSurface: keys mode', () => {
       key: 'A',
       code: 'KeyA',
       shiftKey: true,
+      repeat: false,
       timestamp: 1010,
     });
+  });
+
+  it('passes on whether the OS is repeating a held-down key', () => {
+    const { input, onCapture } = setup();
+    fireEvent.keyDown(input, { key: 'a', code: 'KeyA', repeat: true });
+    expect(onCapture).toHaveBeenCalledWith(expect.objectContaining({ repeat: true }));
   });
 
   it('lets Tab and shortcuts through without emitting', () => {

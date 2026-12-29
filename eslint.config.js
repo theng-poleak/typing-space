@@ -44,7 +44,7 @@ export default tseslint.config(
           },
           words: {
             // Allowed without a dictionary entry: numbers, punctuation/symbols, emoji and the brand.
-            exclude: ['[0-9!-/:-@[-`{-~\\s]+', /^\p{Emoji}+$/u, 'TypingSpace'],
+            exclude: ['[0-9!-/:-@[-`{-~\\s]+', /^\p{Emoji}+$/u, 'TypingSpace', 'Zero Startup'],
           },
         },
       ],

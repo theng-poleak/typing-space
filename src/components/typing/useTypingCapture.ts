@@ -108,6 +108,7 @@ export function useTypingCapture(
       code: e.code,
       key: e.key,
       shiftKey: e.shiftKey,
+      repeat: e.repeat,
       timestamp: now(),
     });
   };

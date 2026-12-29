@@ -1,20 +1,24 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  applyEvent,
+  applyInput,
+  createAutoResolver,
   createSession,
   extendTarget,
   getStats,
   isFinished,
   isPaused,
-  keyResolver,
   pause,
   resume,
+  textResolver,
   tick,
   type CaptureEvent,
   type SessionState,
 } from '../../engine';
 import { buildPracticeText } from '../../lib/speedText';
+import { isTouchOnly } from '../../lib/device';
+import type { CaptureMode } from '../../components/typing/useTypingCapture';
 import pool from '../../content/speedtest/en.json';
+import qwerty from '../../layouts/english-qwerty.json';
 
 export const DURATIONS = [15, 30, 60] as const;
 export type Duration = (typeof DURATIONS)[number];
@@ -45,6 +49,10 @@ export function phaseOf(state: SessionState): TestPhase {
 export function useSpeedTest(duration: Duration) {
   const [state, setState] = useState(() => newSession(duration));
   const [clock, setClock] = useState(now);
+  // Phones and tablets: read the on-screen keyboard through input events.
+  const [captureMode] = useState<CaptureMode>(() => (isTouchOnly() ? 'text' : 'keys'));
+  const resolver = useRef(createAutoResolver(qwerty.keys));
+  const [usingQwertyMap, setUsingQwertyMap] = useState(false);
   const phase = phaseOf(state);
 
   const restart = useCallback(() => {
@@ -65,19 +73,25 @@ export function useSpeedTest(duration: Duration) {
     };
   }, [phase]);
 
-  const onCapture = useCallback((event: CaptureEvent) => {
-    setState((s) => {
-      // "Press any key to restart": the key that resumes is not typed.
-      if (isPaused(s)) return resume(s, event.timestamp);
-      if (isFinished(s)) return s;
-      let next = applyEvent(s, event, keyResolver);
-      if (next.target.length - next.position < LOOKAHEAD) {
-        next = extendTarget(next, ' ' + buildPracticeText(pool.sentences, LOOKAHEAD * 2));
-      }
-      return next;
-    });
-    setClock(event.timestamp);
-  }, []);
+  const onCapture = useCallback(
+    (event: CaptureEvent) => {
+      // Resolve outside the state updater: the auto resolver remembers the layout switch.
+      const input = captureMode === 'text' ? textResolver(event) : resolver.current.resolve(event);
+      if (resolver.current.usingMap) setUsingQwertyMap(true);
+      setState((s) => {
+        // "Press any key to keep going": the key that resumes is not typed.
+        if (isPaused(s)) return resume(s, event.timestamp);
+        if (isFinished(s)) return s;
+        let next = applyInput(s, input, event.timestamp);
+        if (next.target.length - next.position < LOOKAHEAD) {
+          next = extendTarget(next, ' ' + buildPracticeText(pool.sentences, LOOKAHEAD * 2));
+        }
+        return next;
+      });
+      setClock(event.timestamp);
+    },
+    [captureMode],
+  );
 
   // pause() does nothing before the first key or after the end.
   const onFocusLost = useCallback(() => {
@@ -92,6 +106,8 @@ export function useSpeedTest(duration: Duration) {
     phase,
     stats,
     remainingMs: Math.max(0, duration * 1000 - stats.elapsedMs),
+    captureMode,
+    usingQwertyMap,
     onCapture,
     onFocusLost,
     restart,

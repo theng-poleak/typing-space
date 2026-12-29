@@ -44,8 +44,8 @@ export function TypingSurface({
         e.preventDefault();
         ref.current?.focus();
       }}
-      className={`relative cursor-text rounded-3xl border-4 bg-white p-6 transition-colors ${
-        focused ? 'border-sky-700' : 'border-sea-100'
+      className={`relative cursor-text rounded-card border-2 bg-surface px-6 py-8 transition-colors duration-[var(--motion-fast)] ${
+        focused ? 'border-link' : 'border-border'
       } ${className}`}
     >
       <textarea
@@ -69,8 +69,8 @@ export function TypingSurface({
       />
       <div aria-hidden="true">{children}</div>
       {!focused && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-3xl bg-white/80">
-          <span className="flex items-center gap-2 rounded-2xl bg-sky-100 px-5 py-3 text-xl font-semibold text-sky-700">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-card bg-bg/85">
+          <span className="flex items-center gap-2 rounded-btn border border-control bg-surface px-5 py-3 text-20 font-semibold">
             <MousePointerClick aria-hidden="true" className="size-6" />
             {t('test.focusHint')}
           </span>

@@ -9,6 +9,8 @@ export interface KeyEvent {
   /** Character or key name the OS produced, e.g. "a", "A", "Backspace" (KeyboardEvent.key). */
   key: string;
   shiftKey: boolean;
+  /** True when the OS repeats a held-down key. */
+  repeat?: boolean;
   /** Milliseconds from an injected clock. The engine never reads the time itself. */
   timestamp: number;
 }

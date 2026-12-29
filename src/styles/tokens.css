@@ -1,0 +1,57 @@
+/*
+ * Zero Startup design tokens — values copied from DESIGN.md. Change them there first.
+ * Dark is the default theme; <html data-theme="light"> switches to the light theme.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121412;
+  --surface: #1c1f1c;
+  --border: #343934;
+  --control-border: #6e766b;
+  --text: #f4f6f1;
+  --text-muted: #a3aa9f;
+  --primary: #c8f135;
+  --on-primary: #121412;
+  --link: #c8f135;
+  --error: #ff7a6b;
+  --reward: #ffd21f;
+  /* Outline for reward stars; DESIGN.md: light theme stars always get a dark outline. */
+  --reward-outline: transparent;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6f1;
+  --surface: #ffffff;
+  --border: #d5dad0;
+  --control-border: #7e867a;
+  --text: #121412;
+  --text-muted: #5a6157;
+  --primary: #1b34e8;
+  --on-primary: #ffffff;
+  --link: #1b34e8;
+  --error: #c22a1c;
+  --reward: #ffd21f;
+  --reward-outline: #121412;
+}
+
+:root {
+  /* The only decorative angle: the slash of the zero, about 28° from vertical. */
+  --slash-angle: 28deg;
+  /* tan(28°) ≈ 0.53: horizontal run per unit of height, for clip-path cuts. */
+  --slash-run: 0.53;
+
+  --content-max: 1120px;
+  --typing-max: 820px;
+
+  --font-display: 'Anton', 'Kantumruy Pro', sans-serif;
+  --font-ui: 'Kantumruy Pro', system-ui, sans-serif;
+  --font-typing-en: 'JetBrains Mono', ui-monospace, monospace;
+  --font-typing-km: 'Kantumruy Pro', sans-serif;
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

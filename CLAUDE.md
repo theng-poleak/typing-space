@@ -34,8 +34,9 @@ is in [docs/brief-v2.md](docs/brief-v2.md); resolved conflicts are in
 ## Design rules (summary — DESIGN.md is the source)
 
 - Every colour, size, radius and font comes from CSS variables in `src/styles/tokens.css`,
-  exposed to Tailwind in `src/index.css`. The default Tailwind palette and type scale are
-  switched off, so off-system values fail to compile. **No hard-coded colours in components.**
+  exposed to Tailwind in `src/index.css`. Tailwind's own palette, type scale, radii and
+  shadows are switched off (those classes produce no CSS), and `src/test/design.test.ts`
+  fails on hex colours or palette classes in components. **No hard-coded colours.**
 - Dark theme is the default (green `--primary`); light theme uses blue `--primary`.
 - Fonts (self-hosted `@fontsource`, only weights in use): Anton 400 uppercase for English
   display (28px+ only, few words); Kantumruy Pro for UI and all Khmer (Khmer display = 700);

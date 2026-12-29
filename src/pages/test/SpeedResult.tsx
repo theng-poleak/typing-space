@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Gauge, RotateCcw, Sparkles, Target, type LucideIcon } from 'lucide-react';
+import { RotateCcw, Target, Timer } from 'lucide-react';
 import { useT } from '../../i18n/useT';
 import { formatPercent, roundStat } from '../../lib/scoring';
 import { AdSlot } from '../../components/AdSlot';
+import { Button } from '../../components/ui/Button';
 import type { MissedKey, TypingStats } from '../../engine';
+import { MissedKeys } from './MissedKeys';
+import { keyLabel } from '../../lib/keyLabel';
 
 /** Ignore Enter for a moment, so a key pressed as time runs out doesn't skip the result. */
 const ENTER_GRACE_MS = 800;
@@ -12,16 +15,6 @@ interface SpeedResultProps {
   stats: TypingStats;
   missed: readonly MissedKey[];
   onAgain: () => void;
-}
-
-function BigStat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
-  return (
-    <div className="flex flex-col items-center gap-1 rounded-3xl bg-sea-50 p-6">
-      <Icon aria-hidden="true" className="size-10 text-sea-700" />
-      <span className="text-6xl font-bold tabular-nums text-sea-700">{value}</span>
-      <span className="text-lg font-semibold">{label}</span>
-    </div>
-  );
 }
 
 export function SpeedResult({ stats, missed, onAgain }: SpeedResultProps) {
@@ -40,64 +33,63 @@ export function SpeedResult({ stats, missed, onAgain }: SpeedResultProps) {
     };
   }, [onAgain]);
 
+  const top = missed[0];
+  const advice =
+    stats.errors === 0 || !top
+      ? t('result.noMistakes')
+      : t(stats.errors === 1 ? 'result.oneMistake' : 'result.mistakes', {
+          n: stats.errors,
+          key: keyLabel(top.char, t),
+        });
+
   return (
-    <section className="flex flex-col gap-6">
-      <h2
-        ref={headingRef}
-        tabIndex={-1}
-        className="flex items-center justify-center gap-3 text-4xl font-bold text-sea-700 focus:outline-none"
-      >
-        <Sparkles aria-hidden="true" className="size-9 text-sun-400" />
+    <section className="flex flex-col gap-10">
+      <h2 ref={headingRef} tabIndex={-1} className="display text-40 focus:outline-none">
         {t('result.title')}
       </h2>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <BigStat icon={Gauge} label={t('result.wpm')} value={String(roundStat(stats.wpm))} />
-        <BigStat
-          icon={Target}
-          label={t('result.accuracy')}
-          value={formatPercent(stats.netAccuracy)}
-        />
+      <div className="flex flex-wrap items-end gap-x-12 gap-y-6">
+        <p className="flex flex-col">
+          <span lang="en" className="display text-96 leading-none text-primary">
+            {roundStat(stats.wpm)}
+          </span>
+          <span className="text-20 font-semibold">{t('result.wpm')}</span>
+        </p>
+        <dl className="flex flex-wrap gap-x-10 gap-y-3 pb-2 text-20">
+          <div className="flex items-center gap-2">
+            <Target aria-hidden="true" className="size-5 text-muted" />
+            <dt className="text-muted">{t('result.accuracy')}</dt>
+            <dd className="font-semibold tabular-nums">{formatPercent(stats.rawAccuracy)}</dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <Timer aria-hidden="true" className="size-5 text-muted" />
+            <dt className="text-muted">{t('result.timeLabel')}</dt>
+            <dd className="font-semibold tabular-nums">
+              {t('result.seconds', { n: Math.round(stats.elapsedMs / 1000) })}
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-lg text-ink-soft">
-        <li>{t('result.firstTry', { n: formatPercent(stats.rawAccuracy) })}</li>
-        <li>{t('result.letters', { correct: stats.correctChars, typed: stats.typedChars })}</li>
-        {stats.correctedErrors > 0 && <li>{t('result.fixed', { n: stats.correctedErrors })}</li>}
-        <li>{t('result.time', { n: Math.round(stats.elapsedMs / 1000) })}</li>
-      </ul>
-
-      <div className="rounded-3xl bg-sun-100 p-6">
-        <h3 className="mb-3 text-xl font-bold text-sun-700">{t('result.missed')}</h3>
-        {missed.length === 0 ? (
-          <p className="text-lg">{t('result.noMissed')}</p>
-        ) : (
-          <ul className="flex flex-wrap gap-3">
-            {missed.map(({ char, count }) => (
-              <li key={char} className="flex items-center gap-2 rounded-2xl bg-white px-4 py-2">
-                <kbd className="min-w-10 rounded-lg border-2 border-sun-400 px-2 text-center text-2xl font-bold">
-                  {char === ' ' ? t('result.space') : char}
-                </kbd>
-                <span className="text-ink-soft">{t('result.missedCount', { n: count })}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="flex flex-col gap-4 rounded-card bg-surface p-6">
+        <p className="text-20 font-semibold">{advice}</p>
+        <MissedKeys missed={missed} />
+        <p className="text-14 text-muted">
+          {t('result.letters', { correct: stats.correctChars, typed: stats.typedChars })}
+          {stats.correctedErrors > 0 && ` · ${t('result.fixed', { n: stats.correctedErrors })}`}
+        </p>
       </div>
 
-      <div className="flex flex-col items-center gap-2">
-        <button
-          type="button"
-          onClick={onAgain}
-          className="flex min-h-16 items-center gap-3 rounded-2xl bg-sea-500 px-8 text-2xl font-bold text-white hover:bg-sea-700"
-        >
-          <RotateCcw aria-hidden="true" className="size-7" />
+      <div className="flex flex-wrap items-center gap-4">
+        <Button variant="primary" size="lg" icon={RotateCcw} onClick={onAgain}>
           {t('result.again')}
-        </button>
-        <span className="text-ink-soft">{t('result.againHint')}</span>
+        </Button>
+        <span className="text-16 text-muted">{t('result.againHint')}</span>
       </div>
 
-      <AdSlot />
+      <div className="pt-12">
+        <AdSlot />
+      </div>
     </section>
   );
 }

@@ -2,19 +2,21 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from '../test/renderApp';
-import { useSettings } from '../store/settings';
+import { DEFAULT_SETTINGS, useSettings } from '../store/settings';
 
-describe('TopBar and routing', () => {
+describe('TopBar, layout and routing', () => {
   beforeEach(() => {
-    useSettings.setState({ uiLang: 'en', typingLang: 'en', muted: false });
+    useSettings.setState(DEFAULT_SETTINGS);
   });
 
-  it('shows the home page with the four big buttons', () => {
+  it('home has the product name, one sentence and one main button to start typing', () => {
     renderApp('/');
     const main = screen.getByRole('main');
-    for (const name of [/learn/i, /play/i, /speed test/i, /progress/i]) {
-      expect(within(main).getByRole('link', { name })).toBeInTheDocument();
-    }
+    expect(within(main).getByRole('heading', { level: 1 })).toHaveTextContent('TypingSpace');
+    expect(within(main).getByRole('link', { name: /start typing/i })).toHaveAttribute(
+      'href',
+      '/test',
+    );
   });
 
   it('has separate switches for UI language and typing language', async () => {
@@ -35,14 +37,26 @@ describe('TopBar and routing', () => {
     expect(document.documentElement.lang).toBe('km');
   });
 
-  it('toggles sound', async () => {
+  it('sound starts off and can be turned on', async () => {
     const user = userEvent.setup();
     renderApp('/');
-    await user.click(screen.getByRole('button', { name: /sound on/i }));
-    expect(screen.getByRole('button', { name: /sound off/i })).toHaveAttribute(
+    const button = screen.getByRole('button', { name: /sound off/i });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    await user.click(button);
+    expect(screen.getByRole('button', { name: /sound on/i })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
+  });
+
+  it('uses the dark theme by default and the matching Zero Startup logo', () => {
+    renderApp('/');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(screen.getByRole('img', { name: 'Zero Startup' })).toHaveAttribute(
+      'src',
+      '/brand/zero-startup-dark-one-line.svg',
+    );
+    expect(screen.getByText('A Zero Startup project')).toBeInTheDocument();
   });
 
   it('shows a friendly page for unknown URLs', () => {

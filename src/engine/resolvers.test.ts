@@ -60,3 +60,19 @@ describe('textResolver', () => {
     expect(textResolver(key('a'))).toEqual({ kind: 'ignore' });
   });
 });
+
+describe('held-down keys (auto-repeat)', () => {
+  const repeat = (k: string, code = 'KeyA'): CaptureEvent => ({
+    type: 'key',
+    key: k,
+    code,
+    shiftKey: false,
+    repeat: true,
+    timestamp: 0,
+  });
+
+  it('a repeated letter types nothing, a repeated Backspace still deletes', () => {
+    expect(keyResolver(repeat('a'))).toEqual({ kind: 'ignore' });
+    expect(keyResolver(repeat('Backspace', 'Backspace'))).toEqual({ kind: 'backspace' });
+  });
+});

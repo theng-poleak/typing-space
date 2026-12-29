@@ -1,20 +1,30 @@
 import { useEffect, useId, useState } from 'react';
-import { ClipboardX, Pause, RotateCcw } from 'lucide-react';
+import { ClipboardX, Info, Pause, RotateCcw, Smartphone } from 'lucide-react';
 import { useT } from '../../i18n/useT';
 import { getTopMissed } from '../../engine';
 import { TypingSurface } from '../../components/typing/TypingSurface';
 import { TypingText } from '../../components/typing/TypingText';
+import { Button } from '../../components/ui/Button';
 import { LiveStats } from './LiveStats';
 import { SpeedResult } from './SpeedResult';
 import { useSpeedTest, type Duration } from './useSpeedTest';
 
 const PASTE_NOTICE_MS = 3000;
 
+function Notice({ icon: Icon, children }: { icon: typeof Info; children: string }) {
+  return (
+    <p className="flex items-center gap-2 text-16 text-muted">
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
+      {children}
+    </p>
+  );
+}
+
 export function SpeedTestRunner({ duration }: { duration: Duration }) {
   const t = useT();
   const textId = useId();
-  const { state, phase, stats, remainingMs, onCapture, onFocusLost, restart } =
-    useSpeedTest(duration);
+  const test = useSpeedTest(duration);
+  const { state, phase, stats, remainingMs, restart } = test;
   const [pasteNotice, setPasteNotice] = useState(false);
 
   useEffect(() => {
@@ -32,51 +42,61 @@ export function SpeedTestRunner({ duration }: { duration: Duration }) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <LiveStats stats={stats} remainingMs={remainingMs} />
 
       <p id={textId} className="sr-only">
         {state.target.join('')}
       </p>
-      <TypingSurface
-        mode="keys"
-        onCapture={onCapture}
-        onFocusLost={onFocusLost}
-        onPasteBlocked={() => {
-          setPasteNotice(true);
-        }}
-        describedBy={textId}
-      >
-        <TypingText
-          target={state.target}
-          status={state.status}
-          position={state.position}
-          lang="en"
-        />
+      <div className="relative">
+        <TypingSurface
+          mode={test.captureMode}
+          onCapture={test.onCapture}
+          onFocusLost={test.onFocusLost}
+          onPasteBlocked={() => {
+            setPasteNotice(true);
+          }}
+          describedBy={textId}
+        >
+          <TypingText
+            target={state.target}
+            status={state.status}
+            position={state.position}
+            lang="en"
+          />
+        </TypingSurface>
         {phase === 'paused' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl bg-sun-100/95">
-            <Pause aria-hidden="true" className="size-12 text-sun-700" />
-            <p className="text-3xl font-bold text-sun-700">{t('test.paused.title')}</p>
-            <p className="text-xl">{t('test.paused.body')}</p>
+          // Outside the typing surface so its button is reachable and announced.
+          <div
+            role="status"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-card bg-bg/95"
+          >
+            <p className="display flex items-center gap-3 text-40">
+              <Pause aria-hidden="true" className="size-9" />
+              {t('test.paused.title')}
+            </p>
+            <p className="text-20">{t('test.paused.body')}</p>
+            <Button icon={RotateCcw} onClick={restart}>
+              {t('test.startOver')}
+            </Button>
           </div>
         )}
-      </TypingSurface>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-lg text-ink-soft">{phase === 'ready' ? t('test.startHint') : ''}</p>
-        <button
-          type="button"
-          onClick={restart}
-          className="flex min-h-12 items-center gap-2 rounded-2xl bg-sky-100 px-5 text-lg font-semibold text-sky-700 hover:bg-sky-700 hover:text-white"
-        >
-          <RotateCcw aria-hidden="true" className="size-5" />
-          {t('test.newTest')}
-        </button>
       </div>
 
-      <div role="status" className="min-h-8 text-center">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          {phase === 'ready' && <Notice icon={Info}>{t('test.startHint')}</Notice>}
+          {test.usingQwertyMap && <Notice icon={Info}>{t('test.layoutFallback')}</Notice>}
+          {test.captureMode === 'text' && <Notice icon={Smartphone}>{t('test.phoneNote')}</Notice>}
+        </div>
+        <Button icon={RotateCcw} onClick={restart}>
+          {t('test.newTest')}
+        </Button>
+      </div>
+
+      <div role="status" className="min-h-8">
         {pasteNotice && (
-          <span className="inline-flex items-center gap-2 rounded-2xl bg-oops-bg px-4 py-2 text-lg text-oops">
+          <span className="inline-flex items-center gap-2 text-16 text-error">
             <ClipboardX aria-hidden="true" className="size-5" />
             {t('test.pasteBlocked')}
           </span>
