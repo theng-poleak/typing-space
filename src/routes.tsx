@@ -6,6 +6,10 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { TestPage } from './pages/test/TestPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { StyleguidePage } from './pages/styleguide/StyleguidePage';
+import { FocusLayout } from './components/FocusLayout';
+import { LearnPage } from './pages/learn/LearnPage';
+import { LessonPage } from './pages/learn/LessonPage';
+import { PlacementPage } from './pages/learn/PlacementPage';
 
 /**
  * Dev-only pages. `import.meta.env.DEV` is false in production builds, so this list is
@@ -25,7 +29,7 @@ export const routes: RouteObject[] = [
     element: <AppLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'learn', element: <ComingSoonPage title="nav.learn" /> },
+      { path: 'learn', element: <LearnPage /> },
       { path: 'play', element: <ComingSoonPage title="nav.play" /> },
       { path: 'test', element: <TestPage /> },
       { path: 'settings', element: <SettingsPage /> },
@@ -37,6 +41,14 @@ export const routes: RouteObject[] = [
       { path: 'privacy', element: <ComingSoonPage title="nav.privacy" /> },
       ...devRoutes,
       { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+  {
+    // Calm screens: no menu, footer or ads (DESIGN.md).
+    element: <FocusLayout />,
+    children: [
+      { path: 'learn/placement', element: <PlacementPage /> },
+      { path: 'learn/:lang/:lessonId', element: <LessonPage /> },
     ],
   },
 ];

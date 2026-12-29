@@ -1,5 +1,7 @@
 import { useEffect, useId, useState } from 'react';
-import { ClipboardX, Info, Keyboard, Pause, RotateCcw, Smartphone } from 'lucide-react';
+import { ClipboardX, Info, Keyboard, RotateCcw, Smartphone } from 'lucide-react';
+import { Notice } from '../../components/typing/Notice';
+import { PauseOverlay } from '../../components/typing/PauseOverlay';
 import { useT } from '../../i18n/useT';
 import { getTopMissed } from '../../engine';
 import { TypingSurface } from '../../components/typing/TypingSurface';
@@ -13,15 +15,6 @@ import { useSettings } from '../../store/settings';
 import { useProgress } from '../../store/progress';
 
 const PASTE_NOTICE_MS = 3000;
-
-function Notice({ icon: Icon, children }: { icon: typeof Info; children: string }) {
-  return (
-    <p className="flex items-center gap-2 text-16 text-muted">
-      <Icon aria-hidden="true" className="size-5 shrink-0" />
-      {children}
-    </p>
-  );
-}
 
 export function SpeedTestRunner(options: SpeedTestOptions) {
   const t = useT();
@@ -88,22 +81,7 @@ export function SpeedTestRunner(options: SpeedTestOptions) {
             compact={showKeyboard && !test.touch}
           />
         </TypingSurface>
-        {phase === 'paused' && (
-          // Outside the typing surface so its button is reachable and announced.
-          <div
-            role="status"
-            className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-card bg-bg/95"
-          >
-            <p className="display flex items-center gap-3 text-40">
-              <Pause aria-hidden="true" className="size-9" />
-              {t('test.paused.title')}
-            </p>
-            <p className="text-20">{t('test.paused.body')}</p>
-            <Button icon={RotateCcw} onClick={restart}>
-              {t('test.startOver')}
-            </Button>
-          </div>
-        )}
+        {phase === 'paused' && <PauseOverlay onStartOver={restart} />}
       </div>
 
       {showKeyboard && !test.touch ? (
