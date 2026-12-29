@@ -3,7 +3,6 @@
   "a11y.mainMenu": "Main menu",
   "a11y.settings": "Quick settings",
   "a11y.home": "TypingSpace home",
-
   "nav.learn": "Learn",
   "nav.play": "Games",
   "nav.test": "Speed Test",
@@ -12,10 +11,8 @@
   "nav.help": "Help",
   "nav.about": "About",
   "nav.privacy": "Privacy",
-
   "lang.en": "English",
   "lang.km": "ខ្មែរ",
-
   "settings.title": "Settings",
   "settings.uiLanguage": "Read in",
   "settings.uiLanguageHint": "The language of the words on screen",
@@ -34,22 +31,17 @@
   "settings.show": "Show",
   "settings.hide": "Hide",
   "settings.notSaved": "This browser can't save settings. They reset when you close the page.",
-
   "home.sentence": "Learn to type in English and Khmer with short lessons and games.",
   "home.start": "Start typing",
   "home.orTry": "Or try:",
-
   "footer.project": "A Zero Startup project",
   "footer.note": "Free. No account. Your progress stays on this device.",
-
   "comingSoon.title": "Coming soon",
   "comingSoon.body": "We are still building this part. Try the Speed Test for now.",
   "comingSoon.cta": "Start typing",
-
   "notFound.title": "This page is lost",
   "notFound.body": "Let's go back to the start.",
   "notFound.cta": "Go home",
-
   "test.title": "Speed Test",
   "test.duration": "Time",
   "test.seconds": "{n} sec",
@@ -69,7 +61,6 @@
   "test.khmerSoon.title": "Khmer test is coming soon",
   "test.khmerSoon.body": "Switch “Type in” to English to try the Speed Test now.",
   "test.khmerSoon.cta": "Type in English",
-
   "result.title": "Time's up",
   "result.wpm": "words per minute",
   "result.accuracy": "Accuracy",
@@ -85,11 +76,9 @@
   "result.space": "Space",
   "result.again": "Try again",
   "result.againHint": "or press Enter",
-
   "game.keyGarden.name": "Key Garden",
   "game.keyGarden.desc": "Press the glowing key to grow a flower.",
   "game.best": "Best: {n}",
-
   "styleguide.title": "Styleguide",
   "styleguide.colors": "Colours",
   "styleguide.dark": "Dark theme (default)",
@@ -103,5 +92,23 @@
   "styleguide.keyNext": "Next key",
   "styleguide.keyWrong": "Wrong key",
   "styleguide.progress": "Progress",
-  "styleguide.tiles": "Game tile"
+  "styleguide.tiles": "Game tile",
+  "keyboard.label": "On-screen keyboard",
+  "keyboard.next": "Next: {key} · {finger}",
+  "keyboard.nextShift": "Next: Shift + {key} · {finger}",
+  "keyboard.backspace": "Backspace",
+  "keyboard.tab": "Tab",
+  "keyboard.caps": "Caps",
+  "keyboard.enter": "Enter",
+  "keyboard.shift": "Shift",
+  "keyboard.space": "Space",
+  "finger.L5": "left little finger",
+  "finger.L4": "left ring finger",
+  "finger.L3": "left middle finger",
+  "finger.L2": "left index finger",
+  "finger.R2": "right index finger",
+  "finger.R3": "right middle finger",
+  "finger.R4": "right ring finger",
+  "finger.R5": "right little finger",
+  "finger.thumb": "thumb"
 }

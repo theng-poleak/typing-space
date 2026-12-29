@@ -18,8 +18,14 @@ function press(state: SessionState, keys: string[], start = 0, step = 100): Sess
   keys.forEach((k, i) => {
     const shiftKey = k.startsWith('Shift+');
     const code = shiftKey ? k.slice(6) : k;
-    const event: CaptureEvent = { type: 'key', code, key: '?', shiftKey, timestamp: 0 };
-    s = applyEvent(s, event, nida, start + i * step);
+    const event: CaptureEvent = {
+      type: 'key',
+      code,
+      key: '?',
+      shiftKey,
+      timestamp: start + i * step,
+    };
+    s = applyEvent(s, event, nida);
   });
   return s;
 }
@@ -28,7 +34,7 @@ function press(state: SessionState, keys: string[], start = 0, step = 100): Sess
 function commit(state: SessionState, chunks: string[], start = 0, step = 100): SessionState {
   let s = state;
   chunks.forEach((text, i) => {
-    s = applyEvent(s, { type: 'text', text, timestamp: 0 }, textResolver, start + i * step);
+    s = applyEvent(s, { type: 'text', text, timestamp: start + i * step }, textResolver);
   });
   return s;
 }
@@ -37,7 +43,7 @@ describe('Khmer with the built-in NiDA map', () => {
   it('types a coeng subscript as three keys in stored order: ក្រ = K, J, R', () => {
     const s = press(km('ក្រ'), ['KeyK', 'KeyJ', 'KeyR']);
     expect(s.status).toEqual(['correct', 'correct', 'correct']);
-    expect(s.finishedAt).not.toBeNull();
+    expect(s.endedAt).not.toBeNull();
   });
 
   it('a left-drawn vowel is typed after its consonant: កេ = K then E', () => {
@@ -124,7 +130,7 @@ describe('Khmer with the system keyboard (IME / text events)', () => {
   it('delete events act as Backspace', () => {
     let s = commit(km('កខគ'), ['ក', 'គ']);
     expect(s.status[1]).toBe('incorrect');
-    s = applyEvent(s, { type: 'delete', timestamp: 0 }, textResolver, 300);
+    s = applyEvent(s, { type: 'delete', timestamp: 300 }, textResolver);
     s = commit(s, ['ខ'], 400);
     expect(s.status).toEqual(['correct', 'corrected', 'pending']);
     expect(s.correctedErrors).toBe(1);
@@ -135,7 +141,6 @@ describe('Khmer with the system keyboard (IME / text events)', () => {
       km('ក'),
       { type: 'key', code: 'KeyK', key: 'ក', shiftKey: false, timestamp: 0 },
       textResolver,
-      0,
     );
     expect(s.position).toBe(0);
   });

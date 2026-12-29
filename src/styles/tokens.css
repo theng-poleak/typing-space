@@ -18,6 +18,13 @@
   --reward: #ffd21f;
   /* Outline for reward stars; DESIGN.md: light theme stars always get a dark outline. */
   --reward-outline: transparent;
+  /* Finger stripes on the on-screen keyboard (not in DESIGN.md; see docs/decisions.md #10).
+     Same colour for the same finger on both hands. Decorative: the finger is also named. */
+  --finger-little: #7fb8ff;
+  --finger-ring: #b89cff;
+  --finger-middle: #f2a6d6;
+  --finger-index: #6fd6c4;
+  --finger-thumb: #a3aa9f;
 }
 
 [data-theme='light'] {
@@ -34,6 +41,11 @@
   --error: #c22a1c;
   --reward: #ffd21f;
   --reward-outline: #121412;
+  --finger-little: #2f6fd0;
+  --finger-ring: #7a55d6;
+  --finger-middle: #b8479a;
+  --finger-index: #138a78;
+  --finger-thumb: #5a6157;
 }
 
 :root {
