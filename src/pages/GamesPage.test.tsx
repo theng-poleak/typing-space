@@ -10,21 +10,30 @@ describe('Games page', () => {
     useProgress.getState().reset();
   });
 
-  it('links to Key Garden; planned games are not links', () => {
+  it('links to the three games; planned games are not links', () => {
     renderApp('/play');
-    expect(screen.getByRole('link', { name: /Key Garden/ })).toHaveAttribute(
-      'href',
-      '/play/key-garden',
-    );
-    expect(screen.getByText('No best yet')).toBeInTheDocument();
+    for (const [name, href] of [
+      [/Key Garden/, '/play/key-garden'],
+      [/Balloon Pop/, '/play/balloon-pop'],
+      [/Cluster Builder/, '/play/cluster-builder'],
+    ] as const) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
+    expect(screen.getAllByText('No best yet')).toHaveLength(3);
     expect(screen.getByText('Letter Rain')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Letter Rain/ })).toBeNull();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(5);
+    expect(screen.getAllByText('Coming soon')).toHaveLength(3);
   });
 
   it('shows the saved best time', () => {
     useProgress.getState().recordGame('keyGarden', 12.3, 'lower');
     renderApp('/play');
     expect(screen.getByText('Best: 12.3 sec')).toBeInTheDocument();
+  });
+
+  it('shows Balloon Pop best as points', () => {
+    useProgress.getState().recordGame('balloonPop', 42, 'higher');
+    renderApp('/play');
+    expect(screen.getByText('Best: 42 points')).toBeInTheDocument();
   });
 });

@@ -31,7 +31,7 @@ export interface TestRecord {
 
 export const MAX_TESTS = 50;
 
-export type GameId = 'keyGarden';
+export type GameId = 'keyGarden' | 'balloonPop' | 'clusterBuilder';
 
 export interface GameRecord {
   /** Best score so far, or null before the first finished game. */

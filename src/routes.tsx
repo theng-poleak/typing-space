@@ -12,6 +12,8 @@ import { LessonPage } from './pages/learn/LessonPage';
 import { PlacementPage } from './pages/learn/PlacementPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { KeyGarden } from './games/keyGarden/KeyGarden';
+import { BalloonPop } from './games/balloonPop/BalloonPop';
+import { ClusterBuilder } from './games/clusterBuilder/ClusterBuilder';
 import { GamesPage } from './pages/GamesPage';
 
 /**
@@ -53,6 +55,8 @@ export const routes: RouteObject[] = [
       { path: 'learn/placement', element: <PlacementPage /> },
       { path: 'learn/:lang/:lessonId', element: <LessonPage /> },
       { path: 'play/key-garden', element: <KeyGarden /> },
+      { path: 'play/balloon-pop', element: <BalloonPop /> },
+      { path: 'play/cluster-builder', element: <ClusterBuilder /> },
     ],
   },
 ];

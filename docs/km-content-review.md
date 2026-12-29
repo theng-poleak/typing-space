@@ -76,6 +76,43 @@ A plain space in a lesson line separates practice groups; plain Space or Shift+S
 | ទឹក | water | 16 |
 | អរគុណ | thank you | 16 |
 
+## Cluster Builder clusters
+
+| Stack | With vowel | In the word | English meaning |
+|---|---|---|---|
+| ក្រ | ក្រុ | ក្រុង | city |
+| ស្រ | ស្រុ | ស្រុក | home town, country |
+| ប្រ | ប្រុ | ប្រុស | boy |
+| ត្រ | ត្រី | ត្រី | fish |
+| ព្រ | ព្រឹ | ព្រឹក | morning |
+| ខ្ម | ខ្មែ | ខ្មែរ | Khmer |
+| ក្ម | ក្មេ | ក្មេង | child |
+| ស្ល | ស្លឹ | ស្លឹក | leaf |
+| ខ្ល | ខ្លា | ខ្លា | tiger |
+| ថ្ល | ថ្លៃ | ថ្លៃ | price |
+| ផ្ក | ផ្កា | ផ្កា | flower |
+| ឆ្ក | ឆ្កែ | ឆ្កែ | dog |
+| ឆ្ម | ឆ្មា | ឆ្មា | cat |
+| ម្ដ | ម្ដា | ម្ដាយ | mother |
+| ក្ដ | ក្ដា | ក្ដារ | board |
+| ស្ដ | ស្ដា | ស្ដាប់ | to listen |
+| ថ្ង | ថ្ងៃ | ថ្ងៃ | day |
+| ល្ង | ល្ងា | ល្ងាច | evening |
+| ឆ្ង | ឆ្ងា | ឆ្ងាយ | far |
+| ឆ្ន | ឆ្នេ | ឆ្នេរ | beach |
+| ក្ន | ក្នុ | ក្នុង | in, inside |
+| ខ្ញ | ខ្ញុំ | ខ្ញុំ | I, me |
+| ស្អ | ស្អា | ស្អាត | clean, beautiful |
+| ប្អ | ប្អូ | ប្អូន | younger sibling |
+| ស្វ | ស្វា | ស្វាយ | mango |
+| ក្ប | ក្បា | ក្បាល | head |
+| ផ្ល | ផ្លូ | ផ្លូវ | road |
+| ផ្ទ | ផ្ទះ | ផ្ទះ | house |
+| ភ្ន | ភ្នំ | ភ្នំ | mountain |
+| ភ្ល | ភ្លៀ | ភ្លៀង | rain |
+| គ្ន | គ្នា | គ្នា | together |
+| ធ្ល | ធ្លា | ធ្លាក់ | to fall |
+
 ## Lessons
 
 ### Lesson 1: `home-f-j`

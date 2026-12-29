@@ -6,6 +6,7 @@ import enWords from './words/en.json';
 import kmWords from './words/km.json';
 import enSentences from './sentences/en.json';
 import kmSentences from './sentences/km.json';
+import kmClusters from './clusters/km.json';
 import {
   allowedChars,
   checkItems,
@@ -88,4 +89,20 @@ export function contentSummary(): string[] {
       SENTENCES[lang].items.filter((s) => s.placeholder).length;
     return `${lang}: ${String(lessons.length)} lessons, ${String(WORDS[lang].items.length)} words, ${String(SENTENCES[lang].items.length)} sentences, ${String(placeholders)} placeholder items`;
   });
+}
+
+export interface ClusterDef {
+  /** Consonant + coeng + subscript, e.g. ក្រ. */
+  stack: string;
+  /** The stack with its vowel, as it starts `word`, e.g. ក្រុ. */
+  syllable: string;
+  word: string;
+  /** English meaning, for the owner's review list. */
+  en: string;
+  draft?: boolean;
+}
+
+/** Khmer clusters for Cluster Builder. */
+export function clusterList(): readonly ClusterDef[] {
+  return (kmClusters as { items: ClusterDef[] }).items;
 }

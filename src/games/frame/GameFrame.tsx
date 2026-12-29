@@ -37,6 +37,9 @@ interface GameFrameProps {
   onInput: GameInputHandler;
   /** The play area. */
   children: (api: GameApi) => ReactNode;
+  /** A timed round: the timer counts down from here, then `onTimeUp` must finish the game. */
+  timeLimitMs?: number;
+  onTimeUp?: (api: GameApi) => void;
 }
 
 /**
@@ -46,7 +49,7 @@ interface GameFrameProps {
  */
 export function GameFrame(props: GameFrameProps) {
   const { id, lang, title, howTo, order, formatScore, announce, options } = props;
-  const { onReset, onInput, children } = props;
+  const { onReset, onInput, children, timeLimitMs, onTimeUp } = props;
   const t = useT();
   const muted = useSettings((s) => s.muted);
   const khmerInput = useSettings((s) => s.khmerInput);
@@ -118,6 +121,19 @@ export function GameFrame(props: GameFrameProps) {
   useEffect(() => {
     liveApi.current = api;
   });
+
+  // A timed round ends once, when the clock reaches the limit.
+  const timeUpFired = useRef(false);
+  useEffect(() => {
+    if (phase !== 'playing') return;
+    if (timeLimitMs === undefined || clock.elapsedMs < timeLimitMs) {
+      timeUpFired.current = false;
+      return;
+    }
+    if (timeUpFired.current) return;
+    timeUpFired.current = true;
+    onTimeUp?.({ ...liveApi.current, elapsedMs: timeLimitMs });
+  }, [phase, clock.elapsedMs, timeLimitMs, onTimeUp]);
 
   // Event handlers read the phase from a ref: calling the game from inside a state
   // updater could run it twice (React may call updaters twice in development).
@@ -219,8 +235,16 @@ export function GameFrame(props: GameFrameProps) {
       {header}
       <div className="flex items-center gap-2 text-20 tabular-nums">
         <Timer aria-hidden className="size-5 text-muted" />
-        <span className="sr-only">{t('game.frame.time')}</span>
-        <span className="font-semibold">{formatScore(clock.elapsedMs / 1000)}</span>
+        <span className="sr-only">
+          {t(timeLimitMs === undefined ? 'game.frame.time' : 'test.timeLeft')}
+        </span>
+        <span className="font-semibold">
+          {timeLimitMs === undefined
+            ? formatScore(clock.elapsedMs / 1000)
+            : t('game.frame.secondsLeft', {
+                n: Math.max(0, Math.ceil((timeLimitMs - clock.elapsedMs) / 1000)),
+              })}
+        </span>
       </div>
       <div className="relative">
         <p id={`${id}-announce`} className="sr-only" aria-live="polite">

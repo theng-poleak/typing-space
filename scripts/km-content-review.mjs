@@ -6,6 +6,7 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const lessons = read('src/content/lessons/km.json').lessons;
 const words = read('src/content/words/km.json').items;
 const sentences = read('src/content/sentences/km.json').items;
+const clusters = read('src/content/clusters/km.json').items;
 const nida = read('src/layouts/khmer-nida.json').keys;
 
 // Show the word mark (U+200B) as a thin "·" so word breaks are visible while reviewing.
@@ -53,6 +54,15 @@ ${itemRows(sentences)}
 |---|---|---|
 ${itemRows(words)}
 
+## Cluster Builder clusters
+
+| Stack | With vowel | In the word | English meaning |
+|---|---|---|---|
+${clusters
+  .filter((c) => c.draft)
+  .map((c) => `| ${c.stack} | ${c.syllable} | ${c.word} | ${c.en} |`)
+  .join('\n')}
+
 ## Lessons
 
 ${lessonParts.join('\n\n')}
@@ -61,5 +71,6 @@ writeFileSync('docs/km-content-review.md', md);
 const count =
   lessons.filter((l) => l.draft).length +
   words.filter((w) => w.draft).length +
-  sentences.filter((s) => s.draft).length;
+  sentences.filter((s) => s.draft).length +
+  clusters.filter((c) => c.draft).length;
 console.log(`Wrote docs/km-content-review.md (${count} draft items)`);

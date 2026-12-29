@@ -224,3 +224,25 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `game.dailySentence.name` | Daily Sentence | ប្រយោគប្រចាំថ្ងៃ | draft |
 | `game.dailySentence.desc` | One sentence for everyone, every day. | ប្រយោគមួយសម្រាប់គ្រប់គ្នា រៀងរាល់ថ្ងៃ។ | draft |
 | `game.frame.toLessons` | Go to lessons | ទៅកាន់មេរៀន | draft |
+| `game.frame.secondsLeft` | {n} sec | {n} វិនាទី | draft |
+| `game.balloonPop.howTo` | Words float up on balloons. Type a word to pop its balloon before it flies away. Pop balloons in a row for a combo and bonus points. You have 60 seconds. | ពាក្យអណ្ដែតឡើងលើប៉េងប៉ោង។ វាយពាក្យ ដើម្បីបំបែកប៉េងប៉ោង មុនវាហោះបាត់។ បំបែកជាប់ៗគ្នា ដើម្បីបានពិន្ទុបន្ថែម។ អ្នកមានពេល 60 វិនាទី។ | draft |
+| `game.balloonPop.speed` | Speed | ល្បឿន | draft |
+| `game.balloonPop.slow` | Slow | យឺត | draft |
+| `game.balloonPop.normal` | Normal | ធម្មតា | draft |
+| `game.balloonPop.points` | {n} points | {n} ពិន្ទុ | draft |
+| `game.balloonPop.scoreLabel` | points | ពិន្ទុ | draft |
+| `game.balloonPop.combo` | Combo ×{n} | ជាប់គ្នា ×{n} | draft |
+| `game.balloonPop.popped` | Balloons popped | ប៉េងប៉ោងដែលបានបំបែក | draft |
+| `game.balloonPop.bestCombo` | Best combo | ជាប់គ្នាច្រើនបំផុត | draft |
+| `game.balloonPop.typing` | Typing {word} | កំពុងវាយ {word} | draft |
+| `game.balloonPop.scoreNow` | Score: {n} points | ពិន្ទុ៖ {n} | draft |
+| `game.balloonPop.letGoHint` | Backspace lets go of a word. | ចុច Backspace ដើម្បីលែងពាក្យ។ | draft |
+| `game.clusterBuilder.howTo` | A Khmer cluster appears with its pieces. Press the keys in order to snap the pieces together. Build 10 clusters as fast as you can. This game is always in Khmer. | ចង្កោមអក្សរខ្មែរមួយលេចឡើង ជាមួយបំណែករបស់វា។ ចុចគ្រាប់ចុចតាមលំដាប់ ដើម្បីផ្គុំបំណែកចូលគ្នា។ ផ្គុំចង្កោម 10 ឲ្យលឿនតាមដែលអាចធ្វើបាន។ ល្បែងនេះជាភាសាខ្មែរជានិច្ច។ | draft |
+| `game.clusterBuilder.kind` | Clusters | ចង្កោម | draft |
+| `game.clusterBuilder.stacks` | Stacks | ជើងអក្សរ | draft |
+| `game.clusterBuilder.syllables` | With vowels | មានស្រៈ | draft |
+| `game.clusterBuilder.scoreLabel` | seconds for 10 clusters | វិនាទី សម្រាប់ចង្កោម 10 | draft |
+| `game.clusterBuilder.built` | Clusters | ចង្កោម | draft |
+| `game.clusterBuilder.inWord` | In the word {word} | ក្នុងពាក្យ {word} | draft |
+| `game.clusterBuilder.progress` | Cluster {n} of 10 | ចង្កោមទី {n} ក្នុងចំណោម 10 | draft |
+| `game.clusterBuilder.announce` | Build {cluster}. {n} of 10 built | ផ្គុំ {cluster}។ បានផ្គុំ {n} ក្នុងចំណោម 10 | draft |
