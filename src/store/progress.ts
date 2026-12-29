@@ -31,18 +31,32 @@ export interface TestRecord {
 
 export const MAX_TESTS = 50;
 
+export type GameId = 'keyGarden';
+
+export interface GameRecord {
+  /** Best score so far, or null before the first finished game. */
+  best: number | null;
+  plays: number;
+}
+
+/** Whether a lower score is better (time) or a higher one (points). */
+export type ScoreOrder = 'lower' | 'higher';
+
 interface ProgressData {
   lessons: Record<Lang, Record<string, LessonRecord>>;
   /** Placement result: lessons up to this index are unlocked. Null = not taken. */
   placement: Record<Lang, number | null>;
   /** Newest first. */
   tests: TestRecord[];
+  games: Partial<Record<GameId, GameRecord>>;
 }
 
 export interface ProgressState extends ProgressData {
   recordLesson: (lang: Lang, id: string, run: LessonRun, at: number) => void;
   setPlacement: (lang: Lang, startIndex: number) => void;
   recordTest: (test: TestRecord) => void;
+  /** Saves a finished game; returns true if it is a new best. */
+  recordGame: (id: GameId, score: number, order: ScoreOrder) => boolean;
   reset: () => void;
 }
 
@@ -50,13 +64,14 @@ export const EMPTY_PROGRESS: ProgressData = {
   lessons: { en: {}, km: {} },
   placement: { en: null, km: null },
   tests: [],
+  games: {},
 };
 
 export const PROGRESS_KEY = 'typingspace.progress';
 
 export const useProgress = create<ProgressState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       ...EMPTY_PROGRESS,
       recordLesson: (lang, id, run, at) => {
         set((s) => {
@@ -79,19 +94,33 @@ export const useProgress = create<ProgressState>()(
       recordTest: (test) => {
         set((s) => ({ tests: [test, ...s.tests].slice(0, MAX_TESTS) }));
       },
+      recordGame: (id, score, order) => {
+        const old = get().games[id];
+        const prevBest = old?.best ?? null;
+        const isBest =
+          prevBest === null || (order === 'lower' ? score < prevBest : score > prevBest);
+        const best = prevBest !== null && !isBest ? prevBest : score;
+        set((s) => ({
+          games: { ...s.games, [id]: { best, plays: (old?.plays ?? 0) + 1 } },
+        }));
+        return isBest;
+      },
       reset: () => {
         set({
           lessons: { en: {}, km: {} },
           placement: { en: null, km: null },
           tests: [],
+          games: {},
         });
       },
     }),
     {
       name: PROGRESS_KEY,
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => storage),
-      partialize: ({ lessons, placement, tests }) => ({ lessons, placement, tests }),
+      partialize: ({ lessons, placement, tests, games }) => ({ lessons, placement, tests, games }),
+      // v2 adds game records.
+      migrate: (persisted) => ({ ...EMPTY_PROGRESS, ...(persisted as object) }),
     },
   ),
 );

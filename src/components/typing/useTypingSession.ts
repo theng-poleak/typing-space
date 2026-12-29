@@ -2,35 +2,25 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   applyInput,
   BACKSPACE,
-  createAutoResolver,
-  createMapResolver,
   getStats,
   isFinished,
   isPaused,
   pause,
   resume,
-  textResolver,
   tick,
   type CaptureEvent,
-  type Resolver,
   type SessionState,
 } from '../../engine';
-import { isTouchOnly } from '../../lib/device';
 import { zwspBreakPoints } from '../../lib/khmer';
-import { buildReverseMap, nextKeyHint } from '../../lib/keyHints';
-import { ENGLISH_QWERTY, KHMER_NIDA, toKeyMap } from '../../layouts';
+import { nextKeyHint } from '../../lib/keyHints';
 import type { KhmerInput } from '../../store/settings';
 import type { Lang } from '../../lib/lang';
-import type { CaptureMode } from './useTypingCapture';
+import { pickInput, REVERSE } from './inputSetup';
 
 export type TypingPhase = 'ready' | 'running' | 'paused' | 'done';
 
 const TICK_MS = 100;
-const REVERSE = { en: buildReverseMap(ENGLISH_QWERTY), km: buildReverseMap(KHMER_NIDA) };
-const QWERTY_MAP = toKeyMap(ENGLISH_QWERTY);
-const NIDA_MAP = toKeyMap(KHMER_NIDA);
 const now = () => performance.now();
-const never = () => false;
 
 /** One typing run: the engine session plus the text as written (U+200B kept). */
 export interface TypingRun {
@@ -42,37 +32,6 @@ export function phaseOf(state: SessionState): TypingPhase {
   if (isFinished(state)) return 'done';
   if (isPaused(state)) return 'paused';
   return state.startedAt === null ? 'ready' : 'running';
-}
-
-/**
- * How keys are read. Phones always use text events. English: "auto" (OS layout first,
- * QWERTY fallback). Khmer: the built-in NiDA map, or the computer's own Khmer keyboard
- * (text events after IME composition).
- */
-interface InputSetup {
-  captureMode: CaptureMode;
-  /** Phones and tablets: no physical keys to point at. */
-  touch: boolean;
-  resolve: Resolver;
-  /** English only: true once the QWERTY fallback took over. */
-  usingMap: () => boolean;
-}
-
-function pickInput(lang: Lang, khmerInput: KhmerInput): InputSetup {
-  const textMode = { captureMode: 'text', resolve: textResolver, usingMap: never } as const;
-  if (isTouchOnly()) return { ...textMode, touch: true };
-  if (lang === 'km') {
-    if (khmerInput === 'system') return { ...textMode, touch: false };
-    const nida = createMapResolver(NIDA_MAP);
-    return { captureMode: 'keys', touch: false, resolve: nida, usingMap: never };
-  }
-  const auto = createAutoResolver(QWERTY_MAP);
-  return {
-    captureMode: 'keys',
-    touch: false,
-    resolve: auto.resolve,
-    usingMap: () => auto.usingMap,
-  };
 }
 
 export interface TypingSessionOptions {

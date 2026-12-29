@@ -79,6 +79,24 @@ describe('progress store', () => {
     expect(localStorage.getItem(PROGRESS_KEY)).toContain('"tests"');
   });
 
+  it('keeps the best game score in the right direction and counts plays', () => {
+    const { recordGame } = useProgress.getState();
+    expect(recordGame('keyGarden', 30, 'lower')).toBe(true);
+    expect(recordGame('keyGarden', 40, 'lower')).toBe(false);
+    expect(recordGame('keyGarden', 25, 'lower')).toBe(true);
+    expect(useProgress.getState().games.keyGarden).toEqual({ best: 25, plays: 3 });
+  });
+
+  it('migrates v1 progress by adding game records', async () => {
+    localStorage.setItem(
+      PROGRESS_KEY,
+      JSON.stringify({ state: { tests: [], lessons: { en: {}, km: {} } }, version: 1 }),
+    );
+    await useProgress.persist.rehydrate();
+    expect(useProgress.getState().games).toEqual({});
+    expect(useProgress.getState().placement).toEqual({ en: null, km: null });
+  });
+
   it('reset clears everything', () => {
     useProgress.getState().recordLesson('en', 'a', { stars: 3, speed: 1, accuracy: 99 }, 1);
     useProgress.getState().reset();
