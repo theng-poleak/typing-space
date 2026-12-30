@@ -145,6 +145,33 @@ describe('SuperZero runner', () => {
     expect(st.hearts).toBe(HEARTS);
   });
 
+  it("the hero's attack flies to a far monster, which falls when it lands", () => {
+    const s = settings();
+    let st = advance(only(createRunner(s), [makeDanger(1, 'ghost', 600, 0, ['sun'])]), 50, s);
+    st = typeAll(st, 100);
+    const shot = st.shots[0];
+    expect(shot).toBeDefined();
+    if (!shot) return;
+    expect(shot.toX).toBe(600);
+    expect(shot.ms).toBeGreaterThan(400);
+    // The ghost cannot hurt any more, and falls only when the shot lands.
+    expect(st.dangers[0]?.status).toBe('cleared');
+    expect(st.dangers[0]?.at).toBeCloseTo(100 + shot.ms);
+    [st] = runTo(st, 100, 100 + shot.ms + 100, s);
+    expect(st.shots).toHaveLength(0);
+  });
+
+  it('every fifth monster gets the combo shot', () => {
+    const s = settings();
+    let st = advance(
+      { ...only(createRunner(s), [makeDanger(1, 'ghost', 400, 0, ['sun'])]), beaten: 4 },
+      50,
+      s,
+    );
+    st = typeAll(st, 100);
+    expect(st.shots[0]?.combo).toBe(true);
+  });
+
   it('a red monster needs both its words', () => {
     const s = settings();
     let st = advance(

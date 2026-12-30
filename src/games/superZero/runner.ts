@@ -46,6 +46,17 @@ export interface Ledge {
   x1: number;
 }
 
+/** The hero's attack flying to a monster or fireball: it lands at `at + ms`. */
+export interface Shot {
+  id: number;
+  at: number;
+  ms: number;
+  fromX: number;
+  toX: number;
+  /** Every fifth monster gets the hero's combo skill. */
+  combo: boolean;
+}
+
 export interface Jump {
   start: number;
   fromX: number;
@@ -82,6 +93,7 @@ export interface RunnerState {
   beaten: number;
   /** Play time of the hero's last attack (for the attack animation). */
   attackAt: number | null;
+  shots: Shot[];
   missed: Record<string, number>;
   wrongCode: string | null;
   lastT: number;
@@ -109,6 +121,10 @@ export const CONTACT = 70;
 export const LEDGE_H = 64;
 export const JUMP_PX = 110;
 export const ATTACK_MS = 420;
+/** Shots fly this fast (px/s), taking at least SHOT_MIN_MS. */
+export const SHOT_SPEED = 650;
+const SHOT_MIN_MS = 150;
+export const COMBO_EVERY = 5;
 const FOOT = 30;
 const BUILD_AHEAD = VIEW_W * 2;
 const TRAP_W = 100;
@@ -274,6 +290,7 @@ export function createRunner(settings: Settings): RunnerState {
     cleared: 0,
     beaten: 0,
     attackAt: null,
+    shots: [],
     missed: {},
     wrongCode: null,
     lastT: 0,
@@ -451,6 +468,7 @@ export function advance(state: RunnerState, t: number, settings: Settings): Runn
   st = {
     ...st,
     dangers: st.dangers.filter((d) => d.x + d.w > behind),
+    shots: st.shots.filter((s) => t < s.at + s.ms),
     ledges: st.ledges.filter((l) => l.x1 > behind),
   };
   if (st.builtTo < heroX + BUILD_AHEAD) st = build(st, heroX + BUILD_AHEAD, settings);
@@ -496,14 +514,32 @@ export function typeKey(
 
   const done = target.done + 1;
   const finished = done >= target.words.length;
-  // Enemies and fireballs are fought (the hero attacks); only enemies count as beaten.
+  // Enemies and fireballs are fought: the hero's attack flies to them, and they fall when it
+  // lands (their `at`). Only enemies count as beaten.
   const fights = target.w === 0;
+  const fromX = state.heroX + 40;
+  const ms = Math.max(SHOT_MIN_MS, ((target.x - fromX) / SHOT_SPEED) * 1000);
+  const shot: Shot = {
+    id: state.nextId,
+    at: t,
+    ms,
+    fromX,
+    toX: target.x,
+    combo: finished && isEnemy(target) && (state.beaten + 1) % COMBO_EVERY === 0,
+  };
   const next: RunnerState = {
     ...base,
     typed: 0,
+    nextId: fights ? state.nextId + 1 : state.nextId,
+    shots: fights ? [...state.shots, shot] : state.shots,
     dangers: base.dangers.map((d) =>
       d.id === target.id
-        ? { ...d, done, status: finished ? 'cleared' : d.status, at: finished ? t : d.at }
+        ? {
+            ...d,
+            done,
+            status: finished ? 'cleared' : d.status,
+            at: finished ? t + (fights ? ms : 0) : d.at,
+          }
         : d,
     ),
     target: finished ? null : target.id,

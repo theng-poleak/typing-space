@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface SpriteProps {
   /** URL of a horizontal sprite sheet: all frames in one row, same size. */
@@ -40,32 +40,42 @@ export function Sprite({
   const [shown, setShown] = useState({ run, frame: 0 });
   const frame = shown.run === run ? shown.frame : 0;
 
+  // The speed may change on every render (a hero getting faster): read it from a ref, so a
+  // new speed never restarts the run (that kept the run stuck on its first frame).
+  const fpsRef = useRef(fps);
+  useEffect(() => {
+    fpsRef.current = fps;
+  }, [fps]);
+  const moving = fps > 0;
+
   useEffect(() => {
     // fps 0 = stand still on the first frame.
-    if (fps <= 0) return;
+    if (!moving) return;
     if (reducedMotion()) {
       if (!loop) onDone?.();
       return;
     }
     let i = 0;
-    const id = window.setInterval(() => {
+    let id = 0;
+    const step = () => {
       i += 1;
       if (i >= frames) {
         if (!loop) {
-          window.clearInterval(id);
           onDone?.();
           return;
         }
         i = 0;
       }
       setShown({ run, frame: i });
-    }, 1000 / fps);
+      id = window.setTimeout(step, 1000 / Math.max(1, fpsRef.current));
+    };
+    id = window.setTimeout(step, 1000 / Math.max(1, fpsRef.current));
     return () => {
-      window.clearInterval(id);
+      window.clearTimeout(id);
     };
     // onDone is read when the run ends; restarting on its identity would loop forever.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [run, frames, fps, loop]);
+  }, [run, frames, moving, loop]);
 
   return (
     <div

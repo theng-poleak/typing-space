@@ -23,7 +23,6 @@ const WALL_PARALLAX = 0.6;
 const HERO_SIZE = 150;
 /** Frames have about 7% empty space under the feet. */
 const HERO_PAD = 0.07;
-const COMBO_EVERY = 5;
 
 function useStageScale() {
   const ref = useRef<HTMLDivElement>(null);
@@ -178,7 +177,8 @@ function Hero({
   const pose = poseAt(state, t, settings);
   const speed = speedOf(state, settings);
   const jump = state.jump;
-  const combo = state.beaten > 0 && state.beaten % COMBO_EVERY === 0;
+  // The combo skill plays for the shot that carries it (every fifth monster).
+  const combo = state.shots.at(-1)?.combo ?? false;
   const sheet =
     pose === 'jump'
       ? sheets.jump
@@ -216,6 +216,40 @@ function Hero({
   );
 }
 
+/** The hero's attacks flying to their monster, at chest height; gone once they land. */
+function Shots({
+  state,
+  camX,
+  t,
+  hero,
+}: {
+  state: RunnerState;
+  camX: number;
+  t: number;
+  hero: HeroSheets;
+}) {
+  return (
+    <>
+      {state.shots.map((shot) => {
+        const p = (t - shot.at) / shot.ms;
+        if (p < 0 || p >= 1) return null;
+        const fx = shot.combo ? hero.comboShot : hero.shot;
+        const x = shot.fromX + (shot.toX - shot.fromX) * p - camX;
+        return (
+          <img
+            key={shot.id}
+            src={fx.src}
+            alt=""
+            draggable={false}
+            className="absolute max-w-none"
+            style={{ left: x - fx.w / 2, top: FEET_Y - 75 - fx.h / 2, width: fx.w, height: fx.h }}
+          />
+        );
+      })}
+    </>
+  );
+}
+
 /** The dungeon, the floor with its gaps, the ghosts and the hero, for play time t. */
 export function Scene({
   state,
@@ -236,7 +270,15 @@ export function Scene({
   const { ref, scale } = useStageScale();
   // Load every pose before it is needed, so the hero never blinks out when the pose changes.
   useEffect(() => {
-    for (const src of [hero.walk, hero.run, hero.jump, hero.attack, hero.combo]) {
+    for (const src of [
+      hero.walk,
+      hero.run,
+      hero.jump,
+      hero.attack,
+      hero.combo,
+      hero.shot.src,
+      hero.comboShot.src,
+    ]) {
       const pic = new Image();
       pic.src = src;
     }
@@ -246,7 +288,11 @@ export function Scene({
     <div
       ref={ref}
       data-testid="superzero-stage"
-      className="relative w-full overflow-hidden rounded-card border border-border bg-bg"
+      className="relative w-full overflow-hidden rounded-card border border-border bg-bg select-none"
+      // The owner's art stays in place: nothing on the stage can be dragged out.
+      onDragStart={(e) => {
+        e.preventDefault();
+      }}
       style={{ aspectRatio: `${String(VIEW_W)} / ${String(VIEW_H)}` }}
     >
       <div
@@ -259,6 +305,7 @@ export function Scene({
         <Floor state={state} camX={camX} />
         <Hero state={state} t={t} sheets={hero} settings={settings} />
         <Dangers state={state} camX={camX} t={t} lang={lang} />
+        <Shots state={state} camX={camX} t={t} hero={hero} />
       </div>
       {children ? (
         <div className="absolute inset-x-0 top-2 flex justify-center px-2">{children}</div>

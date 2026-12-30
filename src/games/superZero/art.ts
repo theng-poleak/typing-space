@@ -35,6 +35,10 @@ import archerWalk from './art/archer/walk_sheet.png';
 import archerRun from './art/archer/run_sheet.png';
 import archerJump from './art/archer/jump_sheet.png';
 import archerAttack from './art/archer/attack_sheet.png';
+import archerCombo from './art/archer/combo_skill_sheet.webp';
+import fxArrow from './art/fx/arrow.png';
+import fxArrowCombo from './art/fx/arrow_combo.png';
+import fxSlash from './art/fx/slash.png';
 import portraitArcher from './art/portraits/archer.webp';
 import portraitAssassin from './art/portraits/assassin.webp';
 import portraitMage from './art/portraits/mage.webp';
@@ -49,6 +53,15 @@ export interface HeroSheets {
   jump: string;
   attack: string;
   combo: string;
+  /** The attack that flies to a monster (cut from the attack and combo frames). */
+  shot: Effect;
+  comboShot: Effect;
+}
+
+export interface Effect {
+  src: string;
+  w: number;
+  h: number;
 }
 
 export const REAPER: HeroSheets = {
@@ -57,6 +70,8 @@ export const REAPER: HeroSheets = {
   jump: reaperJump,
   attack: reaperAttack,
   combo: reaperCombo,
+  shot: { src: fxSlash, w: 105 * 0.8, h: 208 * 0.8 },
+  comboShot: { src: fxSlash, w: 105 * 1.2, h: 208 * 1.2 },
 };
 
 /** Heroes in the picker. Only heroes with frames can play; the rest wait for theirs. */
@@ -69,13 +84,14 @@ export const HEROES: readonly { id: HeroId; portrait: string; sheets: HeroSheets
   {
     id: 'archer',
     portrait: portraitArcher,
-    // No combo frames yet: the archer's attack plays instead.
     sheets: {
       walk: archerWalk,
       run: archerRun,
       jump: archerJump,
       attack: archerAttack,
-      combo: archerAttack,
+      combo: archerCombo,
+      shot: { src: fxArrow, w: 67 * 1.4, h: 45 * 1.4 },
+      comboShot: { src: fxArrowCombo, w: 169 * 0.55, h: 378 * 0.55 },
     },
   },
   { id: 'assassin', portrait: portraitAssassin, sheets: null },

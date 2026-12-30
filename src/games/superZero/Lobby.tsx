@@ -23,7 +23,13 @@ interface LobbyProps {
 export function Lobby({ hero, onHero, difficulty, onDifficulty, minutes, onMinutes }: LobbyProps) {
   const t = useT();
   return (
-    <div className="flex flex-col gap-5">
+    // The owner's art stays in place: pictures cannot be dragged out of the page.
+    <div
+      className="flex flex-col gap-5"
+      onDragStart={(e) => {
+        e.preventDefault();
+      }}
+    >
       <section aria-labelledby="sz-heroes" className="flex flex-col gap-2">
         <h3 id="sz-heroes" className="text-16 font-semibold">
           {t('game.superZero.pickHero')}
@@ -50,6 +56,7 @@ export function Lobby({ hero, onHero, difficulty, onDifficulty, minutes, onMinut
                   <img
                     src={h.portrait}
                     alt=""
+                    draggable={false}
                     width={192}
                     height={192}
                     className={`aspect-square w-full rounded-key ${ready ? '' : 'opacity-40'}`}
