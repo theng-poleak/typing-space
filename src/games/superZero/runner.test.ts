@@ -11,6 +11,7 @@ import {
   makeDanger,
   poseAt,
   speedOf,
+  wpmOf,
   targetOf,
   typeKey,
   wpm,
@@ -78,7 +79,7 @@ describe('SuperZero runner', () => {
     expect(st.wrongKeys).toBe(0);
     [st] = runTo(st, 0, 2000, s);
     expect(st.heroX).toBeCloseTo(speedOf(st, s) * 2, -1);
-    expect(poseAt(st, 2000, s)).toBe('walk');
+    expect(poseAt(st, 2000, s)).toBe('run');
   });
 
   it('gets slowly faster', () => {
@@ -233,13 +234,43 @@ describe('SuperZero runner', () => {
     let st = advance(start, 50, s);
     expect(targetOf(st)?.id).toBe(1);
     // The fireball flies closer than the ghost; with nothing typed it takes over…
-    const [idle] = runTo(st, 50, 2500, s);
+    const [idle] = runTo(st, 50, 2100, s);
     expect(targetOf(idle)?.id).toBe(2);
     // …but not while "cat" is half typed.
     st = typeKey(st, 'c', null, 60);
-    [st] = runTo(st, 60, 2500, s);
+    [st] = runTo(st, 60, 2100, s);
     expect(targetOf(st)?.id).toBe(1);
   });
+
+  it.each(['easy', 'normal', 'hard'] as const)(
+    'the %s road asks for its typing speed (30, 60, 90 WPM)',
+    (difficulty) => {
+      // Count the keys on many roads, against the time to run them at pace 1.
+      const keys = (d: Danger) =>
+        d.words.reduce((n, w) => n + w.length + 1, 0) + (d.thrower ? 4 : 0);
+      let total = 0;
+      let px = 0;
+      let speed = 0;
+      for (let seed = 1; seed <= 40; seed += 1) {
+        const s = settings({
+          difficulty,
+          words: ['river', 'house', 'green', 'table', 'apple', 'sun', 'cat', 'water'],
+          rng: seeded(seed),
+        });
+        const st = createRunner(s);
+        speed = speedOf({ ...st, pace: 1 }, s);
+        const last = st.dangers.at(-1);
+        const first = st.dangers[0];
+        if (!last || !first) continue;
+        total += st.dangers.filter((d) => d !== last).reduce((n, d) => n + keys(d), 0);
+        px += last.x - first.x;
+      }
+      const wpm = total / 5 / (px / speed / 60);
+      const want = wpmOf(difficulty);
+      expect(wpm).toBeGreaterThan(want * 0.75);
+      expect(wpm).toBeLessThan(want * 1.15);
+    },
+  );
 
   it('jumps up onto a raised road and down again', () => {
     const s = settings();

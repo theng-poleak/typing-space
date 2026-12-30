@@ -128,18 +128,23 @@ export const COMBO_EVERY = 5;
 const FOOT = 30;
 const BUILD_AHEAD = VIEW_W * 2;
 const TRAP_W = 100;
-const PACE_PER_MIN = 0.05;
-const PACE_MAX = 1.6;
+/** The run starts a little below the level's typing speed, reaches it after about two
+ * minutes, and can go a little above it. A lost heart slows it down again. */
+export const PACE_START = 0.85;
+const PACE_PER_MIN = 0.075;
+const PACE_MAX = 1.1;
 const PACE_DROP = 0.1;
 /** Fireballs carry a short word. */
 const FIREBALL_LEN = 3;
+/** Floor after a danger is never shorter than this (words must not overlap). */
+const MIN_GAP = 140;
 
 interface Tuning {
-  /** Hero speed at the start, px/s. */
+  /** The typing speed the level asks for, words per minute (5 key presses = 1 word). */
+  wpm: number;
+  /** Hero speed at pace 1, px/s. */
   speed: number;
-  /** Floor between two things on the road, px. */
-  space: [number, number];
-  /** Chances of each thing after a stretch of floor (the rest: nothing). */
+  /** Chances of each thing on the road (they add up to 1). */
   pit: number;
   trap: number;
   ledge: number;
@@ -148,51 +153,69 @@ interface Tuning {
   throwChance: number;
   /** Fireball speed, px/s (on top of the hero's own speed towards it). */
   fireball: number;
+  /** Pit widths, px. */
   gap: [number, number];
   maxLen: number;
+  /** Words on a pit or trap, a ghost and a red monster. */
+  trapWords: number;
+  ghostWords: number;
+  monsterWords: number;
 }
 
+/** Easy fits 30 WPM, Normal 60, Hard 90. */
 const TUNING: Record<Difficulty, Tuning> = {
   easy: {
-    speed: 70,
-    space: [700, 1100],
-    pit: 0.15,
-    trap: 0.2,
-    ledge: 0.15,
-    ghost: 0.3,
-    monster: 0.1,
+    wpm: 30,
+    speed: 140,
+    pit: 0.17,
+    trap: 0.25,
+    ledge: 0.08,
+    ghost: 0.35,
+    monster: 0.15,
     throwChance: 0.3,
     fireball: 40,
     gap: [80, 110],
     maxLen: 4,
+    trapWords: 1,
+    ghostWords: 1,
+    monsterWords: 2,
   },
   normal: {
-    speed: 100,
-    space: [600, 1000],
+    wpm: 60,
+    speed: 220,
     pit: 0.15,
-    trap: 0.2,
-    ledge: 0.12,
-    ghost: 0.3,
-    monster: 0.15,
+    trap: 0.25,
+    ledge: 0.07,
+    ghost: 0.33,
+    monster: 0.2,
     throwChance: 0.5,
     fireball: 70,
     gap: [100, 140],
     maxLen: 6,
+    trapWords: 1,
+    ghostWords: 1,
+    monsterWords: 2,
   },
   hard: {
-    speed: 130,
-    space: [500, 900],
+    wpm: 90,
+    speed: 280,
     pit: 0.15,
-    trap: 0.2,
-    ledge: 0.1,
-    ghost: 0.3,
-    monster: 0.2,
+    trap: 0.23,
+    ledge: 0.06,
+    ghost: 0.31,
+    monster: 0.25,
     throwChance: 0.7,
-    fireball: 110,
+    fireball: 100,
     gap: [120, 170],
     maxLen: 99,
+    trapWords: 2,
+    ghostWords: 2,
+    monsterWords: 3,
   },
 };
+
+/** The level's typing speed, words per minute. */
+export const wpmOf = (difficulty: Difficulty) => TUNING[difficulty].wpm;
 
 export const codePoints = (s: string): string[] => Array.from(s.normalize('NFC'));
 
@@ -227,45 +250,50 @@ export function makeDanger(
   };
 }
 
-/** Build the road until `to`: a stretch of floor, then maybe one thing on the road. The
- * first screen is always clear. */
+/** Key presses needed for a danger: each word and its Space, and a fireball's word. */
+const keysFor = (d: Danger) =>
+  d.words.reduce((n, w) => n + codePoints(w).length + 1, 0) + (d.thrower ? FIREBALL_LEN + 1 : 0);
+
+/** Build the road until `to`. After each danger comes floor long enough to type the next
+ * one at the level's speed: words arrive at exactly the level's WPM (at pace 1). The first
+ * screen is always clear. */
 function build(state: RunnerState, to: number, settings: Settings): RunnerState {
   const tune = TUNING[settings.difficulty];
-  let x = state.builtTo;
+  // px the hero runs while one key is typed at the level's speed.
+  const pxPerKey = tune.speed / ((tune.wpm * 5) / 60);
+  let x = Math.max(state.builtTo, VIEW_W + 100);
   let id = state.nextId;
   const dangers = [...state.dangers];
   const ledges = [...state.ledges];
+  const words = (n: number) => Array.from({ length: n }, () => pick(settings));
   while (x < to) {
-    x += between(settings.rng, tune.space);
-    if (x <= VIEW_W) continue;
     const roll = settings.rng();
     const pitTo = tune.pit;
     const trapTo = pitTo + tune.trap;
     const ledgeTo = trapTo + tune.ledge;
-    const enemyTo = ledgeTo + tune.ghost + tune.monster;
+    const ghostTo = ledgeTo + tune.ghost;
+    let d: Danger;
     if (roll < pitTo) {
-      const w = between(settings.rng, tune.gap);
-      dangers.push(makeDanger(id, 'pit', x, w, [pick(settings)]));
-      x += w;
+      d = makeDanger(id, 'pit', x, between(settings.rng, tune.gap), words(tune.trapWords));
     } else if (roll < trapTo) {
       const kind = TRAP_KINDS[Math.floor(settings.rng() * TRAP_KINDS.length)] ?? 'spikes';
-      dangers.push(makeDanger(id, kind, x, TRAP_W, [pick(settings)]));
-      x += TRAP_W;
+      d = makeDanger(id, kind, x, TRAP_W, words(tune.trapWords));
     } else if (roll < ledgeTo) {
-      const len = 360 + settings.rng() * 320;
+      // A short raised road: a breather with nothing to type.
+      const len = 320 + settings.rng() * 120;
       ledges.push({ x0: x, x1: x + len });
-      x += len;
+      x += len + 2 * MIN_GAP;
       continue;
-    } else if (roll < enemyTo) {
-      const monster = roll >= ledgeTo + tune.ghost;
-      const words = monster ? [pick(settings), pick(settings)] : [pick(settings)];
-      const d = makeDanger(id, monster ? 'monster' : 'ghost', x, 0, words);
-      d.thrower = settings.rng() < tune.throwChance;
-      dangers.push(d);
     } else {
-      continue;
+      const monster = roll >= ghostTo;
+      const n = monster ? tune.monsterWords : tune.ghostWords;
+      d = makeDanger(id, monster ? 'monster' : 'ghost', x, 0, words(n));
+      d.thrower = settings.rng() < tune.throwChance;
     }
+    dangers.push(d);
     id += 1;
+    const floor = keysFor(d) * pxPerKey * between(settings.rng, [0.9, 1.1]);
+    x += Math.max(d.w + MIN_GAP, floor);
   }
   return { ...state, builtTo: x, nextId: id, dangers, ledges };
 }
@@ -281,7 +309,7 @@ export function createRunner(settings: Settings): RunnerState {
     hearts: HEARTS,
     safeUntil: 0,
     hitAt: null,
-    pace: 1,
+    pace: PACE_START,
     builtTo: 0,
     nextId: 1,
     rightKeys: 0,
@@ -384,7 +412,7 @@ function hit(state: RunnerState, id: number, t: number): RunnerState {
     hearts: Math.max(0, state.hearts - 1),
     safeUntil: t + SAFE_MS,
     hitAt: t,
-    pace: Math.max(1, state.pace - PACE_DROP),
+    pace: Math.max(PACE_START, state.pace - PACE_DROP),
   };
 }
 

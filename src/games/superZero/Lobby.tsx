@@ -4,7 +4,7 @@ import { Segmented } from '../../components/ui/Segmented';
 import { HEROES, type HeroId } from './art';
 import type { Difficulty } from './runner';
 
-export type Minutes = '10' | '20' | '30';
+export type Minutes = '5' | '10' | '15';
 
 /** Levels 1 to 20; every fifth is a boss fight. */
 const LEVELS = Array.from({ length: 20 }, (_, i) => i + 1);
@@ -116,13 +116,14 @@ export function Lobby({ hero, onHero, difficulty, onDifficulty, minutes, onMinut
           <Segmented
             label={t('game.superZero.length')}
             value={minutes}
-            options={(['10', '20', '30'] as const).map((m) => ({
+            options={(['5', '10', '15'] as const).map((m) => ({
               value: m,
               label: t('game.superZero.minutes', { n: Number(m) }),
             }))}
             onChange={onMinutes}
           />
         </div>
+        <p className="text-14 text-muted">{t('game.superZero.paceNote')}</p>
       </section>
     </div>
   );

@@ -40,7 +40,7 @@ export function SuperZero() {
   const lang = useSettings((s) => s.typingLang);
   const showKeyboard = useSettings((s) => s.showKeyboard);
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
-  const [minutes, setMinutes] = useState<Minutes>('10');
+  const [minutes, setMinutes] = useState<Minutes>('5');
   const [hero, setHero] = useState<HeroId>('reaper');
   const sheets = HEROES.find((h) => h.id === hero)?.sheets ?? REAPER;
   const words = useMemo(

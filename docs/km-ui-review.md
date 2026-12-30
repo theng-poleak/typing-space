@@ -6,7 +6,7 @@ Khmer labels are written by Claude. **approved** = checked by the owner (snapsho
 `src/i18n/km.json` directly, then run the script again; after a review, run
 `npm run i18n:review -- --approve`. Keep `{placeholders}` unchanged.
 
-Drafts: 49 of 432.
+Drafts: 50 of 433.
 
 | Key | English | Khmer draft | Status |
 |---|---|---|---|
@@ -414,7 +414,7 @@ Drafts: 49 of 432.
 | `nav.superZero` | SuperZero | SuperZero | **draft** |
 | `game.superZero.name` | SuperZero | SuperZero | **draft** |
 | `game.superZero.desc` | Run through the dungeon and beat ghosts with words. | រត់កាត់គុកក្រោមដី ហើយឈ្នះខ្មោចដោយពាក្យ។ | **draft** |
-| `game.superZero.howTo` | Your hero runs by itself. Every trap, pit and monster has a word: type it, then Space, before you reach it. In time, your hero jumps the trap or beats the monster. Too late, you lose a heart, and you are safe for 5 seconds. A red monster needs two words, and some monsters throw a fireball first. You have 3 hearts. Play for 10, 20 or 30 minutes and see how far you get. | វីរបុរសរបស់អ្នករត់ដោយខ្លួនឯង។ អន្ទាក់ រណ្ដៅ និងបិសាចនីមួយៗមានពាក្យមួយ៖ វាយវា រួចចុច Space មុនពេលទៅដល់។ ទាន់ពេល វីរបុរសលោតរំលងអន្ទាក់ ឬយកឈ្នះបិសាច។ យឺតពេល អ្នកបាត់បេះដូងមួយ ហើយមានសុវត្ថិភាព ៥ វិនាទី។ បិសាចក្រហមត្រូវការពីរពាក្យ ហើយបិសាចខ្លះបាញ់គ្រាប់ភ្លើងមុន។ អ្នកមានបេះដូង ៣។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
+| `game.superZero.howTo` | Your hero runs by itself. Every trap, pit and monster has a word: type it, then Space, before you reach it. In time, your hero gets past the trap or beats the monster. Too late, you lose a heart, and you are safe for 5 seconds. A red monster needs more than one word (on Hard, so does everything), and some monsters throw a fireball first. You have 3 hearts. Play for 5, 10 or 15 minutes and see how far you get. | វីរបុរសរបស់អ្នករត់ដោយខ្លួនឯង។ អន្ទាក់ រណ្ដៅ និងបិសាចនីមួយៗមានពាក្យមួយ៖ វាយវា រួចចុច Space មុនពេលទៅដល់។ ទាន់ពេល វីរបុរសឆ្លងផុតអន្ទាក់ ឬយកឈ្នះបិសាច។ យឺតពេល អ្នកបាត់បេះដូងមួយ ហើយមានសុវត្ថិភាព ៥ វិនាទី។ បិសាចក្រហមត្រូវការច្រើនជាងមួយពាក្យ (នៅកម្រិតពិបាក អ្វីៗទាំងអស់ក៏ដូច្នោះដែរ) ហើយបិសាចខ្លះបាញ់គ្រាប់ភ្លើងមុន។ អ្នកមានបេះដូង ៣។ លេង ៥ ១០ ឬ ១៥ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
 | `game.superZero.typeWord` | Type: {word} | វាយ៖ {word} | **draft** |
 | `game.superZero.metres` | metres | ម៉ែត្រ | **draft** |
 | `game.superZero.distance` | {n} m | {n} ម | **draft** |
@@ -426,6 +426,7 @@ Drafts: 49 of 432.
 | `game.superZero.hard` | Hard | ពិបាក | **draft** |
 | `game.superZero.length` | Length | រយៈពេល | **draft** |
 | `game.superZero.minutes` | {n} min | {n} នាទី | **draft** |
+| `game.superZero.paceNote` | Easy fits a typing speed of about 30 WPM, Normal 60 WPM and Hard 90 WPM. The run starts a little slower and speeds up. | កម្រិតងាយសមនឹងល្បឿនវាយប្រហែល ៣០ WPM មធ្យម ៦០ WPM និងពិបាក ៩០ WPM។ ការរត់ចាប់ផ្ដើមយឺតបន្តិច ហើយលឿនឡើង។ | **draft** |
 | `game.frame.minSec` | {m}:{s} | {m}:{s} | **draft** |
 | `game.superZero.pickHero` | Pick your hero | ជ្រើសវីរបុរសរបស់អ្នក | **draft** |
 | `game.superZero.soon` | Coming soon | ឆាប់ៗនេះ | **draft** |
