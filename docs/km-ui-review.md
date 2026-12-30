@@ -414,14 +414,13 @@ Drafts: 49 of 432.
 | `nav.superZero` | SuperZero | SuperZero | **draft** |
 | `game.superZero.name` | SuperZero | SuperZero | **draft** |
 | `game.superZero.desc` | Run through the dungeon and beat ghosts with words. | រត់កាត់គុកក្រោមដី ហើយឈ្នះខ្មោចដោយពាក្យ។ | **draft** |
-| `game.superZero.howTo` | Type the words to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. End every word with Space. A ghost blocks the road: type its word to beat it. Play for 10, 20 or 30 minutes and see how far you get. | វាយពាក្យដើម្បីរត់កាត់គុកក្រោមដី។ វាយលឿន រត់លឿន។ រណ្ដៅ អន្ទាក់ និងជណ្ដើរ វីរបុរសលោតដោយខ្លួនឯង។ ចុច Space នៅចុងពាក្យនីមួយៗ។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យរបស់វាដើម្បីយកឈ្នះ។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
+| `game.superZero.howTo` | Type the letter next to your hero to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. A ghost blocks the road: type the word over it, then Space, to beat it. Play for 10, 20 or 30 minutes and see how far you get. | វាយអក្សរនៅក្បែរវីរបុរសរបស់អ្នក ដើម្បីរត់កាត់គុកក្រោមដី។ វាយលឿន រត់លឿន។ រណ្ដៅ អន្ទាក់ និងជណ្ដើរ វីរបុរសលោតដោយខ្លួនឯង។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យនៅលើវា រួចចុច Space ដើម្បីយកឈ្នះ។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
 | `game.superZero.beatGhost` | Beat the ghost | ឈ្នះខ្មោច | **draft** |
 | `game.superZero.typeWord` | Type: {word} | វាយ៖ {word} | **draft** |
 | `game.superZero.metres` | metres | ម៉ែត្រ | **draft** |
 | `game.superZero.distance` | {n} m | {n} ម | **draft** |
 | `game.superZero.distanceLabel` | Distance | ចម្ងាយ | **draft** |
 | `game.superZero.ghosts` | Ghosts beaten | ខ្មោចដែលបានឈ្នះ | **draft** |
-| `game.superZero.words` | Words | ពាក្យ | **draft** |
 | `game.superZero.errors` | Errors | កំហុស | **draft** |
 | `game.superZero.level` | Difficulty | កម្រិតលំបាក | **draft** |
 | `game.superZero.easy` | Easy | ងាយ | **draft** |
@@ -442,3 +441,4 @@ Drafts: 49 of 432.
 | `game.superZero.hero.assassin` | Assassin | អ្នកលបសម្លាប់ | **draft** |
 | `game.superZero.hero.mage` | Mage | គ្រូមន្ត | **draft** |
 | `game.superZero.hero.tank` | Knight | អ្នកចម្បាំង | **draft** |
+| `game.superZero.letters` | Letters typed | អក្សរដែលបានវាយ | **draft** |

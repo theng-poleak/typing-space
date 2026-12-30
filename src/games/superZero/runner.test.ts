@@ -32,23 +32,38 @@ const settings = (over: Partial<Settings> = {}): Settings => ({
   ...over,
 });
 
-/** Type the current word one key at a time, `gap` ms apart, from time t. */
-function typeWord(state: RunnerState, t: number, s: Settings, gap = 150): [RunnerState, number] {
+/** Type `n` right keys (default: what is to type now), `gap` ms apart, from time t. */
+function typeWord(
+  state: RunnerState,
+  t: number,
+  s: Settings,
+  gap = 150,
+  n = currentKeys(state).length - state.typed,
+): [RunnerState, number] {
   let st = state;
   let time = t;
-  for (const ch of currentKeys(state)) {
+  for (let i = 0; i < n; i += 1) {
     st = advance(st, time, s);
-    st = typeKey(st, ch, null, time, s);
+    st = typeKey(st, currentKeys(st)[st.typed] ?? '', null, time, s);
     time += gap;
   }
   return [st, time];
 }
 
+/** A ghost right in front, already engaged, with this word. */
+const facing = (st: RunnerState, word: string): RunnerState => ({
+  ...st,
+  gaps: [],
+  ledges: [],
+  enemies: [{ id: 1, x: 150, word, beatenAt: null }],
+  engaged: 1,
+});
+
 describe('SuperZero runner', () => {
   it('starts still, with a clear first screen and words to type', () => {
     const st = createRunner(settings());
     expect(st.heroX).toBe(0);
-    expect(st.road).toHaveLength(4);
+    expect(st.road).toHaveLength(6);
     expect(st.gaps.every((g) => g.x0 > 960)).toBe(true);
     expect(st.enemies.every((e) => e.x > 960)).toBe(true);
     expect(poseAt(st, 0)).toBe('stand');
@@ -57,8 +72,8 @@ describe('SuperZero runner', () => {
   it('moves only while right keys come, faster when typing faster', () => {
     const s = settings({ words: ['planet'] });
     const st = createRunner(s);
-    const [slow, slowEnd] = typeWord(st, 0, s, 400);
-    const [fast, fastEnd] = typeWord(st, 0, s, 100);
+    const [slow, slowEnd] = typeWord(st, 0, s, 400, 6);
+    const [fast, fastEnd] = typeWord(st, 0, s, 100, 6);
     expect(speedAt(fast, fastEnd)).toBeGreaterThan(speedAt(slow, slowEnd));
     const later = advance(fast, 5000, s);
     expect(speedAt(later, 5000)).toBe(0);
@@ -67,7 +82,7 @@ describe('SuperZero runner', () => {
   });
 
   it('a wrong key does not move the hero and is counted as missed', () => {
-    const s = settings({ words: ['cat'] });
+    const s = settings({ words: ['ccc'] });
     let st = createRunner(s);
     st = typeKey(st, 'x', 'KeyX', 0, s);
     expect(st.wrongKeys).toBe(1);
@@ -76,23 +91,31 @@ describe('SuperZero runner', () => {
     expect(speedAt(st, 10)).toBe(0);
   });
 
-  it('a word needs its Space before it counts', () => {
-    const s = settings({ words: ['cat'] });
-    let st = createRunner(s);
+  it("a ghost's word needs its Space before it counts", () => {
+    const s = settings({ words: ['ccc'] });
+    let st = facing(createRunner(s), 'cat');
     for (const ch of 'cat') st = typeKey(st, ch, null, 0, s);
-    expect(st.wordsTyped).toBe(0);
+    expect(st.beaten).toBe(0);
     st = typeKey(st, 'x', 'KeyX', 0, s);
     expect(st.missed).toEqual({ ' ': 1 });
     st = typeKey(st, ' ', 'Space', 0, s);
-    expect(st.wordsTyped).toBe(1);
+    expect(st.beaten).toBe(1);
   });
 
-  it('a finished road word brings a new one', () => {
-    const s = settings({ words: ['cat'] });
-    const [st] = typeWord(createRunner(s), 0, s);
-    expect(st.wordsTyped).toBe(1);
+  it('the road is single letters: each right one brings the next', () => {
+    const s = settings({ words: ['ccc'] });
+    let st = createRunner(s);
+    expect(currentKeys(st)).toEqual(['c']);
+    st = typeKey(st, 'c', 'KeyC', 0, s);
+    expect(st.letters).toBe(1);
     expect(st.typed).toBe(0);
-    expect(st.road).toHaveLength(4);
+    expect(st.road).toEqual(['c', 'c', 'c', 'c', 'c', 'c']);
+  });
+
+  it('road letters leave out marks that need a base letter', () => {
+    // ក + ា: only the consonant can come up on the road.
+    const s = settings({ words: ['\u1780\u17B6'] });
+    expect(new Set(createRunner(s).road)).toEqual(new Set(['\u1780']));
   });
 
   it('jumps gaps by itself and never falls', () => {
@@ -160,7 +183,7 @@ describe('SuperZero runner', () => {
       enemies: [{ id: 99, x: 300, word: 'sun', beatenAt: null }],
     };
     let t = 0;
-    for (let i = 0; i < 30 && st.engaged === null; i += 1) {
+    for (let i = 0; i < 300 && st.engaged === null; i += 1) {
       [st, t] = typeWord(st, t, s);
       st = advance(st, t, s);
     }
@@ -177,14 +200,24 @@ describe('SuperZero runner', () => {
     expect(after.heroX).toBeGreaterThan(300 - STOP_DIST);
   });
 
-  it('a ghost never takes over in the middle of a word', () => {
-    const s = settings({ words: ['cat'] });
+  it('a ghost in range becomes the thing to type; a second one waits its turn', () => {
+    const s = settings({ words: ['ccc'] });
     let st = createRunner(s);
-    st = { ...st, gaps: [], ledges: [], enemies: [{ id: 5, x: 150, word: 'sun', beatenAt: null }] };
-    st = typeKey(st, 'c', null, 0, s);
-    st = advance(st, 50, s);
-    expect(st.engaged).toBeNull();
-    expect(currentWord(st)).toBe('cat');
+    st = {
+      ...st,
+      gaps: [],
+      ledges: [],
+      enemies: [
+        { id: 5, x: 150, word: 'sun', beatenAt: null },
+        { id: 6, x: 200, word: 'map', beatenAt: null },
+      ],
+    };
+    st = advance(st, 0, s);
+    expect(st.engaged).toBe(5);
+    st = typeKey(st, 's', null, 10, s);
+    st = advance(st, 20, s);
+    expect(st.engaged).toBe(5);
+    expect(currentWord(st)).toBe('sun');
   });
 
   it('builds the world ahead as the hero goes', () => {
@@ -196,19 +229,18 @@ describe('SuperZero runner', () => {
 
   it('works in Khmer: one key may type two code points', () => {
     const s = settings({ words: ['\u17A2\u17B6'] });
-    let st = createRunner(s);
+    let st = facing(createRunner(s), '\u17A2\u17B6');
     st = typeKey(st, '\u17A2\u17B6', 'KeyQ', 0, s);
-    expect(st.wordsTyped).toBe(0);
+    expect(st.beaten).toBe(0);
     // NiDA Space types U+200B: it counts as the Space after the word.
     st = typeKey(st, '\u200B', 'Space', 10, s);
-    expect(st.wordsTyped).toBe(1);
+    expect(st.beaten).toBe(1);
     expect(st.rightKeys).toBe(2);
   });
 
   it('WPM counts right characters', () => {
-    const s = settings({ words: ['cat'] });
-    const [st] = typeWord(createRunner(s), 0, s);
-    // "cat" + Space = 4 right characters.
+    const s = settings({ words: ['ccc'] });
+    const [st] = typeWord(createRunner(s), 0, s, 150, 4);
     expect(wpm(st, 60000)).toBeCloseTo(4 / 5);
   });
 });

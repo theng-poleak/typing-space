@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Ghost } from 'lucide-react';
 import { wordsUpTo, lessonsFor } from '../../content';
 import { useT } from '../../i18n/useT';
 import { nextKeyHint } from '../../lib/keyHints';
@@ -15,12 +14,10 @@ import { Scene } from './Scene';
 import {
   activeEnemy,
   advance,
-  codePoints,
   createRunner,
   currentKeys,
   currentWord,
   metres,
-  nearEnemy,
   typeKey,
   wpm,
   type Difficulty,
@@ -35,49 +32,6 @@ function toMissed(missed: Readonly<Record<string, number>>) {
     .map(([char, count]) => ({ char, count }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 5);
-}
-
-/** The word to type, big, under the stage: typed letters, the next one marked, the rest. */
-function WordLine({ state, lang }: { state: RunnerState; lang: 'en' | 'km' }) {
-  const t = useT();
-  const letters = codePoints(currentWord(state));
-  const ghost = activeEnemy(state) !== null;
-  const coming = nearEnemy(state);
-  const font = lang === 'km' ? 'font-typing-km leading-[1.7]' : 'font-typing-en';
-  return (
-    <div className="flex min-h-12 flex-wrap items-center justify-center gap-x-6 gap-y-1">
-      {ghost ? (
-        <span className="flex items-center gap-2 text-16 text-muted">
-          <Ghost aria-hidden className="size-5" />
-          {t('game.superZero.beatGhost')}
-        </span>
-      ) : null}
-      <p className={`text-36 ${font}`} lang={lang}>
-        {letters.map((c, i) => (
-          <span
-            key={i}
-            className={
-              i < state.typed
-                ? 'text-text'
-                : i === state.typed
-                  ? 'text-text underline decoration-primary decoration-4 underline-offset-8'
-                  : 'text-muted'
-            }
-          >
-            {c}
-          </span>
-        ))}
-      </p>
-      {!ghost ? (
-        <p className={`flex items-center gap-2 text-20 text-muted ${font}`} lang={lang}>
-          {/* A ghost close by is the next word, so the preview never shows a word that
-              will not come. */}
-          {coming ? <Ghost aria-hidden className="size-5" /> : null}
-          {coming ? coming.word : state.road.slice(1, 3).join('  ')}
-        </p>
-      ) : null}
-    </div>
-  );
 }
 
 export function SuperZero() {
@@ -147,7 +101,7 @@ export function SuperZero() {
         scoreLabel: t('game.superZero.metres'),
         details: [
           { label: t('game.superZero.ghosts'), value: String(st.beaten) },
-          { label: t('game.superZero.words'), value: String(st.wordsTyped) },
+          { label: t('game.superZero.letters'), value: String(st.letters) },
           { label: t('test.wpm'), value: String(roundStat(wpm(st, api.elapsedMs))) },
           {
             label: t('result.accuracy'),
@@ -196,12 +150,12 @@ export function SuperZero() {
       {(api) => (
         <div className="flex flex-col gap-2">
           {/* The whole game fits one screen: the dungeon takes the height that is left
-              (about 524px go to the title, timer, word line and keyboard). */}
+              (about 470px go to the title, timer and keyboard). */}
           <div
             className="mx-auto w-full"
-            style={{ maxWidth: 'max(480px, calc((100svh - 524px) * 2.4))' }}
+            style={{ maxWidth: 'max(480px, calc((100svh - 470px) * 2.4))' }}
           >
-            <Scene state={game} t={now} hero={sheets}>
+            <Scene state={game} t={now} hero={sheets} lang={lang}>
               <dl className="flex flex-wrap justify-center gap-x-6 gap-y-1 rounded-btn bg-bg px-3 py-1 text-16 tabular-nums">
                 {[
                   [
@@ -220,7 +174,6 @@ export function SuperZero() {
               </dl>
             </Scene>
           </div>
-          <WordLine state={game} lang={lang} />
           {showKeyboard && (
             <OnScreenKeyboard lang={lang} hint={hint} wrongCode={game.wrongCode} compact />
           )}

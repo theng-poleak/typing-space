@@ -403,14 +403,13 @@
   "nav.superZero": "SuperZero",
   "game.superZero.name": "SuperZero",
   "game.superZero.desc": "Run through the dungeon and beat ghosts with words.",
-  "game.superZero.howTo": "Type the words to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. End every word with Space. A ghost blocks the road: type its word to beat it. Play for 10, 20 or 30 minutes and see how far you get.",
+  "game.superZero.howTo": "Type the letter next to your hero to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. A ghost blocks the road: type the word over it, then Space, to beat it. Play for 10, 20 or 30 minutes and see how far you get.",
   "game.superZero.beatGhost": "Beat the ghost",
   "game.superZero.typeWord": "Type: {word}",
   "game.superZero.metres": "metres",
   "game.superZero.distance": "{n} m",
   "game.superZero.distanceLabel": "Distance",
   "game.superZero.ghosts": "Ghosts beaten",
-  "game.superZero.words": "Words",
   "game.superZero.errors": "Errors",
   "game.superZero.level": "Difficulty",
   "game.superZero.easy": "Easy",
@@ -430,5 +429,6 @@
   "game.superZero.hero.archer": "Archer",
   "game.superZero.hero.assassin": "Assassin",
   "game.superZero.hero.mage": "Mage",
-  "game.superZero.hero.tank": "Knight"
+  "game.superZero.hero.tank": "Knight",
+  "game.superZero.letters": "Letters typed"
 }

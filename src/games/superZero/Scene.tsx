@@ -184,7 +184,45 @@ function Traps({ state, camX }: { state: RunnerState; camX: number }) {
   );
 }
 
-function Ghosts({ state, camX, t }: { state: RunnerState; camX: number; t: number }) {
+type Lang = 'en' | 'km';
+const typingFont = (lang: Lang) =>
+  lang === 'km' ? 'font-typing-km leading-[1.7]' : 'font-typing-en leading-tight';
+
+/** The letters to type, just in front of the hero at head height, where the eyes already
+ * are: the next one big in a box, the ones after it smaller. Hidden while a ghost's word is
+ * being typed (that word is over the ghost). */
+function LetterTrail({ state, lang }: { state: RunnerState; lang: Lang }) {
+  if (state.engaged !== null) return null;
+  const [now, ...later] = state.road;
+  return (
+    <div
+      className={`absolute flex items-center gap-4 ${typingFont(lang)}`}
+      style={{ left: HERO_SCREEN_X + 90, top: 62 }}
+      lang={lang}
+    >
+      <span className="flex h-24 min-w-24 items-center justify-center rounded-btn border-4 border-primary bg-bg px-3 text-64 text-text">
+        {now}
+      </span>
+      {later.slice(0, 3).map((c, i) => (
+        <span key={i} className="rounded-key bg-bg px-2 text-40 text-muted">
+          {c}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Ghosts({
+  state,
+  camX,
+  t,
+  lang,
+}: {
+  state: RunnerState;
+  camX: number;
+  t: number;
+  lang: Lang;
+}) {
   const w = GHOST_H * (325 / 320);
   return (
     <>
@@ -199,20 +237,32 @@ function Ghosts({ state, camX, t }: { state: RunnerState; camX: number; t: numbe
           <div
             key={e.id}
             className="absolute flex flex-col items-center"
-            style={{ left: x - w / 2, top: FEET_Y - GHOST_H - 44, width: w, opacity: fading }}
+            style={{ left: x - w / 2, top: FEET_Y - GHOST_H - 80, width: w, opacity: fading }}
           >
             <p
-              className={`mb-1 rounded-btn border-2 bg-bg px-2 font-typing-en text-20 leading-tight whitespace-nowrap ${
-                engaged ? 'border-primary' : 'border-border'
+              lang={lang}
+              className={`mb-1 rounded-btn bg-bg px-3 text-40 whitespace-nowrap ${typingFont(lang)} ${
+                engaged ? 'border-4 border-primary' : 'border-2 border-border'
               }`}
             >
               {letters.map((c, i) => (
-                <span key={i} className={engaged && i < state.typed ? 'text-text' : 'text-muted'}>
+                <span
+                  key={i}
+                  className={
+                    !engaged
+                      ? 'text-muted'
+                      : i < state.typed
+                        ? 'text-text'
+                        : i === state.typed
+                          ? 'text-text underline decoration-primary decoration-4 underline-offset-8'
+                          : 'text-muted'
+                  }
+                >
                   {c}
                 </span>
               ))}
             </p>
-            {img(ENEMY.ghost, w, GHOST_H, 0, 36, GHOST_KEY)}
+            {img(ENEMY.ghost, w, GHOST_H, 0, 72, GHOST_KEY)}
           </div>
         );
       })}
@@ -265,11 +315,13 @@ export function Scene({
   state,
   t,
   hero,
+  lang,
   children,
 }: {
   state: RunnerState;
   t: number;
   hero: HeroSheets;
+  lang: Lang;
   /** Shown over the top of the stage (the scores), at normal size. */
   children?: ReactNode;
 }) {
@@ -298,8 +350,9 @@ export function Scene({
         <Pits state={state} camX={camX} />
         <Floor state={state} camX={camX} />
         <Traps state={state} camX={camX} />
-        <Ghosts state={state} camX={camX} t={t} />
+        <Ghosts state={state} camX={camX} t={t} lang={lang} />
         <Hero state={state} t={t} sheets={hero} />
+        <LetterTrail state={state} lang={lang} />
       </div>
       {children ? (
         <div className="absolute inset-x-0 top-2 flex justify-center px-2">{children}</div>

@@ -3,7 +3,8 @@
  *
  * The hero moves forward only while the player types right keys: speed comes from the
  * right keys in the last SPEED_WINDOW_MS. Pits, traps and raised roads are jumped
- * automatically (a jump never fails, it is only faster when typing is faster). A ghost blocks the road until
+ * automatically (a jump never fails, it is only faster when typing is faster). While the
+ * road is clear the player types single letters to run; a ghost blocks the road until
  * its word is typed; then the hero attacks and runs on. The world is built ahead of the
  * hero as it goes, so the road never ends.
  */
@@ -49,7 +50,7 @@ export interface RunnerState {
   jump: Jump | null;
   /** Play times of recent right keys (for speed). */
   keyTimes: number[];
-  /** Words to type while the road is clear; the first is the current one. */
+  /** Letters to type while the road is clear; the first is the current one. */
   road: string[];
   /** Code points of the current word typed so far. */
   typed: number;
@@ -65,7 +66,8 @@ export interface RunnerState {
   wrongKeys: number;
   /** Right characters typed (for WPM). */
   rightChars: number;
-  wordsTyped: number;
+  /** Road letters typed. */
+  letters: number;
   beaten: number;
   /** Play time of the last attack (for the attack animation). */
   attackAt: number | null;
@@ -99,7 +101,7 @@ const MIN_JUMP_SPEED = 160;
 const FOOT = 30;
 const ATTACK_MS = 420;
 const BUILD_AHEAD = VIEW_W * 2;
-const ROAD_WORDS = 4;
+const ROAD_LETTERS = 6;
 
 interface Tuning {
   enemyChance: number;
@@ -148,6 +150,18 @@ function pick(settings: Settings): string {
   return list[Math.floor(settings.rng() * list.length)] ?? '';
 }
 
+/** A letter for the road: one key's worth, taken from the words taught so far (so only
+ * taught keys come up). Marks (Khmer vowel signs, coeng) are left out: they need a base. */
+function pickLetter(settings: Settings): string {
+  for (let tries = 0; tries < 20; tries += 1) {
+    const word = settings.words[Math.floor(settings.rng() * settings.words.length)] ?? '';
+    const cps = codePoints(word).filter((c) => /^\p{L}$/u.test(c));
+    const c = cps[Math.floor(settings.rng() * cps.length)];
+    if (c) return c.toLowerCase();
+  }
+  return 'a';
+}
+
 const between = (rng: () => number, [a, b]: [number, number]) => a + rng() * (b - a);
 
 /** Build floor, pits, traps, raised roads and ghosts until `to`. Each chunk: a stretch of
@@ -191,7 +205,7 @@ export function createRunner(settings: Settings): RunnerState {
     heroX: 0,
     jump: null,
     keyTimes: [],
-    road: Array.from({ length: ROAD_WORDS }, () => pick(settings)),
+    road: Array.from({ length: ROAD_LETTERS }, () => pickLetter(settings)),
     typed: 0,
     enemies: [],
     engaged: null,
@@ -202,7 +216,7 @@ export function createRunner(settings: Settings): RunnerState {
     rightKeys: 0,
     wrongKeys: 0,
     rightChars: 0,
-    wordsTyped: 0,
+    letters: 0,
     beaten: 0,
     attackAt: null,
     missed: {},
@@ -233,7 +247,7 @@ export function activeEnemy(state: RunnerState): Enemy | null {
   return state.enemies.find((e) => e.id === state.engaged && e.beatenAt === null) ?? null;
 }
 
-/** The word to type now: the engaged ghost's word, else the road's. */
+/** What to type now: the engaged ghost's word, else the road's next letter. */
 export function currentWord(state: RunnerState): string {
   return activeEnemy(state)?.word ?? state.road[0] ?? '';
 }
@@ -336,12 +350,13 @@ export function advance(state: RunnerState, t: number, settings: Settings): Runn
 }
 
 /** One key press that typed `text` (one or more code points). */
-/** Every word ends with a Space, like real typing. */
+/** Every ghost's word ends with a Space, like real typing. */
 export const SPACE = ' ';
 
-/** The keys to type for the current word: its letters, then Space. */
+/** The keys to type now: a ghost's word and then Space, or one road letter. */
 export function currentKeys(state: RunnerState): string[] {
-  return [...codePoints(currentWord(state)), SPACE];
+  const enemy = activeEnemy(state);
+  return enemy ? [...codePoints(enemy.word), SPACE] : codePoints(state.road[0] ?? '');
 }
 
 /** On the Khmer NiDA keyboard Space types U+200B; it counts as the Space after a word. */
@@ -394,8 +409,8 @@ export function typeKey(
   return engage({
     ...base,
     typed: 0,
-    wordsTyped: state.wordsTyped + 1,
-    road: [...state.road.slice(1), pick(settings)],
+    letters: state.letters + 1,
+    road: [...state.road.slice(1), pickLetter(settings)],
   });
 }
 
