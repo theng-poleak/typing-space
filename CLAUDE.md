@@ -27,7 +27,8 @@ is in [docs/brief-v2.md](docs/brief-v2.md); resolved conflicts are in
   regenerate with `npm run content:review`). Keep it simple, everyday and child-safe. The
   owner removes `"draft"` once a piece is checked. `[KHMER TEXT: …]` placeholders
   (`"placeholder": true`) are still supported for text not written yet.
-- **UI language** (globe icon) and **typing language** (keyboard icon) are separate settings.
+- **UI language** (globe icon, in Settings only) and **typing language** (keyboard icon, in the
+  top bar and Settings) are separate settings.
 - **Sound is off** until the user turns it on.
 - Never invent user numbers, reviews or testimonials.
 - Phones: lessons work with the phone's own keyboard, with a kind note that a real

@@ -19,11 +19,12 @@ describe('TopBar, layout and routing', () => {
     );
   });
 
-  it('has separate switches for UI language and typing language', async () => {
+  it('the bar has the typing language; the screen language is in Settings only', async () => {
     const user = userEvent.setup();
     renderApp('/');
-    const ui = screen.getByRole('group', { name: /read in/i });
-    const typing = screen.getByRole('group', { name: /type in/i });
+    const bar = screen.getByRole('banner');
+    expect(within(bar).queryByRole('group', { name: /read in/i })).toBeNull();
+    const typing = within(bar).getByRole('group', { name: /type in/i });
 
     await user.click(within(typing).getByRole('button', { name: 'ខ្មែរ' }));
     expect(useSettings.getState()).toMatchObject({ uiLang: 'en', typingLang: 'km' });
@@ -32,6 +33,8 @@ describe('TopBar, layout and routing', () => {
       'true',
     );
 
+    await user.click(within(bar).getByRole('link', { name: /settings/i }));
+    const ui = screen.getByRole('group', { name: /read in/i });
     await user.click(within(ui).getByRole('button', { name: 'ខ្មែរ' }));
     expect(useSettings.getState()).toMatchObject({ uiLang: 'km', typingLang: 'km' });
     expect(document.documentElement.lang).toBe('km');

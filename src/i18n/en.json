@@ -328,7 +328,7 @@
   "help.test": "Speed test",
   "help.test.1": "Type for 15, 30 or 60 seconds. In English you see words per minute. In Khmer you see correct keys per minute, because Khmer words are made in a different way. Accuracy is how many of your key presses were right.",
   "help.khmer": "Typing in Khmer",
-  "help.khmer.1": "Use the keyboard icon in the top bar (Type in) to practise Khmer. The globe icon (Read in) changes the language of the words on screen. The two are separate.",
+  "help.khmer.1": "Use the keyboard icon in the top bar (Type in) to practise Khmer. To read the screen in Khmer, open Settings and choose Khmer under Read in. The two are separate.",
   "help.khmer.2": "TypingSpace has the NiDA Khmer layout built in, so you do not need to install anything. If your computer already has a Khmer keyboard, you can choose it in Settings.",
   "help.khmer.3": "Khmer words have no spaces between them. Where the text has a space, press Space.",
   "help.phone": "On a phone or tablet",

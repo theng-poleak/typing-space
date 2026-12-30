@@ -2,7 +2,7 @@ import { NavLink, Link } from 'react-router';
 import { Settings } from 'lucide-react';
 import { useT } from '../i18n/useT';
 import { MAIN_NAV } from './navItems';
-import { TypingLanguageSwitch, UiLanguageSwitch } from './LanguageSwitches';
+import { TypingLanguageSwitch } from './LanguageSwitches';
 import { MuteButton } from './MuteButton';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -12,6 +12,7 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
       : 'text-muted hover:text-text'
   }`;
 
+/** The screen language (Read in) lives in Settings only; the bar keeps Type in. */
 export function TopBar() {
   const t = useT();
   return (
@@ -34,7 +35,6 @@ export function TopBar() {
           aria-label={t('a11y.settings')}
           className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2"
         >
-          <UiLanguageSwitch />
           <TypingLanguageSwitch />
           <MuteButton />
           <NavLink to="/settings" className={navClass}>
