@@ -26,6 +26,12 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
         path: 'dev/keymap',
         lazy: async () => ({ Component: (await import('./pages/dev/KeymapPage')).KeymapPage }),
       },
+      {
+        path: 'dev/superzero',
+        lazy: async () => ({
+          Component: (await import('./pages/dev/SuperZeroDemo')).SuperZeroDemo,
+        }),
+      },
     ]
   : [];
 
