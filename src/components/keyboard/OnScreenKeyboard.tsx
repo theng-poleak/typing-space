@@ -14,6 +14,8 @@ interface OnScreenKeyboardProps {
   hint: KeyHint | null;
   /** Physical key last pressed by mistake: error border and a small ×. */
   wrongCode: string | null;
+  /** Shorter keys and caption, for game screens that must fit without scrolling. */
+  compact?: boolean;
 }
 
 /** Same stripe colour for the same finger on both hands (decisions.md #10). */
@@ -59,9 +61,10 @@ interface KeyCapProps {
   lang: KbLang;
   next: boolean;
   wrong: boolean;
+  compact: boolean;
 }
 
-const KeyCap = memo(function KeyCap({ code, width, lang, next, wrong }: KeyCapProps) {
+const KeyCap = memo(function KeyCap({ code, width, lang, next, wrong, compact }: KeyCapProps) {
   const t = useT();
   const fnLabel = FUNCTION_KEYS.has(code) ? FUNCTION_LABEL[code] : undefined;
   const labels = capLabels(layoutFor(lang)[code], lang);
@@ -75,7 +78,9 @@ const KeyCap = memo(function KeyCap({ code, width, lang, next, wrong }: KeyCapPr
       data-next={next || undefined}
       data-wrong={wrong || undefined}
       style={{ flexGrow: width, flexBasis: 0 }}
-      className={`relative flex h-11 min-w-0 items-center justify-center overflow-hidden rounded-key border-2 md:h-13 ${face}`}
+      className={`relative flex min-w-0 items-center justify-center overflow-hidden rounded-key border-2 ${
+        compact ? 'h-9 md:h-10' : 'h-11 md:h-13'
+      } ${face}`}
     >
       {fnLabel ? (
         <span className="truncate px-1 text-14 font-semibold">{t(fnLabel)}</span>
@@ -100,7 +105,15 @@ const KeyCap = memo(function KeyCap({ code, width, lang, next, wrong }: KeyCapPr
   );
 });
 
-function NextKeyCaption({ lang, hint }: { lang: KbLang; hint: KeyHint | null }) {
+function NextKeyCaption({
+  lang,
+  hint,
+  compact,
+}: {
+  lang: KbLang;
+  hint: KeyHint | null;
+  compact: boolean;
+}) {
   const t = useT();
   let text = '';
   if (hint) {
@@ -112,7 +125,10 @@ function NextKeyCaption({ lang, hint }: { lang: KbLang; hint: KeyHint | null }) 
     text = t(hint.shift ? 'keyboard.nextShift' : 'keyboard.next', { key, finger });
   }
   return (
-    <p aria-live="polite" className="mt-3 min-h-7 text-center text-16 text-muted">
+    <p
+      aria-live="polite"
+      className={`text-center text-muted ${compact ? 'mt-1 min-h-6 text-14' : 'mt-3 min-h-7 text-16'}`}
+    >
       {text}
     </p>
   );
@@ -127,6 +143,7 @@ export const OnScreenKeyboard = memo(function OnScreenKeyboard({
   lang,
   hint,
   wrongCode,
+  compact = false,
 }: OnScreenKeyboardProps) {
   const t = useT();
   const nextCodes = new Set<string>();
@@ -137,9 +154,13 @@ export const OnScreenKeyboard = memo(function OnScreenKeyboard({
   const lastRow = KEYBOARD_ROWS.length - 1;
   return (
     <section aria-label={t('keyboard.label')} className="mx-auto w-full max-w-[var(--typing-max)]">
-      <div aria-hidden data-testid="keyboard" className="flex flex-col gap-1.5 select-none">
+      <div
+        aria-hidden
+        data-testid="keyboard"
+        className={`flex flex-col select-none ${compact ? 'gap-1' : 'gap-1.5'}`}
+      >
         {KEYBOARD_ROWS.map((row, r) => (
-          <div key={r} className="flex gap-1.5">
+          <div key={r} className={`flex ${compact ? 'gap-1' : 'gap-1.5'}`}>
             {r === lastRow ? <div style={{ flexGrow: 4.375, flexBasis: 0 }} /> : null}
             {row.map((slot) => (
               <KeyCap
@@ -149,13 +170,14 @@ export const OnScreenKeyboard = memo(function OnScreenKeyboard({
                 lang={lang}
                 next={nextCodes.has(slot.code)}
                 wrong={slot.code === wrongCode}
+                compact={compact}
               />
             ))}
             {r === lastRow ? <div style={{ flexGrow: 4.375, flexBasis: 0 }} /> : null}
           </div>
         ))}
       </div>
-      <NextKeyCaption lang={lang} hint={hint} />
+      <NextKeyCaption lang={lang} hint={hint} compact={compact} />
     </section>
   );
 });

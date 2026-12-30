@@ -124,6 +124,18 @@ export const routes: RouteObject[] = [
         }),
         handle: page('game.dailySentence.name'),
       },
+      // SuperZero: only while developing, until the owner approves its art and text.
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: 'superzero',
+              lazy: async () => ({
+                Component: (await import('./games/superZero/SuperZero')).SuperZero,
+              }),
+              handle: page('game.superZero.name'),
+            },
+          ]
+        : []),
     ],
   },
 ];

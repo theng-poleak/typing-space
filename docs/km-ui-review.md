@@ -6,7 +6,7 @@ Khmer labels are written by Claude. **approved** = checked by the owner (snapsho
 `src/i18n/km.json` directly, then run the script again; after a review, run
 `npm run i18n:review -- --approve`. Keep `{placeholders}` unchanged.
 
-Drafts: 18 of 401.
+Drafts: 37 of 420.
 
 | Key | English | Khmer draft | Status |
 |---|---|---|---|
@@ -411,3 +411,22 @@ Drafts: 18 of 401.
 | `progress.heatTimes` | {n} times | {n} ដង | **draft** |
 | `ad.label` | Advertisement | ពាណិជ្ជកម្ម | **draft** |
 | `ad.devNote` | Ad space (empty). Only shown while developing: visitors see nothing here. | កន្លែងពាណិជ្ជកម្ម (ទទេ)។ បង្ហាញតែពេលអភិវឌ្ឍប៉ុណ្ណោះ៖ អ្នកទស្សនាមិនឃើញអ្វីនៅទីនេះទេ។ | **draft** |
+| `nav.superZero` | SuperZero | SuperZero | **draft** |
+| `game.superZero.name` | SuperZero | SuperZero | **draft** |
+| `game.superZero.desc` | Run through the dungeon and beat ghosts with words. | រត់កាត់គុកក្រោមដី ហើយឈ្នះខ្មោចដោយពាក្យ។ | **draft** |
+| `game.superZero.howTo` | Type the words to run through the dungeon. The faster you type, the faster you run, and gaps are jumped for you. A ghost blocks the road: type its word to beat it. Play for 10, 20 or 30 minutes and see how far you get. | វាយពាក្យ ដើម្បីរត់កាត់គុកក្រោមដី។ វាយកាន់តែលឿន រត់កាន់តែលឿន ហើយការលោតឆ្លងរណ្ដៅ ធ្វើដោយខ្លួនឯង។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យរបស់វា ដើម្បីឈ្នះវា។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នកទៅបានឆ្ងាយប៉ុណ្ណា។ | **draft** |
+| `game.superZero.beatGhost` | Beat the ghost | ឈ្នះខ្មោច | **draft** |
+| `game.superZero.typeWord` | Type: {word} | វាយ៖ {word} | **draft** |
+| `game.superZero.metres` | metres | ម៉ែត្រ | **draft** |
+| `game.superZero.distance` | {n} m | {n} ម | **draft** |
+| `game.superZero.distanceLabel` | Distance | ចម្ងាយ | **draft** |
+| `game.superZero.ghosts` | Ghosts beaten | ខ្មោចដែលបានឈ្នះ | **draft** |
+| `game.superZero.words` | Words | ពាក្យ | **draft** |
+| `game.superZero.errors` | Errors | កំហុស | **draft** |
+| `game.superZero.level` | Level | កម្រិត | **draft** |
+| `game.superZero.easy` | Easy | ងាយ | **draft** |
+| `game.superZero.normal` | Normal | មធ្យម | **draft** |
+| `game.superZero.hard` | Hard | ពិបាក | **draft** |
+| `game.superZero.length` | Length | រយៈពេល | **draft** |
+| `game.superZero.minutes` | {n} min | {n} នាទី | **draft** |
+| `game.frame.minSec` | {m}:{s} | {m}:{s} | **draft** |

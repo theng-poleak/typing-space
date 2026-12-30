@@ -41,6 +41,8 @@ export function Sprite({
   const frame = shown.run === run ? shown.frame : 0;
 
   useEffect(() => {
+    // fps 0 = stand still on the first frame.
+    if (fps <= 0) return;
     if (reducedMotion()) {
       if (!loop) onDone?.();
       return;

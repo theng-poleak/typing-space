@@ -1,0 +1,62 @@
+// The owner's art, copied unchanged (tiles cut from the owner's dungeon sheet; the ghost cut
+// from its background and scaled down evenly). Never redrawn, recoloured or stretched.
+import reaperWalk from './art/reaper/walk_sheet.png';
+import reaperRun from './art/reaper/run_sheet.png';
+import reaperJump from './art/reaper/jump_sheet.png';
+import reaperAttack from './art/reaper/attack_sheet.png';
+import reaperCombo from './art/reaper/combo_skill_sheet.png';
+import ghost from './art/enemies/ghost.png';
+import floorLeft from './art/tiles/floor_left.png';
+import floorMid from './art/tiles/floor_mid_b.png';
+import floorRight from './art/tiles/floor_right.png';
+import wallPlain from './art/tiles/wall_plain.png';
+import wallGate from './art/tiles/wall_gate.png';
+import wallArch from './art/tiles/wall_arch.png';
+import wallBalcony from './art/tiles/wall_balcony.png';
+import wallStairs from './art/tiles/wall_stairs.png';
+import torch from './art/tiles/torch_wall.png';
+import cage from './art/tiles/cage.png';
+import lantern from './art/tiles/lantern.png';
+import chandelier from './art/tiles/chandelier.png';
+import chain from './art/tiles/chain.png';
+
+export const HERO = {
+  walk: reaperWalk,
+  run: reaperRun,
+  jump: reaperJump,
+  attack: reaperAttack,
+  combo: reaperCombo,
+} as const;
+
+export const ENEMY = { ghost } as const;
+
+/** Floor pieces: [image, width, height] at their own size in the sheet. */
+export const FLOOR = {
+  left: { src: floorLeft, w: 123, h: 260 },
+  /** Drawn every `step` px: the last 41 px hold a dark wedge from the sheet. */
+  mid: { src: floorMid, w: 281, h: 260, step: 240 },
+  right: { src: floorRight, w: 123, h: 260 },
+} as const;
+
+/** Back-wall pieces, all about 290 × 293. Plain walls come most often. */
+export const WALLS = [
+  wallPlain,
+  wallPlain,
+  wallGate,
+  wallPlain,
+  wallArch,
+  wallPlain,
+  wallBalcony,
+  wallPlain,
+  wallStairs,
+] as const;
+export const WALL_SIZE = { w: 290, h: 293 };
+
+/** Hanging and wall decorations: [image, width, height]. */
+export const DECOR = {
+  torch: { src: torch, w: 69, h: 122 },
+  cage: { src: cage, w: 67, h: 174 },
+  lantern: { src: lantern, w: 65, h: 153 },
+  chandelier: { src: chandelier, w: 146, h: 157 },
+  chain: { src: chain, w: 17, h: 83 },
+} as const;

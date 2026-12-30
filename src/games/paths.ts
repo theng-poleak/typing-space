@@ -8,4 +8,5 @@ export const GAME_PATHS: Record<GameId, string> = {
   clusterBuilder: '/play/cluster-builder',
   ghostRace: '/play/ghost-race',
   dailySentence: '/play/daily-sentence',
+  superZero: '/superzero',
 };

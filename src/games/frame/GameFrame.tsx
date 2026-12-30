@@ -17,6 +17,14 @@ import { GameEnd } from './GameEnd';
 import type { GameApi, GameInputHandler, GameResult } from './types';
 import { useGameClock } from './useGameClock';
 
+/** Time left: "45 sec" in short games; "9:05" in games of 2 minutes or more. */
+function clockText(t: ReturnType<typeof useT>, secs: number, limitMs: number): string {
+  if (limitMs < 120_000 || secs < 60) return t('game.frame.secondsLeft', { n: secs });
+  const m = Math.floor(secs / 60);
+  const rest = String(secs % 60).padStart(2, '0');
+  return t('game.frame.minSec', { m, s: rest });
+}
+
 export type FramePhase = 'intro' | 'countdown' | 'playing' | 'paused' | 'done';
 
 const COUNTDOWN_FROM = 3;
@@ -258,9 +266,11 @@ export function GameFrame(props: GameFrameProps) {
         <span className="font-semibold">
           {timeLimitMs === undefined
             ? t('game.frame.elapsed', { n: (clock.elapsedMs / 1000).toFixed(1) })
-            : t('game.frame.secondsLeft', {
-                n: Math.max(0, Math.ceil((timeLimitMs - clock.elapsedMs) / 1000)),
-              })}
+            : clockText(
+                t,
+                Math.max(0, Math.ceil((timeLimitMs - clock.elapsedMs) / 1000)),
+                timeLimitMs,
+              )}
         </span>
       </div>
       <div className="relative">
