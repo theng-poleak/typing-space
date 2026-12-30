@@ -31,3 +31,5 @@ left in the final text, spaces included; pause resumes ("Press any key to keep g
 SuperZero, 2026-12-30: a trap whose word is typed in time is gone, so the hero runs straight over it; a pit stays a hole and is still jumped (a cleared trap is gone).
 
 SuperZero pace, 2026-12-30 (owner's request): each difficulty asks for a typing speed — Easy 30 WPM, Normal 60, Hard 90. After each danger the floor is as long as it takes to type that danger's words (and its fireball's) at that speed, so the words arrive at the level's WPM. The run starts at 85% of it, reaches it after about two minutes and can rise to 110%; a lost heart slows it again. On Hard, pits, traps and ghosts carry 2 words and red monsters 3. Run lengths are 5, 10 or 15 minutes.
+
+SuperZero goes live, 2026-12-30 (owner's approval): the /superzero page and its menu link next to Games are in production builds. Its art is stored as lossless WebP (every pixel checked against the owner's files) and loads only on that page. The frame demo (/dev/superzero) stays dev-only.

@@ -3,11 +3,11 @@
    not translated. */
 import { useRef, useState } from 'react';
 import { Sprite } from '../../games/superZero/Sprite';
-import attack from '../../games/superZero/art/reaper/attack_sheet.png';
-import combo from '../../games/superZero/art/reaper/combo_skill_sheet.png';
-import jump from '../../games/superZero/art/reaper/jump_sheet.png';
-import run from '../../games/superZero/art/reaper/run_sheet.png';
-import walk from '../../games/superZero/art/reaper/walk_sheet.png';
+import attack from '../../games/superZero/art/reaper/attack_sheet.webp';
+import combo from '../../games/superZero/art/reaper/combo_skill_sheet.webp';
+import jump from '../../games/superZero/art/reaper/jump_sheet.webp';
+import run from '../../games/superZero/art/reaper/run_sheet.webp';
+import walk from '../../games/superZero/art/reaper/walk_sheet.webp';
 import dungeon from '../../games/superZero/art/maps/dungeon.webp';
 
 const SHEETS = { walk, run, jump, attack, combo } as const;
