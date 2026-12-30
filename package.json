@@ -18,7 +18,8 @@
     "i18n:review": "node scripts/km-review.mjs",
     "layouts:nida": "node scripts/build-nida.mjs",
     "content:check": "node scripts/content-check.mjs",
-    "content:review": "node scripts/km-content-review.mjs"
+    "content:review": "node scripts/km-content-review.mjs",
+    "images": "node scripts/brand-images.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^6.0.1",

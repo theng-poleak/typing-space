@@ -1,0 +1,16 @@
+{
+  "name": "TypingSpace",
+  "short_name": "TypingSpace",
+  "description": "Learn to type in English and Khmer with short lessons and games.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121412",
+  "theme_color": "#121412",
+  "lang": "en",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/zero-startup-dark-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

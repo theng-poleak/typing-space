@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Source of public/og-image.png (link previews). Rebuild with: npm run images -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Anton;
+        src: url(../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: 'Kantumruy Pro';
+        font-weight: 600;
+        src: url(../../node_modules/@fontsource/kantumruy-pro/files/kantumruy-pro-latin-600-normal.woff2);
+      }
+      @font-face {
+        font-family: 'Kantumruy Pro';
+        font-weight: 600;
+        src: url(../../node_modules/@fontsource/kantumruy-pro/files/kantumruy-pro-khmer-600-normal.woff2);
+        unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+      }
+      /* Colours are the dark theme tokens (src/styles/tokens.css). */
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #121412;
+        color: #f4f6f1;
+      }
+      .slash {
+        position: absolute;
+        top: 0;
+        right: 190px;
+        width: 90px;
+        height: 630px;
+        background: #c8f135;
+        transform: skewX(-28deg);
+        transform-origin: bottom;
+      }
+      .box {
+        position: absolute;
+        left: 80px;
+        top: 92px;
+        width: 760px;
+      }
+      h1 {
+        font:
+          400 150px/1 Anton,
+          sans-serif;
+        text-transform: uppercase;
+        margin: 0 0 36px;
+      }
+      p {
+        font:
+          600 44px/1.4 'Kantumruy Pro',
+          sans-serif;
+        margin: 0;
+      }
+      .km {
+        color: #a3aa9f;
+        line-height: 1.8;
+        margin-top: 8px;
+      }
+      .foot {
+        position: absolute;
+        left: 80px;
+        bottom: 56px;
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        font:
+          600 30px 'Kantumruy Pro',
+          sans-serif;
+        color: #a3aa9f;
+      }
+      .foot img {
+        height: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slash"></div>
+    <div class="box">
+      <h1>TypingSpace</h1>
+      <p>Learn to type in English and Khmer</p>
+      <p class="km" lang="km">រៀនវាយអក្សរ ជាភាសាអង់គ្លេស និងខ្មែរ</p>
+    </div>
+    <div class="foot">
+      <span>typingspace.io</span
+      ><img src="../../public/brand/zero-startup-dark-one-line.svg" alt="Zero Startup" />
+    </div>
+  </body>
+</html>

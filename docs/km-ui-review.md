@@ -43,9 +43,6 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `home.orTry` | Or try: | ឬសាកល្បង៖ | draft |
 | `footer.project` | A Zero Startup project | គម្រោងមួយរបស់ Zero Startup | draft |
 | `footer.note` | Free. No account. Your progress stays on this device. | ឥតគិតថ្លៃ។ មិនចាំបាច់មានគណនី។ វឌ្ឍនភាពរបស់អ្នកនៅលើឧបករណ៍នេះ។ | draft |
-| `comingSoon.title` | Coming soon | នឹងមកដល់ឆាប់ៗ | draft |
-| `comingSoon.body` | We are still building this part. Try the Speed Test for now. | យើងកំពុងបង្កើតផ្នែកនេះ។ សូមសាកល្បងតេស្តល្បឿនសិន។ | draft |
-| `comingSoon.cta` | Start typing | ចាប់ផ្ដើមវាយ | draft |
 | `notFound.title` | This page is lost | រកមិនឃើញទំព័រនេះទេ | draft |
 | `notFound.body` | Let's go back to the start. | តោះត្រឡប់ទៅទំព័រដើមវិញ។ | draft |
 | `notFound.cta` | Go home | ទៅទំព័រដើម | draft |
@@ -327,3 +324,68 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `progress.level` | Level and streak | កម្រិត និងការហាត់ជាប់គ្នា | draft |
 | `progress.journey` | See your journey | មើលដំណើររបស់អ្នក | draft |
 | `game.frame.elapsed` | {n} sec | {n} វិនាទី | draft |
+| `help.intro` | How TypingSpace works, in a few short answers. | របៀបដែល TypingSpace ដំណើរការ ជាចម្លើយខ្លីៗ។ | draft |
+| `help.start` | Where to start | ចាប់ផ្ដើមពីណា | draft |
+| `help.start.1` | New here? Open Learn and start lesson 1. Each lesson teaches a few new keys. If you can already type, try the placement check on the Learn page to skip ahead. | ទើបមកដល់? បើក រៀន ហើយចាប់ផ្ដើមមេរៀនទី ១។ មេរៀននីមួយៗបង្រៀនគ្រាប់ចុចថ្មីពីរបី។ បើអ្នកចេះវាយហើយ សាក តេស្តកម្រិត នៅទំព័ររៀន ដើម្បីរំលងទៅមុខ។ | draft |
+| `help.lessons` | Lessons and stars | មេរៀន និងផ្កាយ | draft |
+| `help.lessons.1` | In a lesson, the cursor waits for the right key, so take your time. Look at the screen, not your hands. The keyboard on screen shows the next key and which finger to use. | ក្នុងមេរៀន ទស្សន៍ទ្រនិចរង់ចាំគ្រាប់ចុចត្រឹមត្រូវ ដូច្នេះកុំប្រញាប់។ មើលអេក្រង់ កុំមើលដៃ។ ក្ដារចុចលើអេក្រង់បង្ហាញគ្រាប់ចុចបន្ទាប់ និងម្រាមដៃដែលត្រូវប្រើ។ | draft |
+| `help.lessons.2` | Get enough keys right to pass and earn up to 3 stars. Passing a lesson opens the next one. | វាយត្រូវគ្រប់គ្រាន់ ដើម្បីជាប់ និងទទួលបានរហូតដល់ ៣ ផ្កាយ។ ជាប់មេរៀនមួយ បើកមេរៀនបន្ទាប់។ | draft |
+| `help.games` | Games | ហ្គេម | draft |
+| `help.games.1` | Games are short practice rounds: Key Garden, Letter Rain, Balloon Pop, Cluster Builder, Ghost Race and the Daily Sentence. They need a real keyboard. Press Esc to pause. | ហ្គេមគឺជាការហាត់ខ្លីៗ៖ សួនគ្រាប់ចុច ភ្លៀងអក្សរ បំបែកប៉េងប៉ោង សង់ព្យាង្គ ប្រណាំងស្រមោល និងប្រយោគប្រចាំថ្ងៃ។ ត្រូវការក្ដារចុចពិត។ ចុច Esc ដើម្បីផ្អាក។ | draft |
+| `help.test` | Speed test | តេស្តល្បឿន | draft |
+| `help.test.1` | Type for 15, 30 or 60 seconds. In English you see words per minute. In Khmer you see correct keys per minute, because Khmer words are made in a different way. Accuracy is how many of your key presses were right. | វាយរយៈពេល ១៥ ៣០ ឬ ៦០ វិនាទី។ ជាភាសាអង់គ្លេស អ្នកឃើញពាក្យក្នុងមួយនាទី។ ជាភាសាខ្មែរ អ្នកឃើញគ្រាប់ចុចត្រឹមត្រូវក្នុងមួយនាទី ព្រោះពាក្យខ្មែរបង្កើតតាមរបៀបផ្សេង។ ភាពត្រឹមត្រូវ គឺចំនួនគ្រាប់ចុចដែលអ្នកចុចត្រូវ។ | draft |
+| `help.khmer` | Typing in Khmer | វាយជាភាសាខ្មែរ | draft |
+| `help.khmer.1` | Use the keyboard icon in the top bar (Type in) to practise Khmer. The globe icon (Read in) changes the language of the words on screen. The two are separate. | ប្រើរូបក្ដារចុចនៅរបារខាងលើ (វាយជា) ដើម្បីហាត់ខ្មែរ។ រូបផែនដី (អានជា) ប្ដូរភាសានៃពាក្យលើអេក្រង់។ ទាំងពីរនេះដាច់ពីគ្នា។ | draft |
+| `help.khmer.2` | TypingSpace has the NiDA Khmer layout built in, so you do not need to install anything. If your computer already has a Khmer keyboard, you can choose it in Settings. | TypingSpace មានក្ដារចុចខ្មែរ NiDA ស្រាប់ ដូច្នេះមិនចាំបាច់ដំឡើងអ្វីទេ។ បើកុំព្យូទ័ររបស់អ្នកមានក្ដារចុចខ្មែររួចហើយ អ្នកអាចជ្រើសវានៅក្នុងការកំណត់។ | draft |
+| `help.khmer.3` | Khmer words have no spaces between them. Where the text has a space, press Space. | ពាក្យខ្មែរគ្មានដកឃ្លារវាងពាក្យទេ។ កន្លែងណាអត្ថបទមានដកឃ្លា ចុច Space។ | draft |
+| `help.phone` | On a phone or tablet | លើទូរសព្ទ ឬថេប្លេត | draft |
+| `help.phone.1` | Lessons work with the phone's own keyboard, but a real keyboard is much better for learning. Games need a real keyboard. | មេរៀនដំណើរការជាមួយក្ដារចុចរបស់ទូរសព្ទ ប៉ុន្តែក្ដារចុចពិតល្អជាងសម្រាប់រៀន។ ហ្គេមត្រូវការក្ដារចុចពិត។ | draft |
+| `help.sound` | Sound | សំឡេង | draft |
+| `help.sound.1` | Sound is off at the start. Turn it on with the speaker button. | សំឡេងបិទនៅពេលចាប់ផ្ដើម។ បើកវាដោយប៊ូតុងឧបករណ៍បំពងសំឡេង។ | draft |
+| `help.xp` | XP, streaks and badges | XP ការហាត់ជាប់គ្នា និងផ្លាកសញ្ញា | draft |
+| `help.xp.1` | Every lesson, speed test and game earns XP. XP makes your level go up. | មេរៀន តេស្តល្បឿន និងហ្គេមនីមួយៗផ្ដល់ XP។ XP ធ្វើឱ្យកម្រិតរបស់អ្នកឡើង។ | draft |
+| `help.xp.2` | Practise on days in a row to grow your streak. Each week, one missed day is covered by a freeze. See it all on your Journey page. | ហាត់ច្រើនថ្ងៃជាប់គ្នា ដើម្បីបង្កើនការហាត់ជាប់គ្នា។ ជារៀងរាល់សប្ដាហ៍ ថ្ងៃខកមួយត្រូវបានគ្របដោយថ្ងៃសម្រាក។ មើលទាំងអស់នៅទំព័រដំណើររបស់អ្នក។ | draft |
+| `help.offline` | Without internet | គ្មានអ៊ីនធឺណិត | draft |
+| `help.offline.1` | After your first visit, TypingSpace also works without internet on the same device and browser. | បន្ទាប់ពីការចូលលើកដំបូង TypingSpace ក៏ដំណើរការដោយគ្មានអ៊ីនធឺណិតដែរ លើឧបករណ៍ និងកម្មវិធីរុករកដដែល។ | draft |
+| `help.offline.2` | You can install it like an app: in your browser's menu, choose Install or Add to Home screen. | អ្នកអាចដំឡើងវាដូចកម្មវិធី៖ នៅក្នុងម៉ឺនុយកម្មវិធីរុករក ជ្រើស ដំឡើង ឬ បន្ថែមទៅអេក្រង់ដើម។ | draft |
+| `help.clear` | Starting again | ចាប់ផ្ដើមម្ដងទៀត | draft |
+| `help.clear.1` | Your progress is saved in this browser only. To start again, open Progress and choose Clear my progress at the bottom. | វឌ្ឍនភាពរបស់អ្នកត្រូវបានរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះ។ ដើម្បីចាប់ផ្ដើមម្ដងទៀត បើក វឌ្ឍនភាព ហើយជ្រើស លុបវឌ្ឍនភាពរបស់ខ្ញុំ នៅខាងក្រោម។ | draft |
+| `about.intro` | A free place to learn to type, in English and Khmer. | កន្លែងឥតគិតថ្លៃ ដើម្បីរៀនវាយអក្សរ ជាភាសាអង់គ្លេស និងខ្មែរ។ | draft |
+| `about.what` | What TypingSpace is | TypingSpace ជាអ្វី | draft |
+| `about.what.1` | TypingSpace is a free website for beginners, from about age 10, who want to learn to type in English and Khmer. | TypingSpace គឺជាគេហទំព័រឥតគិតថ្លៃ សម្រាប់អ្នកចាប់ផ្ដើម ពីអាយុប្រហែល ១០ ឆ្នាំ ដែលចង់រៀនវាយអក្សរជាភាសាអង់គ្លេស និងខ្មែរ។ | draft |
+| `about.what.2` | You learn with short lessons and games, then check your progress with a speed test. | អ្នករៀនតាមមេរៀន និងហ្គេមខ្លីៗ រួចពិនិត្យវឌ្ឍនភាពដោយតេស្តល្បឿន។ | draft |
+| `about.who` | Who makes it | អ្នកណាបង្កើត | draft |
+| `about.who.1` | TypingSpace is a Zero Startup project. | TypingSpace គឺជាគម្រោងរបស់ Zero Startup។ | draft |
+| `about.free` | Free and simple | ឥតគិតថ្លៃ និងងាយស្រួល | draft |
+| `about.free.1` | There is no account and no sign-up. Your progress stays on your own device. | គ្មានគណនី និងគ្មានការចុះឈ្មោះ។ វឌ្ឍនភាពរបស់អ្នកនៅលើឧបករណ៍របស់អ្នក។ | draft |
+| `about.free.2` | There are no ads at the moment. If that ever changes, ads will never appear inside a lesson or a game. | បច្ចុប្បន្នគ្មានការផ្សាយពាណិជ្ជកម្មទេ។ បើមានការផ្លាស់ប្ដូរ ការផ្សាយពាណិជ្ជកម្មនឹងមិនបង្ហាញក្នុងមេរៀន ឬហ្គេមឡើយ។ | draft |
+| `about.khmer` | Khmer keyboard | ក្ដារចុចខ្មែរ | draft |
+| `about.khmer.1` | The Khmer keyboard follows the NiDA standard layout, and Khmer text is shown as whole clusters, the way it is read. | ក្ដារចុចខ្មែរធ្វើតាមប្លង់ស្តង់ដារ NiDA ហើយអក្សរខ្មែរត្រូវបានបង្ហាញជាចង្កោមពេញ តាមរបៀបដែលគេអាន។ | draft |
+| `privacy.intro` | For parents and teachers: what TypingSpace keeps, and what it does not. | សម្រាប់ឪពុកម្ដាយ និងគ្រូ៖ អ្វីដែល TypingSpace រក្សាទុក និងអ្វីដែលវាមិនរក្សាទុក។ | draft |
+| `privacy.short` | The short version | សេចក្ដីសង្ខេប | draft |
+| `privacy.short.1` | TypingSpace does not collect personal data. There are no accounts. | TypingSpace មិនប្រមូលទិន្នន័យផ្ទាល់ខ្លួនទេ។ គ្មានគណនីទេ។ | draft |
+| `privacy.short.2` | Nothing your child types is sent to us or to anyone else. | គ្មានអ្វីដែលកូនរបស់អ្នកវាយ ត្រូវបានផ្ញើមកយើង ឬទៅអ្នកណាម្នាក់ទេ។ | draft |
+| `privacy.device` | What stays on this device | អ្វីដែលនៅលើឧបករណ៍នេះ | draft |
+| `privacy.device.1` | Lesson stars, speed test results, game scores, XP, the streak and settings are saved in this browser's own storage, on this device only. | ផ្កាយមេរៀន លទ្ធផលតេស្តល្បឿន ពិន្ទុហ្គេម XP ការហាត់ជាប់គ្នា និងការកំណត់ ត្រូវបានរក្សាទុកក្នុងឃ្លាំងផ្ទុករបស់កម្មវិធីរុករកនេះ លើឧបករណ៍នេះតែប៉ុណ្ណោះ។ | draft |
+| `privacy.device.2` | We cannot see this information, and it is not sent anywhere. | យើងមិនអាចមើលឃើញព័ត៌មាននេះទេ ហើយវាមិនត្រូវបានផ្ញើទៅកន្លែងណាទេ។ | draft |
+| `privacy.tracking` | No tracking | គ្មានការតាមដាន | draft |
+| `privacy.tracking.1` | There are no analytics, no ads, no tracking cookies and no scripts from other companies. Even the fonts are part of the site itself. | គ្មានការវិភាគ គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានខូគីតាមដាន និងគ្មានស្គ្រីបពីក្រុមហ៊ុនផ្សេងទេ។ សូម្បីតែពុម្ពអក្សរ ក៏ជាផ្នែកមួយនៃគេហទំព័រនេះដែរ។ | draft |
+| `privacy.children` | Made for children | បង្កើតសម្រាប់កុមារ | draft |
+| `privacy.children.1` | There is no sign-up, no email, no names, no photos and no chat. Players cannot send messages to each other. | គ្មានការចុះឈ្មោះ គ្មានអ៊ីមែល គ្មានឈ្មោះ គ្មានរូបថត និងគ្មានការជជែកទេ។ អ្នកលេងមិនអាចផ្ញើសារទៅគ្នាបានទេ។ | draft |
+| `privacy.sharing` | Sharing a result | ការចែករំលែកលទ្ធផល | draft |
+| `privacy.sharing.1` | Your child can save a result picture or copy a Daily Sentence result. This only happens when they press the button, and it shows only the score and level, never a name. | កូនរបស់អ្នកអាចរក្សាទុករូបភាពលទ្ធផល ឬចម្លងលទ្ធផលប្រយោគប្រចាំថ្ងៃ។ វាកើតឡើងតែពេលគេចុចប៊ូតុង ហើយវាបង្ហាញតែពិន្ទុ និងកម្រិត មិនដែលមានឈ្មោះទេ។ | draft |
+| `privacy.offline` | Working offline | ដំណើរការដោយគ្មានអ៊ីនធឺណិត | draft |
+| `privacy.offline.1` | So that TypingSpace works without internet, the browser keeps a copy of the site's own files. These are not personal data. | ដើម្បីឱ្យ TypingSpace ដំណើរការគ្មានអ៊ីនធឺណិត កម្មវិធីរុករករក្សាទុកច្បាប់ចម្លងឯកសាររបស់គេហទំព័រ។ ទាំងនេះមិនមែនជាទិន្នន័យផ្ទាល់ខ្លួនទេ។ | draft |
+| `privacy.hosting` | The server | ម៉ាស៊ីនមេ | draft |
+| `privacy.hosting.1` | Like every website, the service that delivers TypingSpace (Cloudflare) handles basic technical information, such as IP addresses, to send the pages and to protect the site from attacks. We do not use it to track anyone. | ដូចគេហទំព័រទាំងអស់ សេវាដែលបញ្ជូន TypingSpace (Cloudflare) ដោះស្រាយព័ត៌មានបច្ចេកទេសមូលដ្ឋាន ដូចជាអាសយដ្ឋាន IP ដើម្បីផ្ញើទំព័រ និងការពារគេហទំព័រពីការវាយប្រហារ។ យើងមិនប្រើវាដើម្បីតាមដានអ្នកណាទេ។ | draft |
+| `privacy.delete` | Deleting everything | លុបទាំងអស់ | draft |
+| `privacy.delete.1` | Open Progress and choose Clear my progress, or clear this site's data in your browser's settings. | បើក វឌ្ឍនភាព ហើយជ្រើស លុបវឌ្ឍនភាពរបស់ខ្ញុំ ឬសម្អាតទិន្នន័យរបស់គេហទំព័រនេះ នៅក្នុងការកំណត់កម្មវិធីរុករក។ | draft |
+| `privacy.changes` | If this changes | បើមានការផ្លាស់ប្ដូរ | draft |
+| `privacy.changes.1` | If TypingSpace ever needs to change any of this, this page will be updated first. | បើ TypingSpace ត្រូវការផ្លាស់ប្ដូរអ្វីមួយក្នុងនេះ ទំព័រនេះនឹងត្រូវកែប្រែជាមុនសិន។ | draft |
+| `privacy.updated` | Last updated: 30 December 2026 | កែប្រែចុងក្រោយ៖ ៣០ ធ្នូ ២០២៦ | draft |
+| `meta.home` | Learn to type in English and Khmer | រៀនវាយអក្សរ ជាភាសាអង់គ្លេស និងខ្មែរ | draft |
+| `error.title` | Something went wrong | មានបញ្ហាមួយបានកើតឡើង | draft |
+| `error.body` | Sorry, this page stopped working. Your saved progress is still on this device. Try reloading the page. | សូមទោស ទំព័រនេះឈប់ដំណើរការ។ វឌ្ឍនភាពដែលបានរក្សាទុក នៅតែមាននៅលើឧបករណ៍នេះ។ សាកផ្ទុកទំព័រឡើងវិញ។ | draft |
+| `error.reload` | Reload the page | ផ្ទុកទំព័រឡើងវិញ | draft |
+| `error.home` | Go to Home | ទៅទំព័រដើម | draft |
+| `home.touchNote` | On a phone or tablet? Lessons and the speed test work with your on-screen keyboard. A real keyboard is better for learning, and the games need one. | នៅលើទូរសព្ទ ឬថេប្លេត? មេរៀន និងតេស្តល្បឿន ដំណើរការជាមួយក្ដារចុចលើអេក្រង់។ ក្ដារចុចពិតល្អជាងសម្រាប់រៀន ហើយហ្គេមត្រូវការវា។ | draft |

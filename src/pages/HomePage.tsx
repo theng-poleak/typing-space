@@ -1,14 +1,17 @@
 import { Link } from 'react-router';
-import { Keyboard } from 'lucide-react';
+import { useState } from 'react';
+import { Keyboard, Smartphone } from 'lucide-react';
 import { useT } from '../i18n/useT';
 import { LinkButton } from '../components/ui/Button';
 import { AdSlot } from '../components/AdSlot';
 import { MAIN_NAV } from '../components/navItems';
+import { isTouchOnly } from '../lib/device';
 
 /** Home: product name, one sentence, one main button. Typing is one click away. */
 export function HomePage() {
   const t = useT();
   const others = MAIN_NAV.filter((item) => item.to !== '/test');
+  const [touch] = useState(isTouchOnly);
 
   return (
     <div className="flex flex-col gap-24">
@@ -36,6 +39,12 @@ export function HomePage() {
             </Link>
           ))}
         </p>
+        {touch && (
+          <p className="flex max-w-xl items-start gap-2 rounded-card bg-surface p-4 text-16">
+            <Smartphone aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted" />
+            {t('home.touchNote')}
+          </p>
+        )}
       </section>
       <AdSlot />
     </div>
