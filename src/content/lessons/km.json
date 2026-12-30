@@ -1,11 +1,10 @@
 {
-  "_note": "Drafts by Claude (owner's decision, 2026-12-29). Every item with \"draft\": true waits for the owner's review (docs/km-content-review.md); remove \"draft\" once checked. Key order follows the English lessons; the ៀ key (BracketLeft) joins the Shift lesson.",
+  "_note": "Written by Claude, approved by the owner on 2026-12-30. New items get \"draft\": true until the owner checks them (docs/km-content-review.md). Key order follows the English lessons; the ៀ key (BracketLeft) joins the Shift lesson.",
   "lang": "km",
   "lessons": [
     {
       "id": "home-f-j",
       "newKeys": ["KeyF", "KeyJ"],
-      "draft": true,
       "lines": [
         "ថថថ ថថ ថ ថថថ ថ ថថ ថថថ",
         "ថ ថថ ថថថ ថ ថថ ថ ថថថ",
@@ -17,7 +16,6 @@
     {
       "id": "home-d-k",
       "newKeys": ["KeyD", "KeyK"],
-      "draft": true,
       "lines": [
         "ដដដ កកក ដដដ កកក ដក កដ ដក",
         "ក្ដ ក្ដ ដ្ដ ក្ក ក្ដ ដ្ដ",
@@ -29,7 +27,6 @@
     {
       "id": "home-s-l",
       "newKeys": ["KeyS", "KeyL"],
-      "draft": true,
       "lines": [
         "សសស លលល សសស លលល សល លស",
         "ស្ដ ស្ក ស្ល ក្ល ស្ថ ថ្ល",
@@ -41,7 +38,6 @@
     {
       "id": "home-a-semicolon",
       "newKeys": ["KeyA", "Semicolon"],
-      "draft": true,
       "lines": [
         "កា ដា សា លា ថា កា ដា",
         "កើ ដើ សើ លើ ថើ កើ លើ",
@@ -53,7 +49,6 @@
     {
       "id": "home-g-h",
       "newKeys": ["KeyG", "KeyH"],
-      "draft": true,
       "lines": [
         "ងងង ហហហ ងង ហហ ង ហ",
         "ហា ងា ហើ ងើ ហា ងា",
@@ -65,7 +60,6 @@
     {
       "id": "top-e-i",
       "newKeys": ["KeyE", "KeyI"],
-      "draft": true,
       "lines": [
         "កេ ដេ សេ លេ ហេ ងេ",
         "កិ ដិ សិ លិ ហិ ថិ",
@@ -77,7 +71,6 @@
     {
       "id": "top-r-u",
       "newKeys": ["KeyR", "KeyU"],
-      "draft": true,
       "lines": [
         "ររ រ រា រើ រុ រេ រិ",
         "កុ ដុ សុ លុ ហុ ថុ",
@@ -89,7 +82,6 @@
     {
       "id": "top-t-y",
       "newKeys": ["KeyT", "KeyY"],
-      "draft": true,
       "lines": [
         "តត យយ តា យា តុ យុ",
         "តា យាយ យក តុ តើ",
@@ -101,7 +93,6 @@
     {
       "id": "top-w-o",
       "newKeys": ["KeyW", "KeyO"],
-      "draft": true,
       "lines": [
         "កឹ ដឹ រឹ កោ ដោ សោ",
         "ដឹង រឹង ស្លឹក ក្រោក",
@@ -113,7 +104,6 @@
     {
       "id": "top-q-p",
       "newKeys": ["KeyQ", "KeyP"],
-      "draft": true,
       "lines": [
         "ឆឆ ផផ ឆា ផា ឆើ ផើ",
         "ផ្កា ផ្កាយ ផើង ឆាក",
@@ -125,7 +115,6 @@
     {
       "id": "bottom-v-m",
       "newKeys": ["KeyV", "KeyM"],
-      "draft": true,
       "lines": [
         "វវ មម វា មា វើ មើ",
         "មក មើល វា វាល សម",
@@ -137,7 +126,6 @@
     {
       "id": "bottom-c-n",
       "newKeys": ["KeyC", "KeyN"],
-      "draft": true,
       "lines": [
         "ចច នន ចា នា ចិ និ",
         "ចាន ចេក នាង ចិន មិន",
@@ -149,7 +137,6 @@
     {
       "id": "bottom-b-comma",
       "newKeys": ["KeyB", "Comma"],
-      "draft": true,
       "lines": [
         "បប បា បើ ដុំ សុំ",
         "បាន បង បាយ បើក ប្រើ",
@@ -161,7 +148,6 @@
     {
       "id": "bottom-x-period",
       "newKeys": ["KeyX", "Period"],
-      "draft": true,
       "lines": [
         "ខខ ខា ខើ ខុ ខេ ខិ",
         "លេខ មុខ ខ្លា ខាង ខុស",
@@ -173,7 +159,6 @@
     {
       "id": "bottom-z-slash",
       "newKeys": ["KeyZ", "Slash"],
-      "draft": true,
       "lines": [
         "ឋឋ ឋា រដ្ឋ ឋាន",
         "ប៊ិច ស៊ុប ហ៊ាន ហ៊ុន",
@@ -186,7 +171,6 @@
       "id": "shift-capitals",
       "newKeys": ["ShiftLeft", "ShiftRight", "Quote", "BracketLeft"],
       "shift": true,
-      "draft": true,
       "lines": [
         "គោ ធំ ទឹក ភ្នំ ជើង",
         "ខ្ញុំ អរគុណ ស្អាត ម៉ោង",
@@ -198,7 +182,6 @@
     {
       "id": "sentences",
       "newKeys": [],
-      "draft": true,
       "lines": [
         "ខ្ញុំ​ទៅ​សាលា​រៀន។",
         "ម្ដាយ​ទិញ​ផ្លែឈើ​នៅ​ផ្សារ។",

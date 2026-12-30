@@ -39,6 +39,7 @@ export function LessonPlayer({ lang, lesson, index, nextLessonId, onRetry }: Les
   const showKeyboard = useSettings((s) => s.showKeyboard);
   const recordLesson = useProgress((p) => p.recordLesson);
   const earn = useProgress((p) => p.earn);
+  const addMisses = useProgress((p) => p.addMisses);
   const create = useCallback(() => {
     const raw = lesson.lines.join(' ');
     return { raw, session: createSession({ target: raw, lang, errorMode: 'block' }) };
@@ -60,6 +61,7 @@ export function LessonPlayer({ lang, lesson, index, nextLessonId, onRetry }: Les
       },
       Date.now(),
     );
+    addMisses(lang, state.missed);
     earn(xpForLesson(stars), Date.now());
     // Record once, when the lesson ends; stats are final at that point.
     // eslint-disable-next-line react-hooks/exhaustive-deps

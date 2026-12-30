@@ -86,9 +86,7 @@ export function GameEnd({ result, isBest, xp, bestText, lang, onAgain }: GameEnd
         </LinkButton>
       </div>
       <ShareCard score={result.scoreText} label={result.scoreLabel} />
-      <div className="pt-12">
-        <AdSlot />
-      </div>
+      <AdSlot place="result" />
     </section>
   );
 }

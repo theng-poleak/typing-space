@@ -111,9 +111,7 @@ export function LessonResult({
         </LinkButton>
       </div>
 
-      <div className="pt-12">
-        <AdSlot />
-      </div>
+      <AdSlot place="result" />
     </section>
   );
 }

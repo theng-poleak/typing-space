@@ -1,230 +1,198 @@
 {
-  "_note": "Cluster Builder clusters: drafts by Claude for the owner's review (docs/km-content-review.md). \"stack\" = consonant + coeng + subscript; \"syllable\" = the stack with its vowel, as it starts \"word\". Remove \"draft\" once checked.",
+  "_note": "Cluster Builder clusters: written by Claude, approved by the owner on 2026-12-30. \"stack\" = consonant + coeng + subscript; \"syllable\" = the stack with its vowel, as it starts \"word\". Remove \"draft\" once checked.",
   "lang": "km",
   "items": [
     {
       "stack": "ក្រ",
       "syllable": "ក្រុ",
       "word": "ក្រុង",
-      "en": "city",
-      "draft": true
+      "en": "city"
     },
     {
       "stack": "ស្រ",
       "syllable": "ស្រុ",
       "word": "ស្រុក",
-      "en": "home town, country",
-      "draft": true
+      "en": "home town, country"
     },
     {
       "stack": "ប្រ",
       "syllable": "ប្រុ",
       "word": "ប្រុស",
-      "en": "boy",
-      "draft": true
+      "en": "boy"
     },
     {
       "stack": "ត្រ",
       "syllable": "ត្រី",
       "word": "ត្រី",
-      "en": "fish",
-      "draft": true
+      "en": "fish"
     },
     {
       "stack": "ព្រ",
       "syllable": "ព្រឹ",
       "word": "ព្រឹក",
-      "en": "morning",
-      "draft": true
+      "en": "morning"
     },
     {
       "stack": "ខ្ម",
       "syllable": "ខ្មែ",
       "word": "ខ្មែរ",
-      "en": "Khmer",
-      "draft": true
+      "en": "Khmer"
     },
     {
       "stack": "ក្ម",
       "syllable": "ក្មេ",
       "word": "ក្មេង",
-      "en": "child",
-      "draft": true
+      "en": "child"
     },
     {
       "stack": "ស្ល",
       "syllable": "ស្លឹ",
       "word": "ស្លឹក",
-      "en": "leaf",
-      "draft": true
+      "en": "leaf"
     },
     {
       "stack": "ខ្ល",
       "syllable": "ខ្លា",
       "word": "ខ្លា",
-      "en": "tiger",
-      "draft": true
+      "en": "tiger"
     },
     {
       "stack": "ថ្ល",
       "syllable": "ថ្លៃ",
       "word": "ថ្លៃ",
-      "en": "price",
-      "draft": true
+      "en": "price"
     },
     {
       "stack": "ផ្ក",
       "syllable": "ផ្កា",
       "word": "ផ្កា",
-      "en": "flower",
-      "draft": true
+      "en": "flower"
     },
     {
       "stack": "ឆ្ក",
       "syllable": "ឆ្កែ",
       "word": "ឆ្កែ",
-      "en": "dog",
-      "draft": true
+      "en": "dog"
     },
     {
       "stack": "ឆ្ម",
       "syllable": "ឆ្មា",
       "word": "ឆ្មា",
-      "en": "cat",
-      "draft": true
+      "en": "cat"
     },
     {
       "stack": "ម្ដ",
       "syllable": "ម្ដា",
       "word": "ម្ដាយ",
-      "en": "mother",
-      "draft": true
+      "en": "mother"
     },
     {
       "stack": "ក្ដ",
       "syllable": "ក្ដា",
       "word": "ក្ដារ",
-      "en": "board",
-      "draft": true
+      "en": "board"
     },
     {
       "stack": "ស្ដ",
       "syllable": "ស្ដា",
       "word": "ស្ដាប់",
-      "en": "to listen",
-      "draft": true
+      "en": "to listen"
     },
     {
       "stack": "ថ្ង",
       "syllable": "ថ្ងៃ",
       "word": "ថ្ងៃ",
-      "en": "day",
-      "draft": true
+      "en": "day"
     },
     {
       "stack": "ល្ង",
       "syllable": "ល្ងា",
       "word": "ល្ងាច",
-      "en": "evening",
-      "draft": true
+      "en": "evening"
     },
     {
       "stack": "ឆ្ង",
       "syllable": "ឆ្ងា",
       "word": "ឆ្ងាយ",
-      "en": "far",
-      "draft": true
+      "en": "far"
     },
     {
       "stack": "ឆ្ន",
       "syllable": "ឆ្នេ",
       "word": "ឆ្នេរ",
-      "en": "beach",
-      "draft": true
+      "en": "beach"
     },
     {
       "stack": "ក្ន",
       "syllable": "ក្នុ",
       "word": "ក្នុង",
-      "en": "in, inside",
-      "draft": true
+      "en": "in, inside"
     },
     {
       "stack": "ខ្ញ",
       "syllable": "ខ្ញុំ",
       "word": "ខ្ញុំ",
-      "en": "I, me",
-      "draft": true
+      "en": "I, me"
     },
     {
       "stack": "ស្អ",
       "syllable": "ស្អា",
       "word": "ស្អាត",
-      "en": "clean, beautiful",
-      "draft": true
+      "en": "clean, beautiful"
     },
     {
       "stack": "ប្អ",
       "syllable": "ប្អូ",
       "word": "ប្អូន",
-      "en": "younger sibling",
-      "draft": true
+      "en": "younger sibling"
     },
     {
       "stack": "ស្វ",
       "syllable": "ស្វា",
       "word": "ស្វាយ",
-      "en": "mango",
-      "draft": true
+      "en": "mango"
     },
     {
       "stack": "ក្ប",
       "syllable": "ក្បា",
       "word": "ក្បាល",
-      "en": "head",
-      "draft": true
+      "en": "head"
     },
     {
       "stack": "ផ្ល",
       "syllable": "ផ្លូ",
       "word": "ផ្លូវ",
-      "en": "road",
-      "draft": true
+      "en": "road"
     },
     {
       "stack": "ផ្ទ",
       "syllable": "ផ្ទះ",
       "word": "ផ្ទះ",
-      "en": "house",
-      "draft": true
+      "en": "house"
     },
     {
       "stack": "ភ្ន",
       "syllable": "ភ្នំ",
       "word": "ភ្នំ",
-      "en": "mountain",
-      "draft": true
+      "en": "mountain"
     },
     {
       "stack": "ភ្ល",
       "syllable": "ភ្លៀ",
       "word": "ភ្លៀង",
-      "en": "rain",
-      "draft": true
+      "en": "rain"
     },
     {
       "stack": "គ្ន",
       "syllable": "គ្នា",
       "word": "គ្នា",
-      "en": "together",
-      "draft": true
+      "en": "together"
     },
     {
       "stack": "ធ្ល",
       "syllable": "ធ្លា",
       "word": "ធ្លាក់",
-      "en": "to fall",
-      "draft": true
+      "en": "to fall"
     }
   ]
 }

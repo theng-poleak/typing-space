@@ -47,6 +47,14 @@
   --color-finger-middle: var(--finger-middle);
   --color-finger-index: var(--finger-index);
   --color-finger-thumb: var(--finger-thumb);
+  --color-heat-1: var(--heat-1);
+  --color-heat-1-text: var(--heat-1-text);
+  --color-heat-2: var(--heat-2);
+  --color-heat-2-text: var(--heat-2-text);
+  --color-heat-3: var(--heat-3);
+  --color-heat-3-text: var(--heat-3-text);
+  --color-heat-4: var(--heat-4);
+  --color-heat-4-text: var(--heat-4-text);
   --color-transparent: transparent;
 
   --font-display: var(--font-display);

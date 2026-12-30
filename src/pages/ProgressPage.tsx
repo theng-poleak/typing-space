@@ -10,6 +10,9 @@ import { storage } from '../store/storage';
 import { Button, LinkButton } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { LevelStreak } from '../components/LevelStreak';
+import { Segmented } from '../components/ui/Segmented';
+import { BestChart } from './progress/BestChart';
+import { MissHeatmap } from './progress/MissHeatmap';
 
 const RECENT = 10;
 
@@ -81,6 +84,31 @@ function TestTable({ tests }: { tests: readonly TestRecord[] }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** The personal-best chart and the missed-keys map, for one language at a time. */
+function Charts() {
+  const t = useT();
+  const typingLang = useSettings((s) => s.typingLang);
+  const tests = useProgress((p) => p.tests);
+  const [lang, setLang] = useState<Lang>(typingLang);
+  return (
+    <section aria-labelledby="p-charts" className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 id="p-charts" className="text-28 font-semibold">
+          {t('progress.charts')}
+        </h2>
+        <Segmented
+          label={t('progress.chartLang')}
+          value={lang}
+          options={LANGS.map((l) => ({ value: l, label: t(`lang.${l}`), lang: l }))}
+          onChange={setLang}
+        />
+      </div>
+      <BestChart lang={lang} tests={tests} />
+      <MissHeatmap lang={lang} />
+    </section>
   );
 }
 
@@ -206,6 +234,8 @@ export function ProgressPage() {
           </>
         )}
       </section>
+
+      <Charts />
 
       <ClearProgress />
     </div>

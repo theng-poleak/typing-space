@@ -25,6 +25,16 @@
   --finger-middle: #f2a6d6;
   --finger-index: #6fd6c4;
   --finger-thumb: #a3aa9f;
+  /* Missed-keys map: one hue (primary) from the surface up, in four steps. Each step has
+     its own text colour so the count on the key keeps 4.5:1 or more (decisions.md #15). */
+  --heat-1: #424d22;
+  --heat-2: #647727;
+  --heat-3: #91ae2d;
+  --heat-4: #c8f135;
+  --heat-1-text: #f4f6f1;
+  --heat-2-text: #f4f6f1;
+  --heat-3-text: #121412;
+  --heat-4-text: #121412;
 }
 
 [data-theme='light'] {
@@ -46,6 +56,14 @@
   --finger-middle: #b8479a;
   --finger-index: #138a78;
   --finger-thumb: #5a6157;
+  --heat-1: #cdd2fa;
+  --heat-2: #9faaf5;
+  --heat-3: #6475ef;
+  --heat-4: #1b34e8;
+  --heat-1-text: #121412;
+  --heat-2-text: #121412;
+  --heat-3-text: #121412;
+  --heat-4-text: #ffffff;
 }
 
 :root {

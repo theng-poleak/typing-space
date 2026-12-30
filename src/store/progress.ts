@@ -73,6 +73,9 @@ export interface XpGain {
   levelAfter: number;
 }
 
+/** Expected character -> times it was missed, summed over lessons and speed tests. */
+export type MissCounts = Record<string, number>;
+
 export const MAX_DAYS = 400;
 export const MAX_DAILY = 60;
 
@@ -92,6 +95,7 @@ interface ProgressData {
   ghosts: Partial<Record<Lang, GhostRecord>>;
   /** Newest first. */
   daily: DailyRecord[];
+  missed: Record<Lang, MissCounts>;
 }
 
 export interface ProgressState extends ProgressData {
@@ -105,6 +109,8 @@ export interface ProgressState extends ProgressData {
   saveGhost: (lang: Lang, ghost: GhostRecord) => void;
   /** Saves the day's first result; returns false if that day already has one. */
   recordDaily: (record: DailyRecord) => boolean;
+  /** Adds one run's missed characters (for the missed-keys map). */
+  addMisses: (lang: Lang, missed: Readonly<MissCounts>) => void;
   reset: () => void;
 }
 
@@ -117,6 +123,7 @@ export const EMPTY_PROGRESS: ProgressData = {
   activeDays: [],
   ghosts: {},
   daily: [],
+  missed: { en: {}, km: {} },
 };
 
 export const PROGRESS_KEY = 'typingspace.progress';
@@ -186,6 +193,15 @@ export const useProgress = create<ProgressState>()(
         set((s) => ({ daily: [record, ...s.daily].slice(0, MAX_DAILY) }));
         return true;
       },
+      addMisses: (lang, missed) => {
+        const entries = Object.entries(missed).filter(([, n]) => n > 0);
+        if (entries.length === 0) return;
+        set((s) => {
+          const next = { ...s.missed[lang] };
+          for (const [char, n] of entries) next[char] = (next[char] ?? 0) + n;
+          return { missed: { ...s.missed, [lang]: next } };
+        });
+      },
       reset: () => {
         set({
           lessons: { en: {}, km: {} },
@@ -196,14 +212,15 @@ export const useProgress = create<ProgressState>()(
           activeDays: [],
           ghosts: {},
           daily: [],
+          missed: { en: {}, km: {} },
         });
       },
     }),
     {
       name: PROGRESS_KEY,
-      version: 3,
+      version: 4,
       storage: createJSONStorage(() => storage),
-      partialize: ({ lessons, placement, tests, games, xp, activeDays, ghosts, daily }) => ({
+      partialize: ({
         lessons,
         placement,
         tests,
@@ -212,8 +229,20 @@ export const useProgress = create<ProgressState>()(
         activeDays,
         ghosts,
         daily,
+        missed,
+      }) => ({
+        lessons,
+        placement,
+        tests,
+        games,
+        xp,
+        activeDays,
+        ghosts,
+        daily,
+        missed,
       }),
-      // v2 adds game records; v3 adds XP, practice days, ghosts and daily results.
+      // v2 adds game records; v3 adds XP, practice days, ghosts and daily results;
+      // v4 adds missed keys.
       migrate: (persisted) => ({ ...EMPTY_PROGRESS, ...(persisted as object) }),
     },
   ),

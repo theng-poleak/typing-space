@@ -46,7 +46,7 @@ export function HomePage() {
           </p>
         )}
       </section>
-      <AdSlot />
+      <AdSlot place="home" />
     </div>
   );
 }

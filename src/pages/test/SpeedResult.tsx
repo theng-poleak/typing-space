@@ -109,9 +109,7 @@ export function SpeedResult({ lang, stats, missed, xp, onAgain }: SpeedResultPro
         />
       )}
 
-      <div className="pt-12">
-        <AdSlot />
-      </div>
+      <AdSlot place="result" />
     </section>
   );
 }

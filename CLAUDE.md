@@ -22,6 +22,8 @@ is in [docs/brief-v2.md](docs/brief-v2.md); resolved conflicts are in
   punctuation are allowed).
 - **Khmer UI labels:** Claude writes drafts in `km.json` and lists every one for the owner
   to review (`docs/km-ui-review.md`, regenerate with `npm run i18n:review`).
+  Everything up to 2026-12-30 is approved (snapshot `src/i18n/km-approved.json`); new or
+  changed labels show as drafts. After the owner checks them: `npm run i18n:review -- --approve`.
 - **Khmer practice text:** Claude drafts it (owner's decision, 2026-12-29), marked
   `"draft": true`, and lists every piece for the owner to review (`docs/km-content-review.md`,
   regenerate with `npm run content:review`). Keep it simple, everyday and child-safe. The

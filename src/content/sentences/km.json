@@ -1,54 +1,46 @@
 {
-  "_note": "Drafts by Claude (owner's decision, 2026-12-29). Every item with \"draft\": true waits for the owner's review (docs/km-content-review.md); remove \"draft\" once checked. Words are separated by U+200B (never has to be typed).",
+  "_note": "Written by Claude, approved by the owner on 2026-12-30. New items get \"draft\": true until the owner checks them (docs/km-content-review.md). Words are separated by U+200B (never has to be typed).",
   "lang": "km",
   "items": [
     {
       "text": "ខ្ញុំ​ចូល​ចិត្ត​អាន​សៀវភៅ​នៅ​ពេល​ល្ងាច។",
       "en": "I like reading books in the evening.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "ប្អូន​ស្រី​របស់​ខ្ញុំ​ចេះ​ហែល​ទឹក​យ៉ាង​លឿន។",
       "en": "My little sister can swim very fast.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "សិស្ស​ទាំង​អស់​គ្នា​លេង​បាល់​នៅ​ទីលាន​សាលា។",
       "en": "All the students play ball in the schoolyard.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "ពេល​ភ្លៀង​ធ្លាក់ យើង​នៅ​ក្នុង​ផ្ទះ​ហើយ​គូរ​រូប។",
       "en": "When it rains, we stay in the house and draw pictures.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "លោកតា​ដាំ​ដើម​ស្វាយ​មួយ​នៅ​ក្បែរ​ផ្ទះ។",
       "en": "Grandpa planted a mango tree near the house.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "ដើម្បី​វាយ​អក្សរ​បាន​លឿន យើង​ត្រូវ​ហាត់​រៀន​រាល់​ថ្ងៃ។",
       "en": "To type fast, we must practise every day.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "ផ្កា​ឈូក​រីក​ស្អាត​នៅ​ក្នុង​ស្រះ។",
       "en": "Lotus flowers bloom beautifully in the pond.",
-      "level": 15,
-      "draft": true
+      "level": 15
     },
     {
       "text": "មេឃ​ស្រឡះ ហើយ​ខ្យល់​បក់​ត្រជាក់។",
       "en": "The sky is clear and the wind blows cool.",
-      "level": 15,
-      "draft": true
+      "level": 15
     }
   ]
 }

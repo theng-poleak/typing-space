@@ -39,6 +39,7 @@ export function SpeedTestRunner(options: SpeedTestOptions) {
   // Save the finished test once (a test that ends before any key press is not saved).
   const recordTest = useProgress((p) => p.recordTest);
   const earn = useProgress((p) => p.earn);
+  const addMisses = useProgress((p) => p.addMisses);
   const saved = phase === 'done' && stats.keystrokes > 0;
   useEffect(() => {
     if (!saved) return;
@@ -49,6 +50,7 @@ export function SpeedTestRunner(options: SpeedTestOptions) {
       accuracy: stats.rawAccuracy ?? 0,
       at: Date.now(),
     });
+    addMisses(lang, state.missed);
     earn(xpForTest(options.duration), Date.now());
     // Record once, when the test ends; stats are final at that point.
     // eslint-disable-next-line react-hooks/exhaustive-deps

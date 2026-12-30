@@ -54,9 +54,7 @@ export function GamesPage() {
           </li>
         ))}
       </ul>
-      <div className="pt-8">
-        <AdSlot />
-      </div>
+      <AdSlot place="games" />
     </div>
   );
 }
