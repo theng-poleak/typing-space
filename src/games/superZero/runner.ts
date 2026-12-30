@@ -2,8 +2,8 @@
  * SuperZero runner: pure logic, no React or DOM, time always passed in (ms of play time).
  *
  * The hero runs by itself and never stops; the speed is set by the difficulty and slowly
- * rises. Every danger on the road carries a word: a pit or a trap (typed in time: the hero
- * jumps it), a ghost or a red monster (typed in time: the hero attacks and cancels its
+ * rises. Every danger on the road carries a word: a pit (typed in time: the hero jumps it),
+ * a trap (typed in time: it is gone and the hero runs on), a ghost or a red monster (typed in time: the hero attacks and cancels its
  * attack). A monster may first throw a fireball with a short word, then attacks up close.
  * A danger not typed in time costs one heart, and the hero cannot be hurt for a few
  * seconds. The run ends when the hearts are gone. Raised roads are climbed by themselves.
@@ -395,11 +395,14 @@ interface JumpSpot {
   y1: number;
 }
 
-/** Where jumps start: before each pit and trap, and at both ends of each raised road. */
+/** Where jumps start: before each pit (a hole stays a hole), before each trap still there
+ * (a trap whose word was typed is gone, so the hero runs straight on), and at both ends of
+ * each raised road. */
 function jumpSpots(state: RunnerState): JumpSpot[] {
   const spots: JumpSpot[] = [];
   for (const d of state.dangers) {
-    if (d.w > 0) spots.push({ at: d.x - FOOT, to: d.x + d.w + FOOT, y0: 0, y1: 0 });
+    if (d.w === 0 || (d.kind !== 'pit' && d.status === 'cleared')) continue;
+    spots.push({ at: d.x - FOOT, to: d.x + d.w + FOOT, y0: 0, y1: 0 });
   }
   for (const l of state.ledges) {
     spots.push({ at: l.x0 - FOOT, to: l.x0 + FOOT * 2, y0: 0, y1: LEDGE_H });

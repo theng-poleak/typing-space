@@ -27,3 +27,5 @@ uses "advance" mode, lessons and games "block" mode; English WPM counts correct 
 left in the final text, spaces included; pause resumes ("Press any key to keep going") with a
 "Start over" button; Khmer KPM counts correct keystrokes only; English input is "auto"
 (OS layout first, physical QWERTY fallback when the OS produces non-Latin characters).
+
+SuperZero, 2026-12-30: a trap whose word is typed in time is gone, so the hero runs straight over it; a pit stays a hole and is still jumped (a cleared trap is gone).

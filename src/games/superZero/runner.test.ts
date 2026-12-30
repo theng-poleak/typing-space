@@ -88,7 +88,7 @@ describe('SuperZero runner', () => {
     expect(speedOf(later, s)).toBeGreaterThan(speedOf(st, s));
   });
 
-  it('a danger in range gets its word; typed in time, the hero jumps the trap', () => {
+  it('a danger in range gets its word; typed in time, a trap is gone: no jump', () => {
     const s = settings();
     let st = only(createRunner(s), [makeDanger(1, 'spikes', 300, 100, ['cat'])]);
     st = advance(st, 50, s);
@@ -96,6 +96,21 @@ describe('SuperZero runner', () => {
     expect(currentKeys(st)).toEqual(['c', 'a', 't', ' ']);
     st = typeAll(st, 60);
     expect(st.dangers[0]?.status).toBe('cleared');
+    let jumped = false;
+    let t = 60;
+    while (st.heroX < 450) {
+      t += 50;
+      st = advance(st, t, s);
+      if (st.jump) jumped = true;
+    }
+    expect(jumped).toBe(false);
+    expect(st.hearts).toBe(HEARTS);
+  });
+
+  it('a pit typed in time is jumped (a hole stays a hole)', () => {
+    const s = settings();
+    let st = advance(only(createRunner(s), [makeDanger(1, 'pit', 300, 100, ['cat'])]), 50, s);
+    st = typeAll(st, 60);
     let jumped = false;
     let t = 60;
     while (st.heroX < 450) {
