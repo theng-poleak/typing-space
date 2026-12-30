@@ -403,14 +403,12 @@
   "nav.superZero": "SuperZero",
   "game.superZero.name": "SuperZero",
   "game.superZero.desc": "រត់កាត់គុកក្រោមដី ហើយឈ្នះខ្មោចដោយពាក្យ។",
-  "game.superZero.howTo": "វាយអក្សរនៅក្បែរវីរបុរសរបស់អ្នក ដើម្បីរត់កាត់គុកក្រោមដី។ វាយលឿន រត់លឿន។ រណ្ដៅ អន្ទាក់ និងជណ្ដើរ វីរបុរសលោតដោយខ្លួនឯង។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យនៅលើវា រួចចុច Space ដើម្បីយកឈ្នះ។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។",
-  "game.superZero.beatGhost": "ឈ្នះខ្មោច",
+  "game.superZero.howTo": "វីរបុរសរបស់អ្នករត់ដោយខ្លួនឯង។ អន្ទាក់ រណ្ដៅ និងបិសាចនីមួយៗមានពាក្យមួយ៖ វាយវា រួចចុច Space មុនពេលទៅដល់។ ទាន់ពេល វីរបុរសលោតរំលងអន្ទាក់ ឬយកឈ្នះបិសាច។ យឺតពេល អ្នកបាត់បេះដូងមួយ ហើយមានសុវត្ថិភាព ៥ វិនាទី។ បិសាចក្រហមត្រូវការពីរពាក្យ ហើយបិសាចខ្លះបាញ់គ្រាប់ភ្លើងមុន។ អ្នកមានបេះដូង ៣។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។",
   "game.superZero.typeWord": "វាយ៖ {word}",
   "game.superZero.metres": "ម៉ែត្រ",
   "game.superZero.distance": "{n} ម",
   "game.superZero.distanceLabel": "ចម្ងាយ",
-  "game.superZero.ghosts": "ខ្មោចដែលបានឈ្នះ",
-  "game.superZero.errors": "កំហុស",
+  "game.superZero.ghosts": "បិសាចដែលបានយកឈ្នះ",
   "game.superZero.level": "កម្រិតលំបាក",
   "game.superZero.easy": "ងាយ",
   "game.superZero.normal": "មធ្យម",
@@ -430,5 +428,7 @@
   "game.superZero.hero.assassin": "អ្នកលបសម្លាប់",
   "game.superZero.hero.mage": "គ្រូមន្ត",
   "game.superZero.hero.tank": "អ្នកចម្បាំង",
-  "game.superZero.letters": "អក្សរដែលបានវាយ"
+  "game.superZero.hearts": "បេះដូង",
+  "game.superZero.heartsLeft": "នៅសល់បេះដូង {n} ក្នុងចំណោម {all}",
+  "game.superZero.cleared": "ពាក្យទាន់ពេល"
 }

@@ -403,14 +403,12 @@
   "nav.superZero": "SuperZero",
   "game.superZero.name": "SuperZero",
   "game.superZero.desc": "Run through the dungeon and beat ghosts with words.",
-  "game.superZero.howTo": "Type the letter next to your hero to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. A ghost blocks the road: type the word over it, then Space, to beat it. Play for 10, 20 or 30 minutes and see how far you get.",
-  "game.superZero.beatGhost": "Beat the ghost",
+  "game.superZero.howTo": "Your hero runs by itself. Every trap, pit and monster has a word: type it, then Space, before you reach it. In time, your hero jumps the trap or beats the monster. Too late, you lose a heart, and you are safe for 5 seconds. A red monster needs two words, and some monsters throw a fireball first. You have 3 hearts. Play for 10, 20 or 30 minutes and see how far you get.",
   "game.superZero.typeWord": "Type: {word}",
   "game.superZero.metres": "metres",
   "game.superZero.distance": "{n} m",
   "game.superZero.distanceLabel": "Distance",
-  "game.superZero.ghosts": "Ghosts beaten",
-  "game.superZero.errors": "Errors",
+  "game.superZero.ghosts": "Monsters beaten",
   "game.superZero.level": "Difficulty",
   "game.superZero.easy": "Easy",
   "game.superZero.normal": "Normal",
@@ -430,5 +428,7 @@
   "game.superZero.hero.assassin": "Assassin",
   "game.superZero.hero.mage": "Mage",
   "game.superZero.hero.tank": "Knight",
-  "game.superZero.letters": "Letters typed"
+  "game.superZero.hearts": "Hearts",
+  "game.superZero.heartsLeft": "{n} of {all} hearts left",
+  "game.superZero.cleared": "Words in time"
 }

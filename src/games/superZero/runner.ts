@@ -1,38 +1,49 @@
 /**
  * SuperZero runner: pure logic, no React or DOM, time always passed in (ms of play time).
  *
- * The hero moves forward only while the player types right keys: speed comes from the
- * right keys in the last SPEED_WINDOW_MS. Pits, traps and raised roads are jumped
- * automatically (a jump never fails, it is only faster when typing is faster). While the
- * road is clear the player types single letters to run; a ghost blocks the road until
- * its word is typed; then the hero attacks and runs on. The world is built ahead of the
- * hero as it goes, so the road never ends.
+ * The hero runs by itself and never stops; the speed is set by the difficulty and slowly
+ * rises. Every danger on the road carries a word: a pit or a trap (typed in time: the hero
+ * jumps it), a ghost or a red monster (typed in time: the hero attacks and cancels its
+ * attack). A monster may first throw a fireball with a short word, then attacks up close.
+ * A danger not typed in time costs one heart, and the hero cannot be hurt for a few
+ * seconds. The run ends when the hearts are gone. Raised roads are climbed by themselves.
  */
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
-
 export type TrapKind = 'spikes' | 'saw' | 'fire' | 'acid' | 'beartrap';
 export const TRAP_KINDS: readonly TrapKind[] = ['spikes', 'saw', 'fire', 'acid', 'beartrap'];
+export type EnemyKind = 'ghost' | 'monster';
+export type DangerKind = 'pit' | TrapKind | EnemyKind | 'fireball';
 
-/** Something on the road to jump over: a pit in the floor, or a trap on it. */
-export interface Gap {
-  x0: number;
-  x1: number;
-  kind: 'pit' | TrapKind;
+export interface Danger {
+  id: number;
+  kind: DangerKind;
+  /** World x: the start of a pit or trap, where an enemy stands, where a fireball is now. */
+  x: number;
+  /** Width of a pit or trap; 0 for the others. */
+  w: number;
+  /** Words to type, in order (a red monster has two). */
+  words: string[];
+  /** Words typed so far. */
+  done: number;
+  /** live: can still hurt. cleared: its words were typed in time. passed: it struck, or it
+   * was passed while the hero could not be hurt. */
+  status: 'live' | 'cleared' | 'passed';
+  /** Play time of the last change of status (for fades and attack animations). */
+  at: number | null;
+  /** Enemies: throws a fireball when it comes into view. */
+  thrower: boolean;
+  /** Enemies: play time of the throw. Fireballs: the enemy that threw it is `from`. */
+  thrownAt: number | null;
+  from: EnemyKind | null;
+  /** Fireballs: the id of the enemy that threw it. */
+  owner: number | null;
 }
 
 /** A raised stretch of road, LEDGE_H above the floor: jumped up onto, then down from. */
 export interface Ledge {
   x0: number;
   x1: number;
-}
-
-export interface Enemy {
-  id: number;
-  x: number;
-  word: string;
-  /** Play time when it was beaten, or null while it still blocks the road. */
-  beatenAt: number | null;
 }
 
 export interface Jump {
@@ -48,28 +59,28 @@ export interface Jump {
 export interface RunnerState {
   heroX: number;
   jump: Jump | null;
-  /** Play times of recent right keys (for speed). */
-  keyTimes: number[];
-  /** Letters to type while the road is clear; the first is the current one. */
-  road: string[];
+  dangers: Danger[];
+  ledges: Ledge[];
+  /** The danger whose word is being typed. Changes only between words. */
+  target: number | null;
   /** Code points of the current word typed so far. */
   typed: number;
-  enemies: Enemy[];
-  /** The ghost whose word is being typed. A ghost takes over only between words. */
-  engaged: number | null;
-  gaps: Gap[];
-  ledges: Ledge[];
-  /** World is built up to here. */
+  hearts: number;
+  /** Play time until which the hero cannot be hurt. */
+  safeUntil: number;
+  hitAt: number | null;
+  /** Speed multiplier: rises slowly, drops back a little after a lost heart. */
+  pace: number;
   builtTo: number;
   nextId: number;
   rightKeys: number;
   wrongKeys: number;
   /** Right characters typed (for WPM). */
   rightChars: number;
-  /** Road letters typed. */
-  letters: number;
+  /** Dangers cleared in time, and enemies and fireballs among them. */
+  cleared: number;
   beaten: number;
-  /** Play time of the last attack (for the attack animation). */
+  /** Play time of the hero's last attack (for the attack animation). */
   attackAt: number | null;
   missed: Record<string, number>;
   wrongCode: string | null;
@@ -86,137 +97,181 @@ export interface Settings {
 /** World units are px of the 960 × 400 stage. */
 export const HERO_SCREEN_X = 220;
 export const VIEW_W = 960;
-export const PX_PER_KEY = 34;
-export const MAX_SPEED = 300;
-export const RUN_SPEED = 110;
-export const SPEED_WINDOW_MS = 1500;
-/** The hero stops this far in front of a ghost. */
-export const STOP_DIST = 110;
-/** A ghost's word becomes the one to type from this far away. */
-export const ENGAGE_DIST = 260;
+export const HEARTS = 3;
+export const SAFE_MS = 5000;
+/** A danger's word becomes the one to type from this far ahead. */
+export const TARGET_RANGE = 680;
+/** Enemies throw their fireball when the hero comes this close (they are on screen). */
+export const THROW_RANGE = 720;
+/** An enemy strikes when the hero is this close. */
+export const CONTACT = 70;
 /** Height of a raised road, and of a jump's arc, in px. */
 export const LEDGE_H = 64;
 export const JUMP_PX = 110;
-const MIN_JUMP_SPEED = 160;
+export const ATTACK_MS = 420;
 const FOOT = 30;
-const ATTACK_MS = 420;
 const BUILD_AHEAD = VIEW_W * 2;
-const ROAD_LETTERS = 6;
+const TRAP_W = 100;
+const PACE_PER_MIN = 0.05;
+const PACE_MAX = 1.6;
+const PACE_DROP = 0.1;
+/** Fireballs carry a short word. */
+const FIREBALL_LEN = 3;
 
 interface Tuning {
-  enemyChance: number;
-  /** Chances, after each stretch of floor, of a pit, a trap or a raised road. */
-  pitChance: number;
-  trapChance: number;
-  ledgeChance: number;
+  /** Hero speed at the start, px/s. */
+  speed: number;
+  /** Floor between two things on the road, px. */
+  space: [number, number];
+  /** Chances of each thing after a stretch of floor (the rest: nothing). */
+  pit: number;
+  trap: number;
+  ledge: number;
+  ghost: number;
+  monster: number;
+  throwChance: number;
+  /** Fireball speed, px/s (on top of the hero's own speed towards it). */
+  fireball: number;
   gap: [number, number];
   maxLen: number;
 }
 
 const TUNING: Record<Difficulty, Tuning> = {
   easy: {
-    enemyChance: 0.35,
-    pitChance: 0.2,
-    trapChance: 0.25,
-    ledgeChance: 0.25,
+    speed: 70,
+    space: [700, 1100],
+    pit: 0.15,
+    trap: 0.2,
+    ledge: 0.15,
+    ghost: 0.3,
+    monster: 0.1,
+    throwChance: 0.3,
+    fireball: 40,
     gap: [80, 110],
     maxLen: 4,
   },
   normal: {
-    enemyChance: 0.5,
-    pitChance: 0.25,
-    trapChance: 0.3,
-    ledgeChance: 0.25,
+    speed: 100,
+    space: [600, 1000],
+    pit: 0.15,
+    trap: 0.2,
+    ledge: 0.12,
+    ghost: 0.3,
+    monster: 0.15,
+    throwChance: 0.5,
+    fireball: 70,
     gap: [100, 140],
     maxLen: 6,
   },
   hard: {
-    enemyChance: 0.65,
-    pitChance: 0.3,
-    trapChance: 0.35,
-    ledgeChance: 0.25,
+    speed: 130,
+    space: [500, 900],
+    pit: 0.15,
+    trap: 0.2,
+    ledge: 0.1,
+    ghost: 0.3,
+    monster: 0.2,
+    throwChance: 0.7,
+    fireball: 110,
     gap: [120, 170],
     maxLen: 99,
   },
 };
-const TRAP_W = 100;
 
 export const codePoints = (s: string): string[] => Array.from(s.normalize('NFC'));
 
-function pick(settings: Settings): string {
-  const max = TUNING[settings.difficulty].maxLen;
-  const pool = settings.words.filter((w) => codePoints(w).length <= max);
+function pick(settings: Settings, maxLen = TUNING[settings.difficulty].maxLen): string {
+  const pool = settings.words.filter((w) => codePoints(w).length <= maxLen);
   const list = pool.length > 0 ? pool : settings.words;
   return list[Math.floor(settings.rng() * list.length)] ?? '';
 }
 
-/** A letter for the road: one key's worth, taken from the words taught so far (so only
- * taught keys come up). Marks (Khmer vowel signs, coeng) are left out: they need a base. */
-function pickLetter(settings: Settings): string {
-  for (let tries = 0; tries < 20; tries += 1) {
-    const word = settings.words[Math.floor(settings.rng() * settings.words.length)] ?? '';
-    const cps = codePoints(word).filter((c) => /^\p{L}$/u.test(c));
-    const c = cps[Math.floor(settings.rng() * cps.length)];
-    if (c) return c.toLowerCase();
-  }
-  return 'a';
-}
-
 const between = (rng: () => number, [a, b]: [number, number]) => a + rng() * (b - a);
 
-/** Build floor, pits, traps, raised roads and ghosts until `to`. Each chunk: a stretch of
- * floor, maybe a ghost on it, then maybe a pit, a trap or a raised road. The first screen
- * is always clear. */
+export function makeDanger(
+  id: number,
+  kind: DangerKind,
+  x: number,
+  w: number,
+  words: string[],
+): Danger {
+  return {
+    id,
+    kind,
+    x,
+    w,
+    words,
+    done: 0,
+    status: 'live',
+    at: null,
+    thrower: false,
+    thrownAt: null,
+    from: null,
+    owner: null,
+  };
+}
+
+/** Build the road until `to`: a stretch of floor, then maybe one thing on the road. The
+ * first screen is always clear. */
 function build(state: RunnerState, to: number, settings: Settings): RunnerState {
   const tune = TUNING[settings.difficulty];
   let x = state.builtTo;
   let id = state.nextId;
-  const gaps = [...state.gaps];
+  const dangers = [...state.dangers];
   const ledges = [...state.ledges];
-  const enemies = [...state.enemies];
   while (x < to) {
-    const floor = 520 + settings.rng() * 520;
-    if (x > VIEW_W && settings.rng() < tune.enemyChance) {
-      enemies.push({ id, x: x + floor * 0.55, word: pick(settings), beatenAt: null });
-      id += 1;
-    }
-    x += floor;
+    x += between(settings.rng, tune.space);
     if (x <= VIEW_W) continue;
     const roll = settings.rng();
-    if (roll < tune.pitChance) {
+    const pitTo = tune.pit;
+    const trapTo = pitTo + tune.trap;
+    const ledgeTo = trapTo + tune.ledge;
+    const enemyTo = ledgeTo + tune.ghost + tune.monster;
+    if (roll < pitTo) {
       const w = between(settings.rng, tune.gap);
-      gaps.push({ x0: x, x1: x + w, kind: 'pit' });
+      dangers.push(makeDanger(id, 'pit', x, w, [pick(settings)]));
       x += w;
-    } else if (roll < tune.pitChance + tune.trapChance) {
+    } else if (roll < trapTo) {
       const kind = TRAP_KINDS[Math.floor(settings.rng() * TRAP_KINDS.length)] ?? 'spikes';
-      gaps.push({ x0: x, x1: x + TRAP_W, kind });
+      dangers.push(makeDanger(id, kind, x, TRAP_W, [pick(settings)]));
       x += TRAP_W;
-    } else if (roll < tune.pitChance + tune.trapChance + tune.ledgeChance) {
+    } else if (roll < ledgeTo) {
       const len = 360 + settings.rng() * 320;
       ledges.push({ x0: x, x1: x + len });
       x += len;
+      continue;
+    } else if (roll < enemyTo) {
+      const monster = roll >= ledgeTo + tune.ghost;
+      const words = monster ? [pick(settings), pick(settings)] : [pick(settings)];
+      const d = makeDanger(id, monster ? 'monster' : 'ghost', x, 0, words);
+      d.thrower = settings.rng() < tune.throwChance;
+      dangers.push(d);
+    } else {
+      continue;
     }
+    id += 1;
   }
-  return { ...state, builtTo: x, nextId: id, gaps, ledges, enemies };
+  return { ...state, builtTo: x, nextId: id, dangers, ledges };
 }
 
 export function createRunner(settings: Settings): RunnerState {
   const empty: RunnerState = {
     heroX: 0,
     jump: null,
-    keyTimes: [],
-    road: Array.from({ length: ROAD_LETTERS }, () => pickLetter(settings)),
-    typed: 0,
-    enemies: [],
-    engaged: null,
-    gaps: [],
+    dangers: [],
     ledges: [],
+    target: null,
+    typed: 0,
+    hearts: HEARTS,
+    safeUntil: 0,
+    hitAt: null,
+    pace: 1,
     builtTo: 0,
     nextId: 1,
     rightKeys: 0,
     wrongKeys: 0,
     rightChars: 0,
-    letters: 0,
+    cleared: 0,
     beaten: 0,
     attackAt: null,
     missed: {},
@@ -226,37 +281,49 @@ export function createRunner(settings: Settings): RunnerState {
   return build(empty, BUILD_AHEAD, settings);
 }
 
-/** Forward speed in px/s from the right keys in the last moment. */
-export function speedAt(state: RunnerState, t: number): number {
-  const recent = state.keyTimes.filter((k) => t - k <= SPEED_WINDOW_MS).length;
-  return Math.min(MAX_SPEED, (recent / (SPEED_WINDOW_MS / 1000)) * PX_PER_KEY);
+/** Forward speed in px/s. */
+export function speedOf(state: RunnerState, settings: Settings): number {
+  return TUNING[settings.difficulty].speed * state.pace;
 }
 
-/** The nearest ghost not beaten yet within ENGAGE_DIST ahead (it may not be engaged yet). */
-export function nearEnemy(state: RunnerState): Enemy | null {
-  let best: Enemy | null = null;
-  for (const e of state.enemies) {
-    if (e.beatenAt !== null || e.x < state.heroX) continue;
-    if (e.x - state.heroX <= ENGAGE_DIST && (!best || e.x < best.x)) best = e;
-  }
-  return best;
+export const isEnemy = (d: Danger) => d.kind === 'ghost' || d.kind === 'monster';
+
+/** Where a danger meets the hero: the front edge of a pit or trap, an enemy's reach. */
+const meetX = (d: Danger) =>
+  isEnemy(d) ? d.x - CONTACT : d.kind === 'fireball' ? d.x : d.x - FOOT;
+
+/** The danger whose word is being typed, if any. */
+export function targetOf(state: RunnerState): Danger | null {
+  return state.dangers.find((d) => d.id === state.target && d.status === 'live') ?? null;
 }
 
-/** The ghost whose word is being typed, if any. */
-export function activeEnemy(state: RunnerState): Enemy | null {
-  return state.enemies.find((e) => e.id === state.engaged && e.beatenAt === null) ?? null;
+/** Every word ends with a Space, like real typing. */
+export const SPACE = ' ';
+
+/** The keys to type now: the target's current word and then Space, or nothing. */
+export function currentKeys(state: RunnerState): string[] {
+  const d = targetOf(state);
+  const word = d?.words[d.done];
+  return word === undefined ? [] : [...codePoints(word), SPACE];
 }
 
-/** What to type now: the engaged ghost's word, else the road's next letter. */
 export function currentWord(state: RunnerState): string {
-  return activeEnemy(state)?.word ?? state.road[0] ?? '';
+  const d = targetOf(state);
+  return d?.words[d.done] ?? '';
 }
 
-/** Between words, the nearest ghost in range takes over the word to type. */
-function engage(state: RunnerState): RunnerState {
-  if (state.engaged !== null || state.typed > 0) return state;
-  const near = nearEnemy(state);
-  return near ? { ...state, engaged: near.id } : state;
+/** Between words, the nearest live danger in range becomes the target. */
+function retarget(state: RunnerState): RunnerState {
+  if (targetOf(state) && state.typed > 0) return state;
+  let best: Danger | null = null;
+  for (const d of state.dangers) {
+    if (d.status !== 'live') continue;
+    const ahead = meetX(d) - state.heroX;
+    if (ahead < 0 || ahead > TARGET_RANGE) continue;
+    if (!best || meetX(d) < meetX(best)) best = d;
+  }
+  const target = best?.id ?? null;
+  return target === state.target ? state : { ...state, target, typed: 0 };
 }
 
 /** Height of the road at x: LEDGE_H on a raised road, else 0. */
@@ -272,6 +339,38 @@ export function heroY(state: RunnerState, t: number): number {
   return j.y0 + (j.y1 - j.y0) * p + JUMP_PX * 4 * p * (1 - p);
 }
 
+export type Pose = 'walk' | 'run' | 'jump' | 'attack';
+
+export function poseAt(state: RunnerState, t: number, settings: Settings): Pose {
+  if (state.jump) return 'jump';
+  if (state.attackAt !== null && t - state.attackAt < ATTACK_MS) return 'attack';
+  return speedOf(state, settings) >= 100 ? 'run' : 'walk';
+}
+
+export const isSafe = (state: RunnerState, t: number) => t < state.safeUntil;
+
+/** A danger reached before its words were typed: one heart, unless the hero is safe. */
+function hit(state: RunnerState, id: number, t: number): RunnerState {
+  const dangers = state.dangers.map((d) =>
+    d.id === id ? { ...d, status: 'passed' as const, at: t } : d,
+  );
+  const wasTarget = state.target === id;
+  const after = {
+    ...state,
+    dangers,
+    target: wasTarget ? null : state.target,
+    typed: wasTarget ? 0 : state.typed,
+  };
+  if (isSafe(state, t)) return after;
+  return {
+    ...after,
+    hearts: Math.max(0, state.hearts - 1),
+    safeUntil: t + SAFE_MS,
+    hitAt: t,
+    pace: Math.max(1, state.pace - PACE_DROP),
+  };
+}
+
 interface JumpSpot {
   at: number;
   to: number;
@@ -281,12 +380,10 @@ interface JumpSpot {
 
 /** Where jumps start: before each pit and trap, and at both ends of each raised road. */
 function jumpSpots(state: RunnerState): JumpSpot[] {
-  const spots: JumpSpot[] = state.gaps.map((g) => ({
-    at: g.x0 - FOOT,
-    to: g.x1 + FOOT,
-    y0: 0,
-    y1: 0,
-  }));
+  const spots: JumpSpot[] = [];
+  for (const d of state.dangers) {
+    if (d.w > 0) spots.push({ at: d.x - FOOT, to: d.x + d.w + FOOT, y0: 0, y1: 0 });
+  }
   for (const l of state.ledges) {
     spots.push({ at: l.x0 - FOOT, to: l.x0 + FOOT * 2, y0: 0, y1: LEDGE_H });
     spots.push({ at: l.x1 - FOOT, to: l.x1 + FOOT * 2, y0: LEDGE_H, y1: 0 });
@@ -294,82 +391,85 @@ function jumpSpots(state: RunnerState): JumpSpot[] {
   return spots;
 }
 
-export type Pose = 'stand' | 'walk' | 'run' | 'jump' | 'attack';
-
-export function poseAt(state: RunnerState, t: number): Pose {
-  if (state.jump) return 'jump';
-  if (state.attackAt !== null && t - state.attackAt < ATTACK_MS) return 'attack';
-  const v = speedAt(state, t);
-  if (v <= 0) return 'stand';
-  return v >= RUN_SPEED ? 'run' : 'walk';
-}
-
-/** Move the hero to play time t: run, stop at ghosts, jump gaps; build more world. */
+/** Move everything to play time t: the hero runs and jumps, fireballs fly, dangers that
+ * reach the hero strike, more road is built. */
 export function advance(state: RunnerState, t: number, settings: Settings): RunnerState {
   const dt = Math.max(0, t - state.lastT) / 1000;
-  let { heroX, jump } = state;
+  let st: RunnerState = {
+    ...state,
+    lastT: t,
+    pace: Math.min(PACE_MAX, state.pace + (PACE_PER_MIN / 60) * dt),
+  };
+  const v = speedOf(st, settings);
+  let { heroX, jump } = st;
   if (jump) {
     const p = Math.min(1, (t - jump.start) / jump.ms);
     heroX = jump.fromX + (jump.toX - jump.fromX) * p;
     if (p >= 1) jump = null;
   } else {
-    const v = speedAt(state, t);
     let next = heroX + v * dt;
-    const enemy = state.enemies.find(
-      (e) => e.beatenAt === null && e.x >= heroX && e.x - STOP_DIST < next,
-    );
-    if (enemy) next = Math.max(heroX, enemy.x - STOP_DIST);
-    const spot = jumpSpots(state)
+    const spot = jumpSpots(st)
       .filter((j) => j.at >= heroX && j.at < next)
       .sort((a, b) => a.at - b.at)[0];
-    if (spot && v > 0) {
-      const ms = Math.min(
-        900,
-        Math.max(350, ((spot.to - spot.at) / Math.max(v, MIN_JUMP_SPEED)) * 1000),
-      );
+    if (spot) {
+      const ms = Math.min(900, Math.max(400, ((spot.to - spot.at) / Math.max(v, 160)) * 1000));
       jump = { start: t, fromX: spot.at, toX: spot.to, y0: spot.y0, y1: spot.y1, ms };
       next = spot.at;
     }
     heroX = next;
   }
-  const keyTimes = state.keyTimes.filter((k) => t - k <= SPEED_WINDOW_MS);
-  // Forget world far behind the hero.
-  const behind = heroX - VIEW_W;
-  let moved: RunnerState = {
-    ...state,
-    heroX,
-    jump,
-    keyTimes,
-    lastT: t,
-    gaps: state.gaps.filter((g) => g.x1 > behind),
-    ledges: state.ledges.filter((l) => l.x1 > behind),
-    enemies: state.enemies.filter((e) => e.x > behind),
+  st = { ...st, heroX, jump };
+
+  // Enemies coming into view throw their fireball; fireballs fly towards the hero.
+  const thrown: Danger[] = [];
+  let id = st.nextId;
+  const dangers = st.dangers.map((d) => {
+    if (!isEnemy(d) || !d.thrower || d.thrownAt !== null || d.status !== 'live') return d;
+    if (d.x - heroX > THROW_RANGE) return d;
+    const ball = makeDanger(id, 'fireball', d.x - CONTACT - 20, 0, [pick(settings, FIREBALL_LEN)]);
+    thrown.push({ ...ball, from: d.kind === 'monster' ? 'monster' : 'ghost', owner: d.id });
+    id += 1;
+    return { ...d, thrownAt: t };
+  });
+  st = {
+    ...st,
+    nextId: id,
+    dangers: [...dangers, ...thrown].map((d) =>
+      d.kind === 'fireball' && d.status === 'live'
+        ? { ...d, x: d.x - TUNING[settings.difficulty].fireball * dt }
+        : d,
+    ),
   };
-  if (moved.builtTo < heroX + BUILD_AHEAD) moved = build(moved, heroX + BUILD_AHEAD, settings);
-  return engage(moved);
-}
 
-/** One key press that typed `text` (one or more code points). */
-/** Every ghost's word ends with a Space, like real typing. */
-export const SPACE = ' ';
+  // Live dangers the hero has reached strike now.
+  for (const d of st.dangers) {
+    if (d.status === 'live' && meetX(d) <= heroX) st = hit(st, d.id, t);
+  }
 
-/** The keys to type now: a ghost's word and then Space, or one road letter. */
-export function currentKeys(state: RunnerState): string[] {
-  const enemy = activeEnemy(state);
-  return enemy ? [...codePoints(enemy.word), SPACE] : codePoints(state.road[0] ?? '');
+  // Forget the road far behind the hero; build more ahead.
+  const behind = heroX - VIEW_W;
+  st = {
+    ...st,
+    dangers: st.dangers.filter((d) => d.x + d.w > behind),
+    ledges: st.ledges.filter((l) => l.x1 > behind),
+  };
+  if (st.builtTo < heroX + BUILD_AHEAD) st = build(st, heroX + BUILD_AHEAD, settings);
+  return retarget(st);
 }
 
 /** On the Khmer NiDA keyboard Space types U+200B; it counts as the Space after a word. */
 const asSpace = (c: string) => (c === '\u200B' || c === '\u00A0' ? SPACE : c);
 
+/** One key press that typed `text` (one or more code points). Ignored with nothing to type. */
 export function typeKey(
   state: RunnerState,
   text: string,
   code: string | null,
   t: number,
-  settings: Settings,
 ): RunnerState {
+  const target = targetOf(state);
   const word = currentKeys(state);
+  if (!target || word.length === 0) return state;
   const got = codePoints(text).map(asSpace);
   const want = word.slice(state.typed, state.typed + got.length);
   const ok = got.length > 0 && got.every((c, i) => c === want[i]);
@@ -390,28 +490,28 @@ export function typeKey(
     typed,
     rightKeys: state.rightKeys + 1,
     rightChars: state.rightChars + got.length,
-    keyTimes: [...state.keyTimes, t],
     wrongCode: null,
   };
   if (typed < word.length) return base;
 
-  const enemy = activeEnemy(state);
-  if (enemy) {
-    return {
-      ...base,
-      typed: 0,
-      engaged: null,
-      beaten: state.beaten + 1,
-      attackAt: t,
-      enemies: state.enemies.map((e) => (e.id === enemy.id ? { ...e, beatenAt: t } : e)),
-    };
-  }
-  return engage({
+  const done = target.done + 1;
+  const finished = done >= target.words.length;
+  // Enemies and fireballs are fought (the hero attacks); only enemies count as beaten.
+  const fights = target.w === 0;
+  const next: RunnerState = {
     ...base,
     typed: 0,
-    letters: state.letters + 1,
-    road: [...state.road.slice(1), pickLetter(settings)],
-  });
+    dangers: base.dangers.map((d) =>
+      d.id === target.id
+        ? { ...d, done, status: finished ? 'cleared' : d.status, at: finished ? t : d.at }
+        : d,
+    ),
+    target: finished ? null : target.id,
+    cleared: finished ? state.cleared + 1 : state.cleared,
+    beaten: finished && isEnemy(target) ? state.beaten + 1 : state.beaten,
+    attackAt: fights ? t : state.attackAt,
+  };
+  return finished ? retarget(next) : next;
 }
 
 /** Words per minute: right characters ÷ 5 per minute of play. */

@@ -1,11 +1,17 @@
-// The owner's art, copied unchanged (tiles cut from the owner's dungeon sheet; the ghost cut
-// from its background and scaled down evenly). Never redrawn, recoloured or stretched.
+// The owner's art, copied unchanged (tiles and traps cut from the owner's sheets; enemies cut
+// from their backgrounds and scaled down evenly). Never redrawn, recoloured or stretched.
 import reaperWalk from './art/reaper/walk_sheet.png';
 import reaperRun from './art/reaper/run_sheet.png';
 import reaperJump from './art/reaper/jump_sheet.png';
 import reaperAttack from './art/reaper/attack_sheet.png';
 import reaperCombo from './art/reaper/combo_skill_sheet.png';
-import ghost from './art/enemies/ghost.png';
+import ghostFloat from './art/enemies/ghost_float.png';
+import ghostNear from './art/enemies/ghost_near.png';
+import ghostLong from './art/enemies/ghost_long.png';
+import ghostFireball from './art/enemies/ghost_fireball.png';
+import monsterNear from './art/enemies/monster_near.png';
+import monsterLong from './art/enemies/monster_long.png';
+import monsterFireball from './art/enemies/monster_fireball.png';
 import floorLeft from './art/tiles/floor_left.png';
 import floorMid from './art/tiles/floor_mid_b.png';
 import floorRight from './art/tiles/floor_right.png';
@@ -87,7 +93,23 @@ export const TRAPS = {
 } as const;
 export const PIT_SPIKES = { src: spikesLow, w: 114, h: 76 };
 
-export const ENEMY = { ghost } as const;
+/** Enemy sheets (4 frames of 300 × 300, cut from their backgrounds and scaled down evenly).
+ * The art faces right; the game turns it to face the hero. */
+export const ENEMY = {
+  ghost: {
+    idle: ghostFloat,
+    near: ghostNear,
+    long: ghostLong,
+    fireball: { src: ghostFireball, w: 100, h: 81 },
+  },
+  monster: {
+    // No standing sheet yet: the first frame of the fire attack stands in.
+    idle: monsterLong,
+    near: monsterNear,
+    long: monsterLong,
+    fireball: { src: monsterFireball, w: 88, h: 111 },
+  },
+} as const;
 
 /** Floor pieces: [image, width, height] at their own size in the sheet. */
 export const FLOOR = {

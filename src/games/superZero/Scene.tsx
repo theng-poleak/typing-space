@@ -1,32 +1,29 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { DECOR, ENEMY, FLOOR, PIT_SPIKES, TRAPS, WALLS, WALL_SIZE, type HeroSheets } from './art';
+import { DECOR, FLOOR, PIT_SPIKES, WALLS, WALL_SIZE, type HeroSheets } from './art';
+import { Dangers, FEET_Y, type Lang } from './Dangers';
 import { Sprite } from './Sprite';
 import {
   HERO_SCREEN_X,
   LEDGE_H,
   VIEW_W,
-  codePoints,
   heroY,
+  isSafe,
   poseAt,
-  speedAt,
+  speedOf,
   type RunnerState,
+  type Settings,
 } from './runner';
 
 /** The stage is drawn at 960 × 400 and scaled evenly to the box's width. */
 const VIEW_H = 400;
 const FLOOR_TOP = 283;
 const FLOOR_SCALE = 0.45;
-/** Feet stand this far below the top edge of the floor tiles (on the slab, not its rim). */
-const FEET_Y = FLOOR_TOP + 24;
 const WALL_SCALE = 0.95;
 const WALL_PARALLAX = 0.6;
 const HERO_SIZE = 150;
 /** Frames have about 7% empty space under the feet. */
 const HERO_PAD = 0.07;
-const GHOST_H = 130;
-const BEATEN_FADE_MS = 500;
 const COMBO_EVERY = 5;
-const GHOST_KEY = 'ghost';
 
 function useStageScale() {
   const ref = useRef<HTMLDivElement>(null);
@@ -116,12 +113,12 @@ function RoadRun({ a, b, top, camX }: { a: number; b: number; top: number; camX:
 
 /** The floor: road between the pits, then the raised roads on top. */
 function Floor({ state, camX }: { state: RunnerState; camX: number }) {
-  const pits = state.gaps.filter((g) => g.kind === 'pit').sort((p, q) => p.x0 - q.x0);
+  const pits = state.dangers.filter((d) => d.kind === 'pit').sort((p, q) => p.x - q.x);
   const segments: { a: number; b: number }[] = [];
   let a = -1e6;
   for (const g of pits) {
-    segments.push({ a, b: g.x0 });
-    a = g.x1;
+    segments.push({ a, b: g.x });
+    a = g.x + g.w;
   }
   segments.push({ a, b: 1e9 });
   return (
@@ -144,15 +141,15 @@ function Pits({ state, camX }: { state: RunnerState; camX: number }) {
   const sh = PIT_SPIKES.h * 0.7;
   return (
     <>
-      {state.gaps.map((g) => {
-        if (g.kind !== 'pit' || g.x1 < camX || g.x0 > camX + VIEW_W) return null;
-        const w = g.x1 - g.x0;
+      {state.dangers.map((g) => {
+        if (g.kind !== 'pit' || g.x + g.w < camX || g.x > camX + VIEW_W) return null;
+        const w = g.w;
         const h = VIEW_H - FLOOR_TOP;
         return (
           <div
-            key={`p${String(g.x0)}`}
+            key={`p${String(g.id)}`}
             className="absolute overflow-hidden"
-            style={{ left: g.x0 - camX, top: FLOOR_TOP + 8, width: w, height: h }}
+            style={{ left: g.x - camX, top: FLOOR_TOP + 8, width: w, height: h }}
           >
             {Array.from({ length: Math.ceil(w / ww) + 1 }, (_, i) =>
               img(WALLS[0], ww, wh, i * ww - 20, -30, `pw${String(i)}`),
@@ -167,112 +164,19 @@ function Pits({ state, camX }: { state: RunnerState; camX: number }) {
   );
 }
 
-/** Traps standing on the road, each centred on its stretch. */
-function Traps({ state, camX }: { state: RunnerState; camX: number }) {
-  return (
-    <>
-      {state.gaps.map((g) => {
-        if (g.kind === 'pit' || g.x1 < camX - 100 || g.x0 > camX + VIEW_W + 100) return null;
-        const art = TRAPS[g.kind];
-        const k = 0.85;
-        const w = art.w * k;
-        const h = art.h * k;
-        const x = (g.x0 + g.x1) / 2 - w / 2 - camX;
-        return img(art.src, w, h, x, FEET_Y + 14 - h, `t${String(g.x0)}`);
-      })}
-    </>
-  );
-}
-
-type Lang = 'en' | 'km';
-const typingFont = (lang: Lang) =>
-  lang === 'km' ? 'font-typing-km leading-[1.7]' : 'font-typing-en leading-tight';
-
-/** The letters to type, just in front of the hero at head height, where the eyes already
- * are: the next one big in a box, the ones after it smaller. Hidden while a ghost's word is
- * being typed (that word is over the ghost). */
-function LetterTrail({ state, lang }: { state: RunnerState; lang: Lang }) {
-  if (state.engaged !== null) return null;
-  const [now, ...later] = state.road;
-  return (
-    <div
-      className={`absolute flex items-center gap-4 ${typingFont(lang)}`}
-      style={{ left: HERO_SCREEN_X + 90, top: 62 }}
-      lang={lang}
-    >
-      <span className="flex h-24 min-w-24 items-center justify-center rounded-btn border-4 border-primary bg-bg px-3 text-64 text-text">
-        {now}
-      </span>
-      {later.slice(0, 3).map((c, i) => (
-        <span key={i} className="rounded-key bg-bg px-2 text-40 text-muted">
-          {c}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function Ghosts({
+function Hero({
   state,
-  camX,
   t,
-  lang,
+  sheets,
+  settings,
 }: {
   state: RunnerState;
-  camX: number;
   t: number;
-  lang: Lang;
+  sheets: HeroSheets;
+  settings: Settings;
 }) {
-  const w = GHOST_H * (325 / 320);
-  return (
-    <>
-      {state.enemies.map((e) => {
-        const x = e.x - camX;
-        if (x < -w || x > VIEW_W + w) return null;
-        const fading = e.beatenAt === null ? 1 : 1 - (t - e.beatenAt) / BEATEN_FADE_MS;
-        if (fading <= 0) return null;
-        const engaged = state.engaged === e.id;
-        const letters = codePoints(e.word);
-        return (
-          <div
-            key={e.id}
-            className="absolute flex flex-col items-center"
-            style={{ left: x - w / 2, top: FEET_Y - GHOST_H - 80, width: w, opacity: fading }}
-          >
-            <p
-              lang={lang}
-              className={`mb-1 rounded-btn bg-bg px-3 text-40 whitespace-nowrap ${typingFont(lang)} ${
-                engaged ? 'border-4 border-primary' : 'border-2 border-border'
-              }`}
-            >
-              {letters.map((c, i) => (
-                <span
-                  key={i}
-                  className={
-                    !engaged
-                      ? 'text-muted'
-                      : i < state.typed
-                        ? 'text-text'
-                        : i === state.typed
-                          ? 'text-text underline decoration-primary decoration-4 underline-offset-8'
-                          : 'text-muted'
-                  }
-                >
-                  {c}
-                </span>
-              ))}
-            </p>
-            {img(ENEMY.ghost, w, GHOST_H, 0, 72, GHOST_KEY)}
-          </div>
-        );
-      })}
-    </>
-  );
-}
-
-function Hero({ state, t, sheets }: { state: RunnerState; t: number; sheets: HeroSheets }) {
-  const pose = poseAt(state, t);
-  const speed = speedAt(state, t);
+  const pose = poseAt(state, t, settings);
+  const speed = speedOf(state, settings);
   const jump = state.jump;
   const combo = state.beaten > 0 && state.beaten % COMBO_EVERY === 0;
   const sheet =
@@ -287,17 +191,19 @@ function Hero({ state, t, sheets }: { state: RunnerState; t: number; sheets: Her
           : sheets.walk;
   // Faster typing: faster steps. A jump plays its 4 frames over the jump's time.
   const fps =
-    pose === 'stand'
-      ? 0
-      : pose === 'jump' && jump
-        ? 4000 / jump.ms
-        : pose === 'attack'
-          ? 11
-          : Math.max(5, Math.min(14, speed / 18));
+    pose === 'jump' && jump
+      ? 4000 / jump.ms
+      : pose === 'attack'
+        ? 11
+        : Math.max(5, Math.min(14, speed / 18));
   const playKey = pose === 'jump' ? jump?.start : pose === 'attack' ? (state.attackAt ?? 0) : pose;
   const y = FEET_Y - HERO_SIZE * (1 - HERO_PAD) - heroY(state, t);
   return (
-    <div className="absolute" style={{ left: HERO_SCREEN_X - HERO_SIZE / 2, top: y }}>
+    // Just after a lost heart the hero cannot be hurt: shown see-through (no flashing).
+    <div
+      className="absolute"
+      style={{ left: HERO_SCREEN_X - HERO_SIZE / 2, top: y, opacity: isSafe(state, t) ? 0.45 : 1 }}
+    >
       <Sprite
         sheet={sheet}
         frames={4}
@@ -316,12 +222,14 @@ export function Scene({
   t,
   hero,
   lang,
+  settings,
   children,
 }: {
   state: RunnerState;
   t: number;
   hero: HeroSheets;
   lang: Lang;
+  settings: Settings;
   /** Shown over the top of the stage (the scores), at normal size. */
   children?: ReactNode;
 }) {
@@ -349,10 +257,8 @@ export function Scene({
         <BackWall camX={camX} />
         <Pits state={state} camX={camX} />
         <Floor state={state} camX={camX} />
-        <Traps state={state} camX={camX} />
-        <Ghosts state={state} camX={camX} t={t} lang={lang} />
-        <Hero state={state} t={t} sheets={hero} />
-        <LetterTrail state={state} lang={lang} />
+        <Hero state={state} t={t} sheets={hero} settings={settings} />
+        <Dangers state={state} camX={camX} t={t} lang={lang} />
       </div>
       {children ? (
         <div className="absolute inset-x-0 top-2 flex justify-center px-2">{children}</div>

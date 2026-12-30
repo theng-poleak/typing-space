@@ -414,14 +414,12 @@ Drafts: 49 of 432.
 | `nav.superZero` | SuperZero | SuperZero | **draft** |
 | `game.superZero.name` | SuperZero | SuperZero | **draft** |
 | `game.superZero.desc` | Run through the dungeon and beat ghosts with words. | រត់កាត់គុកក្រោមដី ហើយឈ្នះខ្មោចដោយពាក្យ។ | **draft** |
-| `game.superZero.howTo` | Type the letter next to your hero to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. A ghost blocks the road: type the word over it, then Space, to beat it. Play for 10, 20 or 30 minutes and see how far you get. | វាយអក្សរនៅក្បែរវីរបុរសរបស់អ្នក ដើម្បីរត់កាត់គុកក្រោមដី។ វាយលឿន រត់លឿន។ រណ្ដៅ អន្ទាក់ និងជណ្ដើរ វីរបុរសលោតដោយខ្លួនឯង។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យនៅលើវា រួចចុច Space ដើម្បីយកឈ្នះ។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
-| `game.superZero.beatGhost` | Beat the ghost | ឈ្នះខ្មោច | **draft** |
+| `game.superZero.howTo` | Your hero runs by itself. Every trap, pit and monster has a word: type it, then Space, before you reach it. In time, your hero jumps the trap or beats the monster. Too late, you lose a heart, and you are safe for 5 seconds. A red monster needs two words, and some monsters throw a fireball first. You have 3 hearts. Play for 10, 20 or 30 minutes and see how far you get. | វីរបុរសរបស់អ្នករត់ដោយខ្លួនឯង។ អន្ទាក់ រណ្ដៅ និងបិសាចនីមួយៗមានពាក្យមួយ៖ វាយវា រួចចុច Space មុនពេលទៅដល់។ ទាន់ពេល វីរបុរសលោតរំលងអន្ទាក់ ឬយកឈ្នះបិសាច។ យឺតពេល អ្នកបាត់បេះដូងមួយ ហើយមានសុវត្ថិភាព ៥ វិនាទី។ បិសាចក្រហមត្រូវការពីរពាក្យ ហើយបិសាចខ្លះបាញ់គ្រាប់ភ្លើងមុន។ អ្នកមានបេះដូង ៣។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
 | `game.superZero.typeWord` | Type: {word} | វាយ៖ {word} | **draft** |
 | `game.superZero.metres` | metres | ម៉ែត្រ | **draft** |
 | `game.superZero.distance` | {n} m | {n} ម | **draft** |
 | `game.superZero.distanceLabel` | Distance | ចម្ងាយ | **draft** |
-| `game.superZero.ghosts` | Ghosts beaten | ខ្មោចដែលបានឈ្នះ | **draft** |
-| `game.superZero.errors` | Errors | កំហុស | **draft** |
+| `game.superZero.ghosts` | Monsters beaten | បិសាចដែលបានយកឈ្នះ | **draft** |
 | `game.superZero.level` | Difficulty | កម្រិតលំបាក | **draft** |
 | `game.superZero.easy` | Easy | ងាយ | **draft** |
 | `game.superZero.normal` | Normal | មធ្យម | **draft** |
@@ -441,4 +439,6 @@ Drafts: 49 of 432.
 | `game.superZero.hero.assassin` | Assassin | អ្នកលបសម្លាប់ | **draft** |
 | `game.superZero.hero.mage` | Mage | គ្រូមន្ត | **draft** |
 | `game.superZero.hero.tank` | Knight | អ្នកចម្បាំង | **draft** |
-| `game.superZero.letters` | Letters typed | អក្សរដែលបានវាយ | **draft** |
+| `game.superZero.hearts` | Hearts | បេះដូង | **draft** |
+| `game.superZero.heartsLeft` | {n} of {all} hearts left | នៅសល់បេះដូង {n} ក្នុងចំណោម {all} | **draft** |
+| `game.superZero.cleared` | Words in time | ពាក្យទាន់ពេល | **draft** |

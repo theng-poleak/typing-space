@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Heart } from 'lucide-react';
 import { wordsUpTo, lessonsFor } from '../../content';
 import { useT } from '../../i18n/useT';
 import { nextKeyHint } from '../../lib/keyHints';
@@ -12,7 +13,7 @@ import { HEROES, REAPER, type HeroId } from './art';
 import { Lobby, type Minutes } from './Lobby';
 import { Scene } from './Scene';
 import {
-  activeEnemy,
+  HEARTS,
   advance,
   createRunner,
   currentKeys,
@@ -64,7 +65,37 @@ export function SuperZero() {
     if (import.meta.env.DEV) (window as unknown as { superZero?: unknown }).superZero = gameRef;
   }, []);
 
+  // The run ends once, at time up or when the last heart is gone.
+  const endedRef = useRef(false);
+
+  const endRun = useCallback(
+    (api: GameApi) => {
+      if (endedRef.current) return;
+      endedRef.current = true;
+      const st = gameRef.current;
+      const all = st.rightKeys + st.wrongKeys;
+      api.finish({
+        score: metres(st),
+        scoreText: String(metres(st)),
+        scoreLabel: t('game.superZero.metres'),
+        details: [
+          { label: t('game.superZero.ghosts'), value: String(st.beaten) },
+          { label: t('game.superZero.cleared'), value: String(st.cleared) },
+          { label: t('game.superZero.hearts'), value: `${String(st.hearts)}/${String(HEARTS)}` },
+          { label: t('test.wpm'), value: String(roundStat(wpm(st, api.elapsedMs))) },
+          {
+            label: t('result.accuracy'),
+            value: formatPercent(all > 0 ? (st.rightKeys / all) * 100 : 0),
+          },
+        ],
+        missed: toMissed(st.missed),
+      });
+    },
+    [t],
+  );
+
   const onReset = useCallback(() => {
+    endedRef.current = false;
     const fresh = createRunner(settings);
     gameRef.current = fresh;
     setGame(fresh);
@@ -78,44 +109,22 @@ export function SuperZero() {
       gameRef.current = next;
       setGame(next);
       setNow(time);
+      if (next.hearts === 0) endRun(api);
     },
-    [settings],
+    [settings, endRun],
   );
 
   const onInput: GameInputHandler = (input, api) => {
     if (input.kind !== 'text') return;
     const before = gameRef.current;
-    const next = typeKey(before, input.text, input.code ?? null, api.now(), settings);
+    const next = typeKey(before, input.text, input.code ?? null, api.now());
     update(next);
     if (next.wrongKeys > before.wrongKeys) api.sound('miss');
     else if (next.beaten > before.beaten) api.sound('good');
   };
 
-  const onTimeUp = useCallback(
-    (api: GameApi) => {
-      const st = gameRef.current;
-      const all = st.rightKeys + st.wrongKeys;
-      api.finish({
-        score: metres(st),
-        scoreText: String(metres(st)),
-        scoreLabel: t('game.superZero.metres'),
-        details: [
-          { label: t('game.superZero.ghosts'), value: String(st.beaten) },
-          { label: t('game.superZero.letters'), value: String(st.letters) },
-          { label: t('test.wpm'), value: String(roundStat(wpm(st, api.elapsedMs))) },
-          {
-            label: t('result.accuracy'),
-            value: formatPercent(all > 0 ? (st.rightKeys / all) * 100 : 0),
-          },
-        ],
-        missed: toMissed(st.missed),
-      });
-    },
-    [t],
-  );
-
   const hint = nextKeyHint(currentKeys(game), game.typed, REVERSE[lang]);
-  const ghost = activeEnemy(game);
+  const word = currentWord(game);
 
   return (
     <GameFrame
@@ -125,16 +134,12 @@ export function SuperZero() {
       howTo={t('game.superZero.howTo')}
       order="higher"
       formatScore={(n) => t('game.superZero.distance', { n: Math.round(n) })}
-      announce={
-        ghost
-          ? `${t('game.superZero.beatGhost')}: ${ghost.word}`
-          : t('game.superZero.typeWord', { word: currentWord(game) })
-      }
+      announce={word ? t('game.superZero.typeWord', { word }) : ''}
       onReset={onReset}
       onInput={onInput}
       onTick={onTick}
       timeLimitMs={Number(minutes) * 60000}
-      onTimeUp={onTimeUp}
+      onTimeUp={endRun}
       perLanguage
       options={
         <Lobby
@@ -155,8 +160,23 @@ export function SuperZero() {
             className="mx-auto w-full"
             style={{ maxWidth: 'max(480px, calc((100svh - 470px) * 2.4))' }}
           >
-            <Scene state={game} t={now} hero={sheets} lang={lang}>
-              <dl className="flex flex-wrap justify-center gap-x-6 gap-y-1 rounded-btn bg-bg px-3 py-1 text-16 tabular-nums">
+            <Scene state={game} t={now} hero={sheets} lang={lang} settings={settings}>
+              <dl className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 rounded-btn bg-bg px-3 py-1 text-16 tabular-nums">
+                <div className="flex items-center gap-2">
+                  <dt className="sr-only">{t('game.superZero.hearts')}</dt>
+                  <dd
+                    className="flex gap-1"
+                    aria-label={t('game.superZero.heartsLeft', { n: game.hearts, all: HEARTS })}
+                  >
+                    {Array.from({ length: HEARTS }, (_, i) => (
+                      <Heart
+                        key={i}
+                        aria-hidden
+                        className={`size-5 ${i < game.hearts ? 'fill-current text-error' : 'text-muted'}`}
+                      />
+                    ))}
+                  </dd>
+                </div>
                 {[
                   [
                     t('game.superZero.distanceLabel'),
@@ -164,7 +184,6 @@ export function SuperZero() {
                   ],
                   [t('game.superZero.ghosts'), String(game.beaten)],
                   [t('test.wpm'), String(roundStat(wpm(game, api.elapsedMs)))],
-                  [t('game.superZero.errors'), String(game.wrongKeys)],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-baseline gap-2">
                     <dt className="text-14 text-muted">{label}</dt>
