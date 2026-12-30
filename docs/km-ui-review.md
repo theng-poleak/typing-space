@@ -6,7 +6,7 @@ Khmer labels are written by Claude. **approved** = checked by the owner (snapsho
 `src/i18n/km.json` directly, then run the script again; after a review, run
 `npm run i18n:review -- --approve`. Keep `{placeholders}` unchanged.
 
-Drafts: 50 of 433.
+Drafts: 51 of 433.
 
 | Key | English | Khmer draft | Status |
 |---|---|---|---|
@@ -381,7 +381,7 @@ Drafts: 50 of 433.
 | `privacy.offline` | Working offline | ដំណើរការដោយគ្មានអ៊ីនធឺណិត | approved |
 | `privacy.offline.1` | So that TypingSpace works without internet, the browser keeps a copy of the site's own files. These are not personal data. | ដើម្បីឱ្យ TypingSpace ដំណើរការគ្មានអ៊ីនធឺណិត កម្មវិធីរុករករក្សាទុកច្បាប់ចម្លងឯកសាររបស់គេហទំព័រ។ ទាំងនេះមិនមែនជាទិន្នន័យផ្ទាល់ខ្លួនទេ។ | approved |
 | `privacy.hosting` | The server | ម៉ាស៊ីនមេ | approved |
-| `privacy.hosting.1` | Like every website, the service that delivers TypingSpace (Cloudflare) handles basic technical information, such as IP addresses, to send the pages and to protect the site from attacks. We do not use it to track anyone. | ដូចគេហទំព័រទាំងអស់ សេវាដែលបញ្ជូន TypingSpace (Cloudflare) ដោះស្រាយព័ត៌មានបច្ចេកទេសមូលដ្ឋាន ដូចជាអាសយដ្ឋាន IP ដើម្បីផ្ញើទំព័រ និងការពារគេហទំព័រពីការវាយប្រហារ។ យើងមិនប្រើវាដើម្បីតាមដានអ្នកណាទេ។ | approved |
+| `privacy.hosting.1` | Like every website, the service that delivers TypingSpace (Vercel) handles basic technical information, such as IP addresses, to send the pages and to protect the site from attacks. We do not use it to track anyone. | ដូចគេហទំព័រទាំងអស់ សេវាដែលបញ្ជូន TypingSpace (Vercel) ដោះស្រាយព័ត៌មានបច្ចេកទេសមូលដ្ឋាន ដូចជាអាសយដ្ឋាន IP ដើម្បីផ្ញើទំព័រ និងការពារគេហទំព័រពីការវាយប្រហារ។ យើងមិនប្រើវាដើម្បីតាមដានអ្នកណាទេ។ | **draft** |
 | `privacy.delete` | Deleting everything | លុបទាំងអស់ | approved |
 | `privacy.delete.1` | Open Progress and choose Clear my progress, or clear this site's data in your browser's settings. | បើក វឌ្ឍនភាព ហើយជ្រើស លុបវឌ្ឍនភាពរបស់ខ្ញុំ ឬសម្អាតទិន្នន័យរបស់គេហទំព័រនេះ នៅក្នុងការកំណត់កម្មវិធីរុករក។ | approved |
 | `privacy.changes` | If this changes | បើមានការផ្លាស់ប្ដូរ | approved |

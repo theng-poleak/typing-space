@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { headersFile, inlineScriptHashes, precacheList, serviceWorker } from './offline';
+import { readFileSync } from 'node:fs';
+import {
+  inlineScriptHashes,
+  precacheList,
+  serviceWorker,
+  vercelConfig,
+  vercelJson,
+} from './offline';
 
 describe('offline copy', () => {
   it('keeps the site files and leaves out host, crawler and preview files', () => {
@@ -10,7 +17,6 @@ describe('offline copy', () => {
         'assets/index-abc.js',
         'assets/font.woff2',
         'sw.js',
-        '_headers',
         'robots.txt',
         'sitemap.xml',
         'og-image.png',
@@ -38,9 +44,21 @@ describe('offline copy', () => {
     const hash = createHash('sha256').update(body).digest('base64');
     const html = `<head><script>${body}</script><script type="module" src="/a.js"></script></head>`;
     expect(inlineScriptHashes(html)).toEqual([`'sha256-${hash}'`]);
-    const headers = headersFile([`'sha256-${hash}'`]);
-    expect(headers).toContain(`script-src 'self' 'sha256-${hash}'`);
-    expect(headers).toContain("frame-ancestors 'none'");
-    expect(headers).toContain('/assets/*\n  Cache-Control: public, max-age=31536000, immutable');
+    const config = JSON.stringify(vercelConfig([`'sha256-${hash}'`]));
+    expect(config).toContain(`script-src 'self' 'sha256-${hash}'`);
+    expect(config).toContain("frame-ancestors 'none'");
+    expect(config).toContain('public, max-age=31536000, immutable');
+  });
+
+  it('vercel.json is up to date with the page (run `npm run vercel:config` if not)', () => {
+    const html = readFileSync('index.html', 'utf8');
+    const have = readFileSync('vercel.json', 'utf8').replace(/\r\n/g, '\n');
+    expect(have).toBe(vercelJson(inlineScriptHashes(html)));
+  });
+
+  it('sends every page path to the app, and no analytics or other hosts are allowed', () => {
+    const config = vercelConfig([]);
+    expect(config.rewrites).toEqual([{ source: '/(.*)', destination: '/index.html' }]);
+    expect(JSON.stringify(config)).not.toMatch(/https?:\/\/(?!openapi\.vercel\.sh)/);
   });
 });

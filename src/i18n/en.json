@@ -370,7 +370,7 @@
   "privacy.offline": "Working offline",
   "privacy.offline.1": "So that TypingSpace works without internet, the browser keeps a copy of the site's own files. These are not personal data.",
   "privacy.hosting": "The server",
-  "privacy.hosting.1": "Like every website, the service that delivers TypingSpace (Cloudflare) handles basic technical information, such as IP addresses, to send the pages and to protect the site from attacks. We do not use it to track anyone.",
+  "privacy.hosting.1": "Like every website, the service that delivers TypingSpace (Vercel) handles basic technical information, such as IP addresses, to send the pages and to protect the site from attacks. We do not use it to track anyone.",
   "privacy.delete": "Deleting everything",
   "privacy.delete.1": "Open Progress and choose Clear my progress, or clear this site's data in your browser's settings.",
   "privacy.changes": "If this changes",

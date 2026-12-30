@@ -2,15 +2,17 @@
  * Offline support without extra packages: after `vite build`, write dist/sw.js, a small
  * service worker that keeps a copy of the site's own files. Pages load from the network
  * when online and from that copy when offline. Nothing here talks to any other server.
- * It also writes dist/_headers for Cloudflare Pages.
+ * It also checks that vercel.json (the host's settings: security headers, caching, page
+ * routing) matches the built page, so a changed inline script cannot slip past the
+ * Content-Security-Policy. `npm run vercel:config` rewrites vercel.json.
  */
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import type { Plugin } from 'vite';
 
 /** Files the offline copy does not need (crawler and host files, share-preview image). */
-const SKIP = new Set(['/sw.js', '/_headers', '/robots.txt', '/sitemap.xml', '/og-image.png']);
+const SKIP = new Set(['/sw.js', '/robots.txt', '/sitemap.xml', '/og-image.png']);
 const SKIP_PREFIX = ['/brand/zero-startup-cover'];
 
 /** Which built files to keep offline, as site paths, sorted. */
@@ -65,12 +67,9 @@ export function inlineScriptHashes(html: string): string[] {
   );
 }
 
-/**
- * Cloudflare Pages headers: a strict Content-Security-Policy (only this site's own files),
- * no referrer, long caching for hashed assets and none for the service worker.
- */
-export function headersFile(scriptHashes: readonly string[]): string {
-  const csp = [
+/** The Content-Security-Policy: only this site's own files. */
+export function contentSecurityPolicy(scriptHashes: readonly string[]): string {
+  return [
     "default-src 'self'",
     `script-src 'self' ${scriptHashes.join(' ')}`.trim(),
     // React sets some inline style attributes (positions, widths).
@@ -85,20 +84,46 @@ export function headersFile(scriptHashes: readonly string[]): string {
     "form-action 'self'",
     "frame-ancestors 'none'",
   ].join('; ');
-  return `/*
-  Content-Security-Policy: ${csp}
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Cross-Origin-Opener-Policy: same-origin
-
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/sw.js
-  Cache-Control: no-cache
-`;
 }
+
+/**
+ * Vercel settings: build, a strict Content-Security-Policy, no referrer, long caching for
+ * hashed assets and none for the service worker, and every page path served by
+ * index.html (the app's own router shows the page). Files that exist are served first.
+ */
+export function vercelConfig(scriptHashes: readonly string[]) {
+  const header = (key: string, value: string) => ({ key, value });
+  return {
+    $schema: 'https://openapi.vercel.sh/vercel.json',
+    framework: 'vite',
+    buildCommand: 'npm run build',
+    outputDirectory: 'dist',
+    headers: [
+      {
+        source: '/(.*)',
+        headers: [
+          header('Content-Security-Policy', contentSecurityPolicy(scriptHashes)),
+          header('X-Content-Type-Options', 'nosniff'),
+          header('Referrer-Policy', 'no-referrer'),
+          header(
+            'Permissions-Policy',
+            'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+          ),
+          header('Cross-Origin-Opener-Policy', 'same-origin'),
+        ],
+      },
+      {
+        source: '/assets/(.*)',
+        headers: [header('Cache-Control', 'public, max-age=31536000, immutable')],
+      },
+      { source: '/sw.js', headers: [header('Cache-Control', 'no-cache')] },
+    ],
+    rewrites: [{ source: '/(.*)', destination: '/index.html' }],
+  };
+}
+
+export const vercelJson = (scriptHashes: readonly string[]) =>
+  `${JSON.stringify(vercelConfig(scriptHashes), null, 2)}\n`;
 
 function listFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -122,7 +147,13 @@ export function offline(): Plugin {
       for (const f of files) hash.update(f).update(readFileSync(join(outDir, f)));
       writeFileSync(join(outDir, 'sw.js'), serviceWorker(files, hash.digest('hex').slice(0, 12)));
       const html = readFileSync(join(outDir, 'index.html'), 'utf8');
-      writeFileSync(join(outDir, '_headers'), headersFile(inlineScriptHashes(html)));
+      const want = vercelJson(inlineScriptHashes(html));
+      const have = existsSync('vercel.json') ? readFileSync('vercel.json', 'utf8') : '';
+      if (have.replace(/\r\n/g, '\n') !== want) {
+        throw new Error(
+          'vercel.json does not match the built page (its inline script changed?). Run `npm run vercel:config`.',
+        );
+      }
     },
   };
 }

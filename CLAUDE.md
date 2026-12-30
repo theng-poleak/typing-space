@@ -11,7 +11,7 @@ is in [docs/brief-v2.md](docs/brief-v2.md); resolved conflicts are in
 
 ## Product rules (must always hold)
 
-- **No backend.** Everything runs in the browser. Static build for Cloudflare Pages.
+- **No backend.** Everything runs in the browser. Static build hosted on Vercel (`vercel.json`; branch `prod` is the live site).
 - **Child-safe.** No accounts, sign-up, email, real names, photos, chat or free text shared
   between players. **No analytics, ad scripts or third-party services** (ask the owner
   before adding any). Progress stays on the device.
@@ -148,4 +148,4 @@ docs/            briefs, decisions, Khmer UI review list
    (content schema, `content:check`, lessons, placement, results, progress) · 4. First game
    (Key Garden) + Games screen, review · 5. Balloon Pop + Cluster Builder · 6. Letter Rain,
    Ghost Race, Daily Sentence, XP, streaks, journey map, share card · 7. Launch polish
-   (PWA, Help/About/Privacy, SEO, Lighthouse 90+, Cloudflare docs).
+   (PWA, Help/About/Privacy, SEO, Lighthouse 90+, hosting docs).
