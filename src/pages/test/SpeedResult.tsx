@@ -3,6 +3,8 @@ import { RotateCcw, Target, Timer } from 'lucide-react';
 import { useT } from '../../i18n/useT';
 import { formatPercent, roundStat } from '../../lib/scoring';
 import { AdSlot } from '../../components/AdSlot';
+import { ShareCard } from '../../components/ShareCard';
+import { XpEarned } from '../../components/XpEarned';
 import { Button } from '../../components/ui/Button';
 import type { MissedKey, TypingStats } from '../../engine';
 import { MissedKeys } from './MissedKeys';
@@ -16,10 +18,12 @@ interface SpeedResultProps {
   lang: 'en' | 'km';
   stats: TypingStats;
   missed: readonly MissedKey[];
+  /** XP saved for this test, or null if it was not saved (no key pressed). */
+  xp: number | null;
   onAgain: () => void;
 }
 
-export function SpeedResult({ lang, stats, missed, onAgain }: SpeedResultProps) {
+export function SpeedResult({ lang, stats, missed, xp, onAgain }: SpeedResultProps) {
   const t = useT();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -80,6 +84,8 @@ export function SpeedResult({ lang, stats, missed, onAgain }: SpeedResultProps) 
         </dl>
       </div>
 
+      {xp !== null && <XpEarned amount={xp} />}
+
       <div className="flex flex-col gap-4 rounded-card bg-surface p-6">
         <p className="text-20 font-semibold">{advice}</p>
         <MissedKeys lang={lang} missed={missed} />
@@ -95,6 +101,13 @@ export function SpeedResult({ lang, stats, missed, onAgain }: SpeedResultProps) 
         </Button>
         <span className="text-16 text-muted">{t('result.againHint')}</span>
       </div>
+
+      {xp !== null && (
+        <ShareCard
+          score={String(roundStat(lang === 'km' ? stats.kpm : stats.wpm))}
+          label={t(lang === 'km' ? 'result.kpm' : 'result.wpm')}
+        />
+      )}
 
       <div className="pt-12">
         <AdSlot />

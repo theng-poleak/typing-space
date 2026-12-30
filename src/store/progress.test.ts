@@ -85,6 +85,9 @@ describe('progress store', () => {
     expect(recordGame('keyGarden', 40, 'lower')).toBe(false);
     expect(recordGame('keyGarden', 25, 'lower')).toBe(true);
     expect(useProgress.getState().games.keyGarden).toEqual({ best: 25, plays: 3 });
+    expect(recordGame('letterRain', 0, 'higher')).toBe(false);
+    expect(useProgress.getState().games.letterRain).toEqual({ best: null, plays: 1 });
+    expect(recordGame('letterRain', 4, 'higher')).toBe(true);
   });
 
   it('migrates v1 progress by adding game records', async () => {
@@ -95,6 +98,40 @@ describe('progress store', () => {
     await useProgress.persist.rehydrate();
     expect(useProgress.getState().games).toEqual({});
     expect(useProgress.getState().placement).toEqual({ en: null, km: null });
+  });
+
+  it('adds XP, marks practice days once and reports level changes', () => {
+    const { earn } = useProgress.getState();
+    const day = new Date(2026, 11, 30, 10).getTime();
+    expect(earn(60, day)).toEqual({ amount: 60, levelBefore: 1, levelAfter: 1 });
+    expect(earn(60, day + 1000)).toEqual({ amount: 60, levelBefore: 1, levelAfter: 2 });
+    expect(useProgress.getState().xp).toBe(120);
+    expect(useProgress.getState().activeDays).toEqual(['2026-12-30']);
+    earn(5, new Date(2026, 11, 28, 10).getTime());
+    expect(useProgress.getState().activeDays).toEqual(['2026-12-28', '2026-12-30']);
+  });
+
+  it('keeps only the first daily result of a day per language', () => {
+    const { recordDaily } = useProgress.getState();
+    const rec = { day: '2026-12-30', lang: 'en' as const, number: 30, speed: 20, accuracy: 90 };
+    expect(recordDaily({ ...rec, grid: ['clean'] })).toBe(true);
+    expect(recordDaily({ ...rec, speed: 40, grid: ['clean'] })).toBe(false);
+    expect(recordDaily({ ...rec, lang: 'km', grid: ['slip'] })).toBe(true);
+    expect(useProgress.getState().daily.map((d) => d.speed)).toEqual([20, 20]);
+  });
+
+  it('migrates v2 progress by adding XP, days, ghosts and daily results', async () => {
+    localStorage.setItem(
+      PROGRESS_KEY,
+      JSON.stringify({
+        state: { tests: [], games: { keyGarden: { best: 9, plays: 1 } } },
+        version: 2,
+      }),
+    );
+    await useProgress.persist.rehydrate();
+    const p = useProgress.getState();
+    expect(p.games.keyGarden?.best).toBe(9);
+    expect([p.xp, p.activeDays, p.ghosts, p.daily]).toEqual([0, [], {}, []]);
   });
 
   it('reset clears everything', () => {

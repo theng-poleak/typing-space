@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Gauge, Trash2 } from 'lucide-react';
+import { ArrowRight, Gauge, Map as MapIcon, Trash2 } from 'lucide-react';
 import { useT } from '../i18n/useT';
 import { lessonsFor } from '../content';
 import { LANGS, type Lang } from '../lib/lang';
@@ -9,6 +9,7 @@ import { useSettings } from '../store/settings';
 import { storage } from '../store/storage';
 import { Button, LinkButton } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
+import { LevelStreak } from '../components/LevelStreak';
 
 const RECENT = 10;
 
@@ -144,6 +145,18 @@ export function ProgressPage() {
         <p className="text-20 text-muted">{t('progress.intro')}</p>
         {!storage.persistent && <p className="text-16 text-error">{t('settings.notSaved')}</p>}
       </header>
+
+      <section aria-labelledby="p-level" className="flex flex-col gap-4">
+        <h2 id="p-level" className="text-28 font-semibold">
+          {t('progress.level')}
+        </h2>
+        <LevelStreak />
+        <div>
+          <LinkButton to="/journey" icon={MapIcon}>
+            {t('progress.journey')}
+          </LinkButton>
+        </div>
+      </section>
 
       <section aria-labelledby="p-lessons" className="flex flex-col gap-4">
         <h2 id="p-lessons" className="text-28 font-semibold">

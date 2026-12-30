@@ -15,6 +15,10 @@ import { KeyGarden } from './games/keyGarden/KeyGarden';
 import { BalloonPop } from './games/balloonPop/BalloonPop';
 import { ClusterBuilder } from './games/clusterBuilder/ClusterBuilder';
 import { GamesPage } from './pages/GamesPage';
+import { LetterRain } from './games/letterRain/LetterRain';
+import { GhostRace } from './games/ghostRace/GhostRace';
+import { DailySentence } from './games/dailySentence/DailySentence';
+import { JourneyPage } from './pages/journey/JourneyPage';
 
 /**
  * Dev-only pages. `import.meta.env.DEV` is false in production builds, so this list is
@@ -41,6 +45,7 @@ export const routes: RouteObject[] = [
       // Not linked from the app: a reference page for every token and component.
       { path: 'styleguide', element: <StyleguidePage /> },
       { path: 'progress', element: <ProgressPage /> },
+      { path: 'journey', element: <JourneyPage /> },
       { path: 'help', element: <ComingSoonPage title="nav.help" /> },
       { path: 'about', element: <ComingSoonPage title="nav.about" /> },
       { path: 'privacy', element: <ComingSoonPage title="nav.privacy" /> },
@@ -57,6 +62,9 @@ export const routes: RouteObject[] = [
       { path: 'play/key-garden', element: <KeyGarden /> },
       { path: 'play/balloon-pop', element: <BalloonPop /> },
       { path: 'play/cluster-builder', element: <ClusterBuilder /> },
+      { path: 'play/letter-rain', element: <LetterRain /> },
+      { path: 'play/ghost-race', element: <GhostRace /> },
+      { path: 'play/daily-sentence', element: <DailySentence /> },
     ],
   },
 ];

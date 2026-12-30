@@ -7,6 +7,7 @@ import { useT } from '../../i18n/useT';
 import type { Lang } from '../../lib/lang';
 import { starsFor } from '../../lib/lessonScore';
 import { formatPercent } from '../../lib/scoring';
+import { xpForLesson } from '../../lib/xp';
 import { useProgress } from '../../store/progress';
 import { useSettings } from '../../store/settings';
 import { OnScreenKeyboard } from '../../components/keyboard/OnScreenKeyboard';
@@ -37,6 +38,7 @@ export function LessonPlayer({ lang, lesson, index, nextLessonId, onRetry }: Les
   const khmerInput = useSettings((s) => s.khmerInput);
   const showKeyboard = useSettings((s) => s.showKeyboard);
   const recordLesson = useProgress((p) => p.recordLesson);
+  const earn = useProgress((p) => p.earn);
   const create = useCallback(() => {
     const raw = lesson.lines.join(' ');
     return { raw, session: createSession({ target: raw, lang, errorMode: 'block' }) };
@@ -58,6 +60,7 @@ export function LessonPlayer({ lang, lesson, index, nextLessonId, onRetry }: Les
       },
       Date.now(),
     );
+    earn(xpForLesson(stars), Date.now());
     // Record once, when the lesson ends; stats are final at that point.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done]);
@@ -67,6 +70,7 @@ export function LessonPlayer({ lang, lesson, index, nextLessonId, onRetry }: Les
       <LessonResult
         lang={lang}
         stars={stars}
+        xp={xpForLesson(stars)}
         stats={stats}
         missed={getTopMissed(state)}
         nextLessonId={nextLessonId}

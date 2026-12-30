@@ -6,6 +6,7 @@ import type { Lang } from '../../lib/lang';
 import { nextStep, PASS_ACCURACY, type Stars as StarCount } from '../../lib/lessonScore';
 import { formatPercent, roundStat } from '../../lib/scoring';
 import { AdSlot } from '../../components/AdSlot';
+import { XpEarned } from '../../components/XpEarned';
 import { Button, LinkButton } from '../../components/ui/Button';
 import { MissedKeys } from '../test/MissedKeys';
 import { Stars } from './Stars';
@@ -13,6 +14,7 @@ import { Stars } from './Stars';
 interface LessonResultProps {
   lang: Lang;
   stars: StarCount;
+  xp: number;
   stats: TypingStats;
   missed: readonly MissedKey[];
   nextLessonId: string | null;
@@ -23,6 +25,7 @@ interface LessonResultProps {
 export function LessonResult({
   lang,
   stars,
+  xp,
   stats,
   missed,
   nextLessonId,
@@ -70,6 +73,8 @@ export function LessonResult({
           </dd>
         </div>
       </dl>
+
+      <XpEarned amount={xp} />
 
       {missed.length > 0 && (
         <div className="rounded-card bg-surface p-6">

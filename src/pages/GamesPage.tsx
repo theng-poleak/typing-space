@@ -1,29 +1,39 @@
-import { Clock } from 'lucide-react';
 import { useT } from '../i18n/useT';
-import { useProgress, type GameId } from '../store/progress';
+import { roundStat } from '../lib/scoring';
+import { useProgress, type GameId, type GameKey } from '../store/progress';
+import { useSettings } from '../store/settings';
 import { AdSlot } from '../components/AdSlot';
 import { GameTile } from '../components/ui/GameTile';
+import { GAME_PATHS } from '../games/paths';
 
-/** Planned games (later phases): shown, but not playable yet. */
-const SOON = ['letterRain', 'ghostRace', 'dailySentence'] as const;
+type BestKind = 'seconds' | 'points' | 'letters' | 'speed';
 
-/** Playable games: where they live and how their best score reads. */
-const GAMES: readonly { id: GameId; to: string; best: 'seconds' | 'points' }[] = [
-  { id: 'keyGarden', to: '/play/key-garden', best: 'seconds' },
-  { id: 'balloonPop', to: '/play/balloon-pop', best: 'points' },
-  { id: 'clusterBuilder', to: '/play/cluster-builder', best: 'seconds' },
+/** Every game and how its best score reads. Speed bests are kept per typing language. */
+const GAMES: readonly { id: GameId; best: BestKind }[] = [
+  { id: 'keyGarden', best: 'seconds' },
+  { id: 'letterRain', best: 'letters' },
+  { id: 'balloonPop', best: 'points' },
+  { id: 'clusterBuilder', best: 'seconds' },
+  { id: 'ghostRace', best: 'speed' },
+  { id: 'dailySentence', best: 'speed' },
 ];
 
 export function GamesPage() {
   const t = useT();
+  const lang = useSettings((s) => s.typingLang);
   const games = useProgress((p) => p.games);
-  const bestText = (id: GameId, kind: 'seconds' | 'points') => {
-    const best = games[id]?.best ?? null;
+  const bestText = (id: GameId, kind: BestKind) => {
+    const key: GameKey = kind === 'speed' ? `${id}.${lang}` : id;
+    const best = games[key]?.best ?? null;
     if (best === null) return t('games.noBest');
     const n =
       kind === 'seconds'
         ? t('game.keyGarden.seconds', { n: best.toFixed(1) })
-        : t('game.balloonPop.points', { n: best });
+        : kind === 'points'
+          ? t('game.balloonPop.points', { n: best })
+          : kind === 'letters'
+            ? t('game.letterRain.letters', { n: best })
+            : `${String(roundStat(best))} ${t(lang === 'km' ? 'result.kpm' : 'result.wpm')}`;
     return t('game.best', { n });
   };
   return (
@@ -36,23 +46,11 @@ export function GamesPage() {
         {GAMES.map((g) => (
           <li key={g.id} className="flex">
             <GameTile
-              to={g.to}
+              to={GAME_PATHS[g.id]}
               name={t(`game.${g.id}.name`)}
               description={t(`game.${g.id}.desc`)}
               best={bestText(g.id, g.best)}
             />
-          </li>
-        ))}
-        {SOON.map((id) => (
-          <li key={id} className="flex">
-            <div className="flex w-full flex-col gap-2 rounded-card border border-border p-6 pl-10">
-              <span className="display text-28 text-muted">{t(`game.${id}.name`)}</span>
-              <span className="text-16 text-muted">{t(`game.${id}.desc`)}</span>
-              <span className="flex items-center gap-2 text-14 text-muted">
-                <Clock aria-hidden className="size-4" />
-                {t('games.soon')}
-              </span>
-            </div>
           </li>
         ))}
       </ul>

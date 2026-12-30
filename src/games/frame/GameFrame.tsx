@@ -6,8 +6,9 @@ import { useT } from '../../i18n/useT';
 import { isTouchOnly } from '../../lib/device';
 import type { Lang } from '../../lib/lang';
 import { playSound, type SoundName } from '../../lib/sound';
-import { useProgress, type GameId, type ScoreOrder } from '../../store/progress';
+import { useProgress, type GameId, type GameKey, type ScoreOrder } from '../../store/progress';
 import { useSettings } from '../../store/settings';
+import { xpForGame } from '../../lib/xp';
 import { MuteButton } from '../../components/MuteButton';
 import { pickInput } from '../../components/typing/inputSetup';
 import { TypingSurface } from '../../components/typing/TypingSurface';
@@ -40,6 +41,10 @@ interface GameFrameProps {
   /** A timed round: the timer counts down from here, then `onTimeUp` must finish the game. */
   timeLimitMs?: number;
   onTimeUp?: (api: GameApi) => void;
+  /** Called on every clock tick (100 ms) while playing: move things, check for the end. */
+  onTick?: (api: GameApi) => void;
+  /** Keep the best per typing language (speed games: WPM and Khmer keys/min differ). */
+  perLanguage?: boolean;
 }
 
 /**
@@ -49,15 +54,19 @@ interface GameFrameProps {
  */
 export function GameFrame(props: GameFrameProps) {
   const { id, lang, title, howTo, order, formatScore, announce, options } = props;
-  const { onReset, onInput, children, timeLimitMs, onTimeUp } = props;
+  const { onReset, onInput, children, timeLimitMs, onTimeUp, onTick, perLanguage } = props;
+  const bestKey: GameKey = perLanguage ? `${id}.${lang}` : id;
   const t = useT();
   const muted = useSettings((s) => s.muted);
   const khmerInput = useSettings((s) => s.khmerInput);
   const recordGame = useProgress((p) => p.recordGame);
-  const bestBefore = useProgress((p) => p.games[id]?.best ?? null);
+  const earn = useProgress((p) => p.earn);
+  const bestBefore = useProgress((p) => p.games[bestKey]?.best ?? null);
   const [phase, setPhase] = useState<FramePhase>('intro');
   const [count, setCount] = useState(COUNTDOWN_FROM);
-  const [result, setResult] = useState<{ game: GameResult; isBest: boolean } | null>(null);
+  const [result, setResult] = useState<{ game: GameResult; isBest: boolean; xp: number } | null>(
+    null,
+  );
   const [touch] = useState(isTouchOnly);
   // Fixed for one mount, like the typing sessions.
   const [input] = useState(() => pickInput(lang, khmerInput));
@@ -104,17 +113,19 @@ export function GameFrame(props: GameFrameProps) {
 
   const finish = useCallback(
     (game: GameResult) => {
-      const isBest = recordGame(id, game.score, order);
-      setResult({ game, isBest });
+      const isBest = recordGame(bestKey, game.score, order);
+      const xp = xpForGame(isBest, game.bonusXp ?? 0);
+      earn(xp, Date.now());
+      setResult({ game, isBest, xp });
       setPhase('done');
       playSound('done', muted);
     },
-    [recordGame, id, order, muted],
+    [recordGame, earn, bestKey, order, muted],
   );
 
   const api: GameApi = useMemo(
-    () => ({ elapsedMs: clock.elapsedMs, finish, sound }),
-    [clock.elapsedMs, finish, sound],
+    () => ({ elapsedMs: clock.elapsedMs, now: clock.read, finish, sound }),
+    [clock.elapsedMs, clock.read, finish, sound],
   );
   // Input handlers read the exact clock, not the last 100 ms tick.
   const liveApi = useRef(api);
@@ -134,6 +145,11 @@ export function GameFrame(props: GameFrameProps) {
     timeUpFired.current = true;
     onTimeUp?.({ ...liveApi.current, elapsedMs: timeLimitMs });
   }, [phase, clock.elapsedMs, timeLimitMs, onTimeUp]);
+
+  // Games that move on their own get every tick.
+  useEffect(() => {
+    if (phase === 'playing') onTick?.(liveApi.current);
+  }, [phase, clock.elapsedMs, onTick]);
 
   // Event handlers read the phase from a ref: calling the game from inside a state
   // updater could run it twice (React may call updaters twice in development).
@@ -222,6 +238,7 @@ export function GameFrame(props: GameFrameProps) {
         <GameEnd
           result={result.game}
           isBest={result.isBest}
+          xp={result.xp}
           bestText={bestBefore === null ? null : formatScore(bestBefore)}
           lang={lang}
           onAgain={start}
@@ -240,7 +257,7 @@ export function GameFrame(props: GameFrameProps) {
         </span>
         <span className="font-semibold">
           {timeLimitMs === undefined
-            ? formatScore(clock.elapsedMs / 1000)
+            ? t('game.frame.elapsed', { n: (clock.elapsedMs / 1000).toFixed(1) })
             : t('game.frame.secondsLeft', {
                 n: Math.max(0, Math.ceil((timeLimitMs - clock.elapsedMs) / 1000)),
               })}

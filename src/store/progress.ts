@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
+import type { LogEntry } from '../engine';
+import type { GridCell } from '../lib/daily';
+import { dayKey } from '../lib/days';
 import type { Lang } from '../lib/lang';
 import type { Stars } from '../lib/lessonScore';
+import { levelInfo } from '../lib/xp';
 import { storage } from './storage';
 
 export interface LessonRecord {
@@ -31,13 +35,46 @@ export interface TestRecord {
 
 export const MAX_TESTS = 50;
 
-export type GameId = 'keyGarden' | 'balloonPop' | 'clusterBuilder';
+export type GameId =
+  'keyGarden' | 'balloonPop' | 'clusterBuilder' | 'letterRain' | 'ghostRace' | 'dailySentence';
 
 export interface GameRecord {
   /** Best score so far, or null before the first finished game. */
   best: number | null;
   plays: number;
 }
+
+/** Where a game's best is kept: per game, or per game and language for speed games. */
+export type GameKey = GameId | `${GameId}.${Lang}`;
+
+/** The best Ghost Race run, kept so the ghost car can replay it. */
+export interface GhostRecord {
+  text: string;
+  /** Active ms from the start signal to the first key. */
+  startMs: number;
+  log: LogEntry[];
+  /** WPM (English) or correct keys per minute (Khmer). */
+  speed: number;
+}
+
+/** The first Daily Sentence result of a day (later tries are practice). */
+export interface DailyRecord {
+  day: string;
+  lang: Lang;
+  number: number;
+  speed: number;
+  accuracy: number;
+  grid: GridCell[];
+}
+
+export interface XpGain {
+  amount: number;
+  levelBefore: number;
+  levelAfter: number;
+}
+
+export const MAX_DAYS = 400;
+export const MAX_DAILY = 60;
 
 /** Whether a lower score is better (time) or a higher one (points). */
 export type ScoreOrder = 'lower' | 'higher';
@@ -48,7 +85,13 @@ interface ProgressData {
   placement: Record<Lang, number | null>;
   /** Newest first. */
   tests: TestRecord[];
-  games: Partial<Record<GameId, GameRecord>>;
+  games: Partial<Record<GameKey, GameRecord>>;
+  xp: number;
+  /** Local days ("YYYY-MM-DD") with any practice, oldest first. */
+  activeDays: string[];
+  ghosts: Partial<Record<Lang, GhostRecord>>;
+  /** Newest first. */
+  daily: DailyRecord[];
 }
 
 export interface ProgressState extends ProgressData {
@@ -56,7 +99,12 @@ export interface ProgressState extends ProgressData {
   setPlacement: (lang: Lang, startIndex: number) => void;
   recordTest: (test: TestRecord) => void;
   /** Saves a finished game; returns true if it is a new best. */
-  recordGame: (id: GameId, score: number, order: ScoreOrder) => boolean;
+  recordGame: (id: GameKey, score: number, order: ScoreOrder) => boolean;
+  /** Adds XP and marks the day as a practice day (for the streak). */
+  earn: (amount: number, at: number) => XpGain;
+  saveGhost: (lang: Lang, ghost: GhostRecord) => void;
+  /** Saves the day's first result; returns false if that day already has one. */
+  recordDaily: (record: DailyRecord) => boolean;
   reset: () => void;
 }
 
@@ -65,6 +113,10 @@ export const EMPTY_PROGRESS: ProgressData = {
   placement: { en: null, km: null },
   tests: [],
   games: {},
+  xp: 0,
+  activeDays: [],
+  ghosts: {},
+  daily: [],
 };
 
 export const PROGRESS_KEY = 'typingspace.progress';
@@ -97,13 +149,42 @@ export const useProgress = create<ProgressState>()(
       recordGame: (id, score, order) => {
         const old = get().games[id];
         const prevBest = old?.best ?? null;
+        // A score of 0 is never a best when higher is better (nothing caught yet).
         const isBest =
-          prevBest === null || (order === 'lower' ? score < prevBest : score > prevBest);
-        const best = prevBest !== null && !isBest ? prevBest : score;
+          prevBest === null
+            ? order === 'lower' || score > 0
+            : order === 'lower'
+              ? score < prevBest
+              : score > prevBest;
+        const best = isBest ? score : prevBest;
         set((s) => ({
           games: { ...s.games, [id]: { best, plays: (old?.plays ?? 0) + 1 } },
         }));
         return isBest;
+      },
+      earn: (amount, at) => {
+        const before = get().xp;
+        const day = dayKey(at);
+        set((s) => ({
+          xp: s.xp + amount,
+          activeDays: s.activeDays.includes(day)
+            ? s.activeDays
+            : [...s.activeDays, day].sort().slice(-MAX_DAYS),
+        }));
+        return {
+          amount,
+          levelBefore: levelInfo(before).level,
+          levelAfter: levelInfo(before + amount).level,
+        };
+      },
+      saveGhost: (lang, ghost) => {
+        set((s) => ({ ghosts: { ...s.ghosts, [lang]: ghost } }));
+      },
+      recordDaily: (record) => {
+        const has = get().daily.some((d) => d.day === record.day && d.lang === record.lang);
+        if (has) return false;
+        set((s) => ({ daily: [record, ...s.daily].slice(0, MAX_DAILY) }));
+        return true;
       },
       reset: () => {
         set({
@@ -111,15 +192,28 @@ export const useProgress = create<ProgressState>()(
           placement: { en: null, km: null },
           tests: [],
           games: {},
+          xp: 0,
+          activeDays: [],
+          ghosts: {},
+          daily: [],
         });
       },
     }),
     {
       name: PROGRESS_KEY,
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => storage),
-      partialize: ({ lessons, placement, tests, games }) => ({ lessons, placement, tests, games }),
-      // v2 adds game records.
+      partialize: ({ lessons, placement, tests, games, xp, activeDays, ghosts, daily }) => ({
+        lessons,
+        placement,
+        tests,
+        games,
+        xp,
+        activeDays,
+        ghosts,
+        daily,
+      }),
+      // v2 adds game records; v3 adds XP, practice days, ghosts and daily results.
       migrate: (persisted) => ({ ...EMPTY_PROGRESS, ...(persisted as object) }),
     },
   ),

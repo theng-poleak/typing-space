@@ -246,3 +246,84 @@ Every Khmer label is a **draft written by Claude** for the owner to check. Edit
 | `game.clusterBuilder.inWord` | In the word {word} | ក្នុងពាក្យ {word} | draft |
 | `game.clusterBuilder.progress` | Cluster {n} of 10 | ចង្កោមទី {n} ក្នុងចំណោម 10 | draft |
 | `game.clusterBuilder.announce` | Build {cluster}. {n} of 10 built | ផ្គុំ {cluster}។ បានផ្គុំ {n} ក្នុងចំណោម 10 | draft |
+| `xp.earned` | +{n} XP | +{n} XP | draft |
+| `xp.level` | Level {n} | កម្រិត {n} | draft |
+| `xp.levelBar` | Progress to the next level | ដំណើរទៅកម្រិតបន្ទាប់ | draft |
+| `xp.levelProgress` | Level {level} · {n} of {max} XP | កម្រិត {level} · {n} នៃ {max} XP | draft |
+| `xp.levelUp` | You reached level {n}! | អ្នកឡើងដល់កម្រិត {n} ហើយ! | draft |
+| `xp.toNext` | {n} XP to level {level}. {total} XP in all. | នៅសល់ {n} XP ដល់កម្រិត {level}។ សរុប {total} XP។ | draft |
+| `streak.days` | {n}-day streak | ហាត់ជាប់គ្នា {n} ថ្ងៃ | draft |
+| `streak.start` | Practise today to start a streak. | ហាត់ថ្ងៃនេះ ដើម្បីចាប់ផ្ដើមហាត់ជាប់គ្នា។ | draft |
+| `streak.doneToday` | You practised today. See you tomorrow! | អ្នកបានហាត់ថ្ងៃនេះហើយ។ ជួបគ្នាថ្ងៃស្អែក! | draft |
+| `streak.keepIt` | Practise today to keep your streak. | ហាត់ថ្ងៃនេះ ដើម្បីរក្សាការហាត់ជាប់គ្នា។ | draft |
+| `streak.freezeReady` | Freeze ready: one missed day this week won't break your streak. | មានថ្ងៃសម្រាក៖ ខកមួយថ្ងៃក្នុងសប្ដាហ៍នេះ មិនបាត់ការហាត់ជាប់គ្នាទេ។ | draft |
+| `streak.freezeUsed` | This week's freeze is used. It comes back on Monday. | ថ្ងៃសម្រាកសប្ដាហ៍នេះប្រើរួចហើយ។ វាមកវិញនៅថ្ងៃច័ន្ទ។ | draft |
+| `share.title` | Your result card | កាតលទ្ធផលរបស់អ្នក | draft |
+| `share.alt` | Result card: {score} {label}, {level}, typingspace.io | កាតលទ្ធផល៖ {score} {label}, {level}, typingspace.io | draft |
+| `share.note` | The card shows only your score and level. No name. | កាតនេះបង្ហាញតែពិន្ទុ និងកម្រិតរបស់អ្នក។ គ្មានឈ្មោះទេ។ | draft |
+| `share.save` | Save image | រក្សាទុករូបភាព | draft |
+| `game.letterRain.howTo` | Letters fall from the sky. Type each letter before it lands. It gets faster as you go. A letter that lands costs a heart; you have 3. | អក្សរធ្លាក់ពីលើមេឃ។ វាយអក្សរនីមួយៗ មុនវាធ្លាក់ដល់ដី។ វាកាន់តែលឿនទៅៗ។ អក្សរដែលធ្លាក់ដល់ដី ធ្វើឱ្យបាត់បេះដូងមួយ។ អ្នកមាន ៣។ | draft |
+| `game.letterRain.letters` | {n} letters | {n} អក្សរ | draft |
+| `game.letterRain.scoreLabel` | letters caught | អក្សរដែលចាប់បាន | draft |
+| `game.letterRain.lives` | {n} hearts left | នៅសល់បេះដូង {n} | draft |
+| `game.ghostRace.howTo` | Type the sentence to drive your car to the finish. Your ghost car replays your best race, key by key. Can you beat it? | វាយប្រយោគ ដើម្បីបើកឡានរបស់អ្នកទៅទីបញ្ចប់។ ឡានស្រមោលលេងការប្រណាំងល្អបំផុតរបស់អ្នកឡើងវិញ មួយគ្រាប់ចុចម្ដងៗ។ តើអ្នកអាចឈ្នះវាទេ? | draft |
+| `game.ghostRace.noGhost` | No ghost yet. Your first race becomes your ghost. | មិនទាន់មានស្រមោលនៅឡើយ។ ការប្រណាំងដំបូងរបស់អ្នក នឹងក្លាយជាស្រមោល។ | draft |
+| `game.ghostRace.hasGhost` | Your ghost: {n} | ស្រមោលរបស់អ្នក៖ {n} | draft |
+| `game.ghostRace.you` | You | អ្នក | draft |
+| `game.ghostRace.ghost` | Ghost | ស្រមោល | draft |
+| `game.ghostRace.result` | Race | ការប្រណាំង | draft |
+| `game.ghostRace.first` | This race is now your ghost | ការប្រណាំងនេះ ក្លាយជាស្រមោលរបស់អ្នកហើយ | draft |
+| `game.ghostRace.won` | You beat your ghost by {n} sec | អ្នកឈ្នះស្រមោល {n} វិនាទី | draft |
+| `game.ghostRace.lost` | Your ghost was {n} sec faster | ស្រមោលលឿនជាង {n} វិនាទី | draft |
+| `game.ghostRace.tie` | A tie with your ghost | ស្មើនឹងស្រមោល | draft |
+| `game.ghostRace.secs` | {n} sec | {n} វិនាទី | draft |
+| `game.dailySentence.howTo` | One sentence for everyone, the same all day. Type it once for today's result; you can try again for practice. Share your result as a grid of squares. | ប្រយោគមួយសម្រាប់គ្រប់គ្នា ដូចគ្នាពេញមួយថ្ងៃ។ វាយម្ដង ដើម្បីបានលទ្ធផលថ្ងៃនេះ។ អ្នកអាចសាកម្ដងទៀតដើម្បីហាត់។ ចែករំលែកលទ្ធផលជាក្រឡាការ៉េ។ | draft |
+| `game.dailySentence.number` | Daily Sentence #{n} | ប្រយោគប្រចាំថ្ងៃ #{n} | draft |
+| `game.dailySentence.notYet` | Not typed yet today. | មិនទាន់វាយថ្ងៃនេះទេ។ | draft |
+| `game.dailySentence.doneToday` | Today's result: {n}. Playing again is practice. | លទ្ធផលថ្ងៃនេះ៖ {n}។ លេងម្ដងទៀតគឺសម្រាប់ហាត់។ | draft |
+| `game.dailySentence.counts` | This try | លើកនេះ | draft |
+| `game.dailySentence.todays` | Today's result | លទ្ធផលថ្ងៃនេះ | draft |
+| `game.dailySentence.practice` | Practice | ហាត់ | draft |
+| `game.dailySentence.gridLabel` | {n} of {total} words with no mistake | {n} ក្នុង {total} ពាក្យ គ្មានកំហុស | draft |
+| `game.dailySentence.copy` | Copy result | ចម្លងលទ្ធផល | draft |
+| `game.dailySentence.copied` | Copied. It has no name in it. | បានចម្លងហើយ។ គ្មានឈ្មោះនៅក្នុងនោះទេ។ | draft |
+| `game.dailySentence.copyFailed` | Could not copy on this device. | មិនអាចចម្លងលើឧបករណ៍នេះបានទេ។ | draft |
+| `game.dailySentence.shareTitle` | TypingSpace Daily | TypingSpace ប្រចាំថ្ងៃ | draft |
+| `badges.title` | Badges | ផ្លាកសញ្ញា | draft |
+| `badges.count` | {n} of {total} badges | ផ្លាកសញ្ញា {n} នៃ {total} | draft |
+| `badges.earned` | Earned | ទទួលបានហើយ | draft |
+| `badges.notYet` | Not yet | មិនទាន់ | draft |
+| `badges.firstLesson.name` | First steps | ជំហានដំបូង | draft |
+| `badges.firstLesson.how` | Pass your first lesson. | ជាប់មេរៀនដំបូង។ | draft |
+| `badges.threeStars.name` | Star typist | អ្នកវាយផ្កាយ | draft |
+| `badges.threeStars.how` | Get 3 stars in a lesson. | បាន ៣ ផ្កាយ ក្នុងមេរៀនមួយ។ | draft |
+| `badges.firstTest.name` | Speed check | ពិនិត្យល្បឿន | draft |
+| `badges.firstTest.how` | Finish a speed test. | ធ្វើតេស្តល្បឿនឱ្យចប់។ | draft |
+| `badges.streak3.name` | Three in a row | បីថ្ងៃជាប់គ្នា | draft |
+| `badges.streak3.how` | Practise 3 days in a row. | ហាត់ ៣ ថ្ងៃជាប់គ្នា។ | draft |
+| `badges.streak7.name` | One full week | មួយសប្ដាហ៍ពេញ | draft |
+| `badges.streak7.how` | Practise 7 days in a row. | ហាត់ ៧ ថ្ងៃជាប់គ្នា។ | draft |
+| `badges.level5.name` | Level 5 | កម្រិត ៥ | draft |
+| `badges.level5.how` | Reach level 5. | ឡើងដល់កម្រិត ៥។ | draft |
+| `badges.allGames.name` | Game explorer | អ្នករុករកហ្គេម | draft |
+| `badges.allGames.how` | Play every game once. | លេងហ្គេមនីមួយៗម្ដង។ | draft |
+| `badges.daily3.name` | Daily habit | ទម្លាប់ប្រចាំថ្ងៃ | draft |
+| `badges.daily3.how` | Type the Daily Sentence on 3 days. | វាយប្រយោគប្រចាំថ្ងៃ ៣ ថ្ងៃ។ | draft |
+| `badges.allLessons.name` | All lessons | មេរៀនទាំងអស់ | draft |
+| `badges.allLessons.how` | Pass every lesson in one language. | ជាប់មេរៀនទាំងអស់ ក្នុងភាសាមួយ។ | draft |
+| `journey.title` | Journey | ដំណើរ | draft |
+| `journey.intro` | Your path through the lessons, with games along the way. | ផ្លូវរបស់អ្នកឆ្លងកាត់មេរៀន ព្រមទាំងហ្គេមតាមផ្លូវ។ | draft |
+| `journey.map` | Journey map | ផែនទីដំណើរ | draft |
+| `journey.which` | Language | ភាសា | draft |
+| `journey.mapLabel` | Journey map: {lang} | ផែនទីដំណើរ៖ {lang} | draft |
+| `journey.gamesOpen` | Pass a lesson to reach the next stop. Games are always open to play. | ជាប់មេរៀនមួយ ដើម្បីទៅដល់ចំណតបន្ទាប់។ ហ្គេមបើកឱ្យលេងជានិច្ច។ | draft |
+| `journey.youAreHere` | You are here | អ្នកនៅទីនេះ | draft |
+| `journey.gameReached` | Good time to play | ពេលល្អដើម្បីលេង | draft |
+| `journey.gameAhead` | Coming up | នៅខាងមុខ | draft |
+| `journey.end` | The end of the path, for now | ចុងផ្លូវ សម្រាប់ពេលនេះ | draft |
+| `journey.state.done` | passed | ជាប់ហើយ | draft |
+| `journey.state.current` | next lesson | មេរៀនបន្ទាប់ | draft |
+| `journey.state.ahead` | not yet | មិនទាន់ | draft |
+| `progress.level` | Level and streak | កម្រិត និងការហាត់ជាប់គ្នា | draft |
+| `progress.journey` | See your journey | មើលដំណើររបស់អ្នក | draft |
+| `game.frame.elapsed` | {n} sec | {n} វិនាទី | draft |

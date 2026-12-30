@@ -10,19 +10,28 @@ describe('Games page', () => {
     useProgress.getState().reset();
   });
 
-  it('links to the three games; planned games are not links', () => {
+  it('links to all six games', () => {
     renderApp('/play');
     for (const [name, href] of [
       [/Key Garden/, '/play/key-garden'],
+      [/Letter Rain/, '/play/letter-rain'],
       [/Balloon Pop/, '/play/balloon-pop'],
       [/Cluster Builder/, '/play/cluster-builder'],
+      [/Ghost Race/, '/play/ghost-race'],
+      [/Daily Sentence/, '/play/daily-sentence'],
     ] as const) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
     }
-    expect(screen.getAllByText('No best yet')).toHaveLength(3);
-    expect(screen.getByText('Letter Rain')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Letter Rain/ })).toBeNull();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(3);
+    expect(screen.getAllByText('No best yet')).toHaveLength(6);
+    expect(screen.queryByText('Coming soon')).toBeNull();
+  });
+
+  it('shows speed bests for the typing language only', () => {
+    useProgress.getState().recordGame('ghostRace.en', 31, 'higher');
+    useProgress.getState().recordGame('ghostRace.km', 120, 'higher');
+    renderApp('/play');
+    expect(screen.getByText('Best: 31 words per minute')).toBeInTheDocument();
+    expect(screen.queryByText(/120/)).toBeNull();
   });
 
   it('shows the saved best time', () => {

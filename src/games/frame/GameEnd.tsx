@@ -5,6 +5,8 @@ import type { Lang } from '../../lib/lang';
 import { AdSlot } from '../../components/AdSlot';
 import { Button, LinkButton } from '../../components/ui/Button';
 import { MissedKeys } from '../../pages/test/MissedKeys';
+import { ShareCard } from '../../components/ShareCard';
+import { XpEarned } from '../../components/XpEarned';
 import type { GameResult } from './types';
 
 /** Ignore Enter for a moment, so the last game key doesn't skip the result. */
@@ -13,6 +15,8 @@ const ENTER_GRACE_MS = 800;
 interface GameEndProps {
   result: GameResult;
   isBest: boolean;
+  /** XP this game earned. */
+  xp: number;
   /** Best before this game, formatted; null on the first game. */
   bestText: string | null;
   lang: Lang;
@@ -20,7 +24,7 @@ interface GameEndProps {
 }
 
 /** The game result: big score, best, details, missed keys, Play again. */
-export function GameEnd({ result, isBest, bestText, lang, onAgain }: GameEndProps) {
+export function GameEnd({ result, isBest, xp, bestText, lang, onAgain }: GameEndProps) {
   const t = useT();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -65,6 +69,8 @@ export function GameEnd({ result, isBest, bestText, lang, onAgain }: GameEndProp
           </div>
         ))}
       </dl>
+      {result.extra}
+      <XpEarned amount={xp} />
       {result.missed.length > 0 && (
         <div className="rounded-card bg-surface p-6">
           <MissedKeys lang={lang} missed={result.missed} />
@@ -79,6 +85,7 @@ export function GameEnd({ result, isBest, bestText, lang, onAgain }: GameEndProp
           {t('game.frame.allGames')}
         </LinkButton>
       </div>
+      <ShareCard score={result.scoreText} label={result.scoreLabel} />
       <div className="pt-12">
         <AdSlot />
       </div>
