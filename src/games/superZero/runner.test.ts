@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  LEDGE_H,
   STOP_DIST,
   activeEnemy,
   advance,
   createRunner,
   currentKeys,
   currentWord,
+  heroY,
   poseAt,
   speedAt,
   typeKey,
@@ -96,11 +98,11 @@ describe('SuperZero runner', () => {
   it('jumps gaps by itself and never falls', () => {
     const s = settings();
     let st = createRunner(s);
-    const gap = st.gaps[0];
+    const gap = st.gaps.find((g) => g.kind === 'pit');
     expect(gap).toBeDefined();
     if (!gap) return;
     // Put the hero just before the gap with no ghost in the way, typing steadily.
-    st = { ...st, heroX: gap.x0 - 80, lastT: 0, enemies: [], engaged: null };
+    st = { ...st, heroX: gap.x0 - 80, lastT: 0, enemies: [], ledges: [], engaged: null };
     let t = 0;
     let jumped = false;
     for (let i = 0; i < 40; i += 1) {
@@ -113,10 +115,50 @@ describe('SuperZero runner', () => {
     expect(st.heroX).toBeGreaterThan(gap.x1);
   });
 
+  it('jumps up onto a raised road and down again', () => {
+    const s = settings({ words: ['planet'] });
+    let st = createRunner(s);
+    st = { ...st, gaps: [], enemies: [], ledges: [{ x0: 200, x1: 500 }] };
+    let t = 0;
+    let onTop = false;
+    for (let i = 0; i < 120 && st.heroX < 600; i += 1) {
+      st = typeKey(st, currentKeys(st)[st.typed] ?? '', null, t, s);
+      st = advance(st, t, s);
+      if (!st.jump && st.heroX > 260 && st.heroX < 470) {
+        onTop = true;
+        expect(heroY(st, t)).toBe(LEDGE_H);
+      }
+      t += 100;
+    }
+    expect(onTop).toBe(true);
+    expect(st.heroX).toBeGreaterThan(500);
+    if (!st.jump) expect(heroY(st, t)).toBe(0);
+  });
+
+  it('builds pits, traps and raised roads', () => {
+    const s = settings({ difficulty: 'hard' });
+    let st = createRunner(s);
+    const kinds = new Set<string>();
+    let ledges = 0;
+    for (let i = 0; i < 30; i += 1) {
+      st = advance({ ...st, heroX: st.builtTo }, 0, s);
+      for (const g of st.gaps) kinds.add(g.kind);
+      ledges += st.ledges.length;
+    }
+    expect(kinds.has('pit')).toBe(true);
+    expect([...kinds].some((k) => k !== 'pit')).toBe(true);
+    expect(ledges).toBeGreaterThan(0);
+  });
+
   it('a ghost stops the hero until its word is typed, then the hero attacks', () => {
     const s = settings({ words: ['cat'] });
     let st = createRunner(s);
-    st = { ...st, gaps: [], enemies: [{ id: 99, x: 300, word: 'sun', beatenAt: null }] };
+    st = {
+      ...st,
+      gaps: [],
+      ledges: [],
+      enemies: [{ id: 99, x: 300, word: 'sun', beatenAt: null }],
+    };
     let t = 0;
     for (let i = 0; i < 30 && st.engaged === null; i += 1) {
       [st, t] = typeWord(st, t, s);
@@ -138,7 +180,7 @@ describe('SuperZero runner', () => {
   it('a ghost never takes over in the middle of a word', () => {
     const s = settings({ words: ['cat'] });
     let st = createRunner(s);
-    st = { ...st, gaps: [], enemies: [{ id: 5, x: 150, word: 'sun', beatenAt: null }] };
+    st = { ...st, gaps: [], ledges: [], enemies: [{ id: 5, x: 150, word: 'sun', beatenAt: null }] };
     st = typeKey(st, 'c', null, 0, s);
     st = advance(st, 50, s);
     expect(st.engaged).toBeNull();
@@ -148,7 +190,7 @@ describe('SuperZero runner', () => {
   it('builds the world ahead as the hero goes', () => {
     const s = settings();
     let st = createRunner(s);
-    st = advance({ ...st, heroX: 5000, enemies: [], gaps: [] }, 0, s);
+    st = advance({ ...st, heroX: 5000, enemies: [], gaps: [], ledges: [] }, 0, s);
     expect(st.builtTo).toBeGreaterThan(5000 + 960);
   });
 

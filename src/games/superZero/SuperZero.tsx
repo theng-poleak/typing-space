@@ -7,9 +7,10 @@ import { formatPercent, roundStat } from '../../lib/scoring';
 import { useSettings } from '../../store/settings';
 import { OnScreenKeyboard } from '../../components/keyboard/OnScreenKeyboard';
 import { REVERSE } from '../../components/typing/inputSetup';
-import { Segmented } from '../../components/ui/Segmented';
 import { GameFrame } from '../frame/GameFrame';
 import type { GameApi, GameInputHandler } from '../frame/types';
+import { HEROES, REAPER, type HeroId } from './art';
+import { Lobby, type Minutes } from './Lobby';
 import { Scene } from './Scene';
 import {
   activeEnemy,
@@ -26,8 +27,6 @@ import {
   type RunnerState,
   type Settings,
 } from './runner';
-
-type Minutes = '10' | '20' | '30';
 
 function toMissed(missed: Readonly<Record<string, number>>) {
   // The result screen lists letters; a missed Space would show as an empty box.
@@ -68,13 +67,6 @@ function WordLine({ state, lang }: { state: RunnerState; lang: 'en' | 'km' }) {
             {c}
           </span>
         ))}
-        {/* The Space after the word: a small mark that fills in when it is next. */}
-        <span
-          aria-hidden="true"
-          className={`ml-1 inline-block h-2 w-8 rounded-key align-baseline ${
-            state.typed === letters.length ? 'bg-primary' : 'bg-border'
-          }`}
-        />
       </p>
       {!ghost ? (
         <p className={`flex items-center gap-2 text-20 text-muted ${font}`} lang={lang}>
@@ -94,6 +86,8 @@ export function SuperZero() {
   const showKeyboard = useSettings((s) => s.showKeyboard);
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
   const [minutes, setMinutes] = useState<Minutes>('10');
+  const [hero, setHero] = useState<HeroId>('reaper');
+  const sheets = HEROES.find((h) => h.id === hero)?.sheets ?? REAPER;
   const words = useMemo(
     () => wordsUpTo(lang, lessonsFor(lang).length - 1).map((w) => w.text),
     [lang],
@@ -189,27 +183,14 @@ export function SuperZero() {
       onTimeUp={onTimeUp}
       perLanguage
       options={
-        <div className="flex flex-wrap gap-4">
-          <Segmented
-            label={t('game.superZero.level')}
-            value={difficulty}
-            options={[
-              { value: 'easy', label: t('game.superZero.easy') },
-              { value: 'normal', label: t('game.superZero.normal') },
-              { value: 'hard', label: t('game.superZero.hard') },
-            ]}
-            onChange={setDifficulty}
-          />
-          <Segmented
-            label={t('game.superZero.length')}
-            value={minutes}
-            options={(['10', '20', '30'] as const).map((m) => ({
-              value: m,
-              label: t('game.superZero.minutes', { n: Number(m) }),
-            }))}
-            onChange={setMinutes}
-          />
-        </div>
+        <Lobby
+          hero={hero}
+          onHero={setHero}
+          difficulty={difficulty}
+          onDifficulty={setDifficulty}
+          minutes={minutes}
+          onMinutes={setMinutes}
+        />
       }
     >
       {(api) => (
@@ -220,7 +201,7 @@ export function SuperZero() {
             className="mx-auto w-full"
             style={{ maxWidth: 'max(480px, calc((100svh - 524px) * 2.4))' }}
           >
-            <Scene state={game} t={now}>
+            <Scene state={game} t={now} hero={sheets}>
               <dl className="flex flex-wrap justify-center gap-x-6 gap-y-1 rounded-btn bg-bg px-3 py-1 text-16 tabular-nums">
                 {[
                   [

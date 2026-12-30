@@ -2,15 +2,26 @@
  * SuperZero runner: pure logic, no React or DOM, time always passed in (ms of play time).
  *
  * The hero moves forward only while the player types right keys: speed comes from the
- * right keys in the last SPEED_WINDOW_MS. Gaps in the floor are jumped automatically (the
- * jump never fails, it is only faster when typing is faster). A ghost blocks the road until
+ * right keys in the last SPEED_WINDOW_MS. Pits, traps and raised roads are jumped
+ * automatically (a jump never fails, it is only faster when typing is faster). A ghost blocks the road until
  * its word is typed; then the hero attacks and runs on. The world is built ahead of the
  * hero as it goes, so the road never ends.
  */
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
 
+export type TrapKind = 'spikes' | 'saw' | 'fire' | 'acid' | 'beartrap';
+export const TRAP_KINDS: readonly TrapKind[] = ['spikes', 'saw', 'fire', 'acid', 'beartrap'];
+
+/** Something on the road to jump over: a pit in the floor, or a trap on it. */
 export interface Gap {
+  x0: number;
+  x1: number;
+  kind: 'pit' | TrapKind;
+}
+
+/** A raised stretch of road, LEDGE_H above the floor: jumped up onto, then down from. */
+export interface Ledge {
   x0: number;
   x1: number;
 }
@@ -27,6 +38,9 @@ export interface Jump {
   start: number;
   fromX: number;
   toX: number;
+  /** Ground height (px above the floor) at the start and at the end. */
+  y0: number;
+  y1: number;
   ms: number;
 }
 
@@ -43,6 +57,7 @@ export interface RunnerState {
   /** The ghost whose word is being typed. A ghost takes over only between words. */
   engaged: number | null;
   gaps: Gap[];
+  ledges: Ledge[];
   /** World is built up to here. */
   builtTo: number;
   nextId: number;
@@ -77,20 +92,52 @@ export const SPEED_WINDOW_MS = 1500;
 export const STOP_DIST = 110;
 /** A ghost's word becomes the one to type from this far away. */
 export const ENGAGE_DIST = 260;
+/** Height of a raised road, and of a jump's arc, in px. */
+export const LEDGE_H = 64;
+export const JUMP_PX = 110;
 const MIN_JUMP_SPEED = 160;
 const FOOT = 30;
 const ATTACK_MS = 420;
 const BUILD_AHEAD = VIEW_W * 2;
 const ROAD_WORDS = 4;
 
-const TUNING: Record<
-  Difficulty,
-  { enemyChance: number; gapChance: number; gap: [number, number]; maxLen: number }
-> = {
-  easy: { enemyChance: 0.35, gapChance: 0.35, gap: [80, 110], maxLen: 4 },
-  normal: { enemyChance: 0.5, gapChance: 0.45, gap: [100, 140], maxLen: 6 },
-  hard: { enemyChance: 0.65, gapChance: 0.55, gap: [120, 170], maxLen: 99 },
+interface Tuning {
+  enemyChance: number;
+  /** Chances, after each stretch of floor, of a pit, a trap or a raised road. */
+  pitChance: number;
+  trapChance: number;
+  ledgeChance: number;
+  gap: [number, number];
+  maxLen: number;
+}
+
+const TUNING: Record<Difficulty, Tuning> = {
+  easy: {
+    enemyChance: 0.35,
+    pitChance: 0.2,
+    trapChance: 0.25,
+    ledgeChance: 0.25,
+    gap: [80, 110],
+    maxLen: 4,
+  },
+  normal: {
+    enemyChance: 0.5,
+    pitChance: 0.25,
+    trapChance: 0.3,
+    ledgeChance: 0.25,
+    gap: [100, 140],
+    maxLen: 6,
+  },
+  hard: {
+    enemyChance: 0.65,
+    pitChance: 0.3,
+    trapChance: 0.35,
+    ledgeChance: 0.25,
+    gap: [120, 170],
+    maxLen: 99,
+  },
 };
+const TRAP_W = 100;
 
 export const codePoints = (s: string): string[] => Array.from(s.normalize('NFC'));
 
@@ -103,13 +150,15 @@ function pick(settings: Settings): string {
 
 const between = (rng: () => number, [a, b]: [number, number]) => a + rng() * (b - a);
 
-/** Build floor, gaps and ghosts until `to`. Each chunk: a stretch of floor, maybe a ghost on
- * it, then maybe a gap. The first screen is always clear. */
+/** Build floor, pits, traps, raised roads and ghosts until `to`. Each chunk: a stretch of
+ * floor, maybe a ghost on it, then maybe a pit, a trap or a raised road. The first screen
+ * is always clear. */
 function build(state: RunnerState, to: number, settings: Settings): RunnerState {
   const tune = TUNING[settings.difficulty];
   let x = state.builtTo;
   let id = state.nextId;
   const gaps = [...state.gaps];
+  const ledges = [...state.ledges];
   const enemies = [...state.enemies];
   while (x < to) {
     const floor = 520 + settings.rng() * 520;
@@ -118,13 +167,23 @@ function build(state: RunnerState, to: number, settings: Settings): RunnerState 
       id += 1;
     }
     x += floor;
-    if (x > VIEW_W && settings.rng() < tune.gapChance) {
+    if (x <= VIEW_W) continue;
+    const roll = settings.rng();
+    if (roll < tune.pitChance) {
       const w = between(settings.rng, tune.gap);
-      gaps.push({ x0: x, x1: x + w });
+      gaps.push({ x0: x, x1: x + w, kind: 'pit' });
       x += w;
+    } else if (roll < tune.pitChance + tune.trapChance) {
+      const kind = TRAP_KINDS[Math.floor(settings.rng() * TRAP_KINDS.length)] ?? 'spikes';
+      gaps.push({ x0: x, x1: x + TRAP_W, kind });
+      x += TRAP_W;
+    } else if (roll < tune.pitChance + tune.trapChance + tune.ledgeChance) {
+      const len = 360 + settings.rng() * 320;
+      ledges.push({ x0: x, x1: x + len });
+      x += len;
     }
   }
-  return { ...state, builtTo: x, nextId: id, gaps, enemies };
+  return { ...state, builtTo: x, nextId: id, gaps, ledges, enemies };
 }
 
 export function createRunner(settings: Settings): RunnerState {
@@ -137,6 +196,7 @@ export function createRunner(settings: Settings): RunnerState {
     enemies: [],
     engaged: null,
     gaps: [],
+    ledges: [],
     builtTo: 0,
     nextId: 1,
     rightKeys: 0,
@@ -185,11 +245,39 @@ function engage(state: RunnerState): RunnerState {
   return near ? { ...state, engaged: near.id } : state;
 }
 
+/** Height of the road at x: LEDGE_H on a raised road, else 0. */
+export function groundAt(state: RunnerState, x: number): number {
+  return state.ledges.some((l) => x >= l.x0 && x < l.x1) ? LEDGE_H : 0;
+}
+
+/** The hero's feet, in px above the floor: the road's height, plus the arc of a jump. */
 export function heroY(state: RunnerState, t: number): number {
   const j = state.jump;
-  if (!j) return 0;
+  if (!j) return groundAt(state, state.heroX);
   const p = Math.min(1, (t - j.start) / j.ms);
-  return 4 * p * (1 - p);
+  return j.y0 + (j.y1 - j.y0) * p + JUMP_PX * 4 * p * (1 - p);
+}
+
+interface JumpSpot {
+  at: number;
+  to: number;
+  y0: number;
+  y1: number;
+}
+
+/** Where jumps start: before each pit and trap, and at both ends of each raised road. */
+function jumpSpots(state: RunnerState): JumpSpot[] {
+  const spots: JumpSpot[] = state.gaps.map((g) => ({
+    at: g.x0 - FOOT,
+    to: g.x1 + FOOT,
+    y0: 0,
+    y1: 0,
+  }));
+  for (const l of state.ledges) {
+    spots.push({ at: l.x0 - FOOT, to: l.x0 + FOOT * 2, y0: 0, y1: LEDGE_H });
+    spots.push({ at: l.x1 - FOOT, to: l.x1 + FOOT * 2, y0: LEDGE_H, y1: 0 });
+  }
+  return spots;
 }
 
 export type Pose = 'stand' | 'walk' | 'run' | 'jump' | 'attack';
@@ -217,13 +305,16 @@ export function advance(state: RunnerState, t: number, settings: Settings): Runn
       (e) => e.beatenAt === null && e.x >= heroX && e.x - STOP_DIST < next,
     );
     if (enemy) next = Math.max(heroX, enemy.x - STOP_DIST);
-    const gap = state.gaps.find((g) => g.x0 - FOOT >= heroX && g.x0 - FOOT < next);
-    if (gap && v > 0) {
-      const fromX = gap.x0 - FOOT;
-      const toX = gap.x1 + FOOT;
-      const ms = Math.min(900, Math.max(350, ((toX - fromX) / Math.max(v, MIN_JUMP_SPEED)) * 1000));
-      jump = { start: t, fromX, toX, ms };
-      next = fromX;
+    const spot = jumpSpots(state)
+      .filter((j) => j.at >= heroX && j.at < next)
+      .sort((a, b) => a.at - b.at)[0];
+    if (spot && v > 0) {
+      const ms = Math.min(
+        900,
+        Math.max(350, ((spot.to - spot.at) / Math.max(v, MIN_JUMP_SPEED)) * 1000),
+      );
+      jump = { start: t, fromX: spot.at, toX: spot.to, y0: spot.y0, y1: spot.y1, ms };
+      next = spot.at;
     }
     heroX = next;
   }
@@ -237,6 +328,7 @@ export function advance(state: RunnerState, t: number, settings: Settings): Runn
     keyTimes,
     lastT: t,
     gaps: state.gaps.filter((g) => g.x1 > behind),
+    ledges: state.ledges.filter((l) => l.x1 > behind),
     enemies: state.enemies.filter((e) => e.x > behind),
   };
   if (moved.builtTo < heroX + BUILD_AHEAD) moved = build(moved, heroX + BUILD_AHEAD, settings);

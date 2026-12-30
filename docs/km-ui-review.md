@@ -6,7 +6,7 @@ Khmer labels are written by Claude. **approved** = checked by the owner (snapsho
 `src/i18n/km.json` directly, then run the script again; after a review, run
 `npm run i18n:review -- --approve`. Keep `{placeholders}` unchanged.
 
-Drafts: 37 of 420.
+Drafts: 49 of 432.
 
 | Key | English | Khmer draft | Status |
 |---|---|---|---|
@@ -414,7 +414,7 @@ Drafts: 37 of 420.
 | `nav.superZero` | SuperZero | SuperZero | **draft** |
 | `game.superZero.name` | SuperZero | SuperZero | **draft** |
 | `game.superZero.desc` | Run through the dungeon and beat ghosts with words. | រត់កាត់គុកក្រោមដី ហើយឈ្នះខ្មោចដោយពាក្យ។ | **draft** |
-| `game.superZero.howTo` | Type the words to run through the dungeon. The faster you type, the faster you run, and gaps are jumped for you. A ghost blocks the road: type its word to beat it. Play for 10, 20 or 30 minutes and see how far you get. | វាយពាក្យ ដើម្បីរត់កាត់គុកក្រោមដី។ វាយកាន់តែលឿន រត់កាន់តែលឿន ហើយការលោតឆ្លងរណ្ដៅ ធ្វើដោយខ្លួនឯង។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យរបស់វា ដើម្បីឈ្នះវា។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នកទៅបានឆ្ងាយប៉ុណ្ណា។ | **draft** |
+| `game.superZero.howTo` | Type the words to run through the dungeon. The faster you type, the faster you run. Pits, traps and steps are jumped for you. End every word with Space. A ghost blocks the road: type its word to beat it. Play for 10, 20 or 30 minutes and see how far you get. | វាយពាក្យដើម្បីរត់កាត់គុកក្រោមដី។ វាយលឿន រត់លឿន។ រណ្ដៅ អន្ទាក់ និងជណ្ដើរ វីរបុរសលោតដោយខ្លួនឯង។ ចុច Space នៅចុងពាក្យនីមួយៗ។ ខ្មោចបិទផ្លូវ៖ វាយពាក្យរបស់វាដើម្បីយកឈ្នះ។ លេង ១០ ២០ ឬ ៣០ នាទី ហើយមើលថាអ្នករត់បានឆ្ងាយប៉ុណ្ណា។ | **draft** |
 | `game.superZero.beatGhost` | Beat the ghost | ឈ្នះខ្មោច | **draft** |
 | `game.superZero.typeWord` | Type: {word} | វាយ៖ {word} | **draft** |
 | `game.superZero.metres` | metres | ម៉ែត្រ | **draft** |
@@ -423,10 +423,22 @@ Drafts: 37 of 420.
 | `game.superZero.ghosts` | Ghosts beaten | ខ្មោចដែលបានឈ្នះ | **draft** |
 | `game.superZero.words` | Words | ពាក្យ | **draft** |
 | `game.superZero.errors` | Errors | កំហុស | **draft** |
-| `game.superZero.level` | Level | កម្រិត | **draft** |
+| `game.superZero.level` | Difficulty | កម្រិតលំបាក | **draft** |
 | `game.superZero.easy` | Easy | ងាយ | **draft** |
 | `game.superZero.normal` | Normal | មធ្យម | **draft** |
 | `game.superZero.hard` | Hard | ពិបាក | **draft** |
 | `game.superZero.length` | Length | រយៈពេល | **draft** |
 | `game.superZero.minutes` | {n} min | {n} នាទី | **draft** |
 | `game.frame.minSec` | {m}:{s} | {m}:{s} | **draft** |
+| `game.superZero.pickHero` | Pick your hero | ជ្រើសវីរបុរសរបស់អ្នក | **draft** |
+| `game.superZero.soon` | Coming soon | ឆាប់ៗនេះ | **draft** |
+| `game.superZero.levels` | Levels | កម្រិត | **draft** |
+| `game.superZero.levelN` | Level {n}, locked | កម្រិត {n} ចាក់សោ | **draft** |
+| `game.superZero.bossLevel` | Level {n}, boss fight, locked | កម្រិត {n} ប្រយុទ្ធជាមួយមេបិសាច ចាក់សោ | **draft** |
+| `game.superZero.levelsSoon` | Levels open soon. Every fifth level has a boss to beat. The endless run is ready now. | កម្រិតនឹងបើកឆាប់ៗ។ រៀងរាល់កម្រិតទីប្រាំមានមេបិសាចត្រូវយកឈ្នះ។ ការរត់គ្មានទីបញ្ចប់អាចលេងបានឥឡូវនេះ។ | **draft** |
+| `game.superZero.endless` | Endless run | រត់គ្មានទីបញ្ចប់ | **draft** |
+| `game.superZero.hero.reaper` | Reaper | អ្នកច្រូតព្រលឹង | **draft** |
+| `game.superZero.hero.archer` | Archer | អ្នកបាញ់ធ្នូ | **draft** |
+| `game.superZero.hero.assassin` | Assassin | អ្នកលបសម្លាប់ | **draft** |
+| `game.superZero.hero.mage` | Mage | គ្រូមន្ត | **draft** |
+| `game.superZero.hero.tank` | Knight | អ្នកចម្បាំង | **draft** |

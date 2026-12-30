@@ -19,14 +19,73 @@ import cage from './art/tiles/cage.png';
 import lantern from './art/tiles/lantern.png';
 import chandelier from './art/tiles/chandelier.png';
 import chain from './art/tiles/chain.png';
+import spikes from './art/traps/spikes_big.png';
+import spikesLow from './art/traps/spikes_mid.png';
+import saw from './art/traps/saw.png';
+import fire from './art/traps/fire.png';
+import acid from './art/traps/acid.png';
+import beartrap from './art/traps/beartrap.png';
+import archerWalk from './art/archer/walk_sheet.png';
+import archerRun from './art/archer/run_sheet.png';
+import archerJump from './art/archer/jump_sheet.png';
+import archerAttack from './art/archer/attack_sheet.png';
+import portraitArcher from './art/portraits/archer.webp';
+import portraitAssassin from './art/portraits/assassin.webp';
+import portraitMage from './art/portraits/mage.webp';
+import portraitReaper from './art/portraits/reaper.webp';
+import portraitTank from './art/portraits/tank.webp';
 
-export const HERO = {
+export type HeroId = 'reaper' | 'archer' | 'assassin' | 'mage' | 'tank';
+
+export interface HeroSheets {
+  walk: string;
+  run: string;
+  jump: string;
+  attack: string;
+  combo: string;
+}
+
+export const REAPER: HeroSheets = {
   walk: reaperWalk,
   run: reaperRun,
   jump: reaperJump,
   attack: reaperAttack,
   combo: reaperCombo,
+};
+
+/** Heroes in the picker. Only heroes with frames can play; the rest wait for theirs. */
+export const HEROES: readonly { id: HeroId; portrait: string; sheets: HeroSheets | null }[] = [
+  {
+    id: 'reaper',
+    portrait: portraitReaper,
+    sheets: REAPER,
+  },
+  {
+    id: 'archer',
+    portrait: portraitArcher,
+    // No combo frames yet: the archer's attack plays instead.
+    sheets: {
+      walk: archerWalk,
+      run: archerRun,
+      jump: archerJump,
+      attack: archerAttack,
+      combo: archerAttack,
+    },
+  },
+  { id: 'assassin', portrait: portraitAssassin, sheets: null },
+  { id: 'mage', portrait: portraitMage, sheets: null },
+  { id: 'tank', portrait: portraitTank, sheets: null },
+];
+
+/** Traps on the road and the spikes at the bottom of pits: [image, width, height]. */
+export const TRAPS = {
+  spikes: { src: spikes, w: 114, h: 100 },
+  saw: { src: saw, w: 134, h: 60 },
+  fire: { src: fire, w: 98, h: 134 },
+  acid: { src: acid, w: 85, h: 74 },
+  beartrap: { src: beartrap, w: 88, h: 77 },
 } as const;
+export const PIT_SPIKES = { src: spikesLow, w: 114, h: 76 };
 
 export const ENEMY = { ghost } as const;
 

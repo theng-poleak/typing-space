@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { DECOR, ENEMY, FLOOR, HERO, WALLS, WALL_SIZE } from './art';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { DECOR, ENEMY, FLOOR, PIT_SPIKES, TRAPS, WALLS, WALL_SIZE, type HeroSheets } from './art';
 import { Sprite } from './Sprite';
 import {
   HERO_SCREEN_X,
+  LEDGE_H,
   VIEW_W,
   codePoints,
   heroY,
@@ -22,7 +23,6 @@ const WALL_PARALLAX = 0.6;
 const HERO_SIZE = 150;
 /** Frames have about 7% empty space under the feet. */
 const HERO_PAD = 0.07;
-const JUMP_HEIGHT = 110;
 const GHOST_H = 130;
 const BEATEN_FADE_MS = 500;
 const COMBO_EVERY = 5;
@@ -82,52 +82,106 @@ function BackWall({ camX }: { camX: number }) {
   return <>{pieces}</>;
 }
 
-/** The floor between gaps: an end piece at each edge and middle pieces between. */
-function Floor({ state, camX }: { state: RunnerState; camX: number }) {
+/** A stretch of road from a to b with its top at `top`: middle pieces lined up with the
+ * world (so they do not slide), and an end piece at each edge that is in view. */
+function RoadRun({ a, b, top, camX }: { a: number; b: number; top: number; camX: number }) {
   const s = FLOOR_SCALE;
   const h = FLOOR.mid.h * s;
   const view0 = camX - 200;
   const view1 = camX + VIEW_W + 200;
-  // Floor segments are the spaces between gaps.
-  const segments: { a: number; b: number }[] = [];
-  let a = -1e6;
-  for (const g of [...state.gaps].sort((p, q) => p.x0 - q.x0)) {
-    segments.push({ a, b: g.x0 });
-    a = g.x1;
-  }
-  segments.push({ a, b: 1e9 });
-  const out = [];
-  for (const seg of segments) {
-    if (seg.b < view0 || seg.a > view1) continue;
-    const from = Math.max(seg.a, view0);
-    const to = Math.min(seg.b, view1);
-    const midW = FLOOR.mid.w * s;
-    // Pieces overlap: each covers the dark wedge on the right edge of the one before.
-    const step = FLOOR.mid.step * s;
-    // Middle pieces line up with the world, so they do not slide when the view moves.
-    const k0 = Math.floor(from / step);
-    out.push(
+  if (b < view0 || a > view1) return null;
+  const from = Math.max(a, view0);
+  const to = Math.min(b, view1);
+  const midW = FLOOR.mid.w * s;
+  // Pieces overlap: each covers the dark wedge on the right edge of the one before.
+  const step = FLOOR.mid.step * s;
+  const k0 = Math.floor(from / step);
+  const lw = FLOOR.left.w * s;
+  const rw = FLOOR.right.w * s;
+  return (
+    <>
       <div
-        key={`s${String(seg.a)}`}
         className="absolute overflow-hidden"
-        style={{ left: from - camX, top: FLOOR_TOP, width: to - from, height: h }}
+        style={{ left: from - camX, top, width: to - from, height: h }}
       >
         {Array.from({ length: Math.ceil((to - from) / step) + 2 }, (_, i) =>
           img(FLOOR.mid.src, midW, h, (k0 + i) * step - from, 0, `m${String(k0 + i)}`),
         )}
-      </div>,
-    );
-    // End pieces sit just inside the floor's edges, over the middle pieces.
-    if (seg.a > view0) {
-      const w = FLOOR.left.w * s;
-      out.push(img(FLOOR.left.src, w, h, seg.a - camX, FLOOR_TOP, `l${String(seg.a)}`));
-    }
-    if (seg.b < view1) {
-      const w = FLOOR.right.w * s;
-      out.push(img(FLOOR.right.src, w, h, seg.b - camX - w, FLOOR_TOP, `r${String(seg.b)}`));
-    }
+      </div>
+      {a > view0 ? img(FLOOR.left.src, lw, h, a - camX, top, `l${String(a)}`) : null}
+      {b < view1 ? img(FLOOR.right.src, rw, h, b - camX - rw, top, `r${String(b)}`) : null}
+    </>
+  );
+}
+
+/** The floor: road between the pits, then the raised roads on top. */
+function Floor({ state, camX }: { state: RunnerState; camX: number }) {
+  const pits = state.gaps.filter((g) => g.kind === 'pit').sort((p, q) => p.x0 - q.x0);
+  const segments: { a: number; b: number }[] = [];
+  let a = -1e6;
+  for (const g of pits) {
+    segments.push({ a, b: g.x0 });
+    a = g.x1;
   }
-  return <>{out}</>;
+  segments.push({ a, b: 1e9 });
+  return (
+    <>
+      {segments.map((seg) => (
+        <RoadRun key={`s${String(seg.a)}`} a={seg.a} b={seg.b} top={FLOOR_TOP} camX={camX} />
+      ))}
+      {state.ledges.map((l) => (
+        <RoadRun key={`L${String(l.x0)}`} a={l.x0} b={l.x1} top={FLOOR_TOP - LEDGE_H} camX={camX} />
+      ))}
+    </>
+  );
+}
+
+/** Inside a pit: the dungeon wall going down, and spikes at the bottom. */
+function Pits({ state, camX }: { state: RunnerState; camX: number }) {
+  const ww = WALL_SIZE.w * 0.6;
+  const wh = WALL_SIZE.h * 0.6;
+  const sw = PIT_SPIKES.w * 0.7;
+  const sh = PIT_SPIKES.h * 0.7;
+  return (
+    <>
+      {state.gaps.map((g) => {
+        if (g.kind !== 'pit' || g.x1 < camX || g.x0 > camX + VIEW_W) return null;
+        const w = g.x1 - g.x0;
+        const h = VIEW_H - FLOOR_TOP;
+        return (
+          <div
+            key={`p${String(g.x0)}`}
+            className="absolute overflow-hidden"
+            style={{ left: g.x0 - camX, top: FLOOR_TOP + 8, width: w, height: h }}
+          >
+            {Array.from({ length: Math.ceil(w / ww) + 1 }, (_, i) =>
+              img(WALLS[0], ww, wh, i * ww - 20, -30, `pw${String(i)}`),
+            )}
+            {Array.from({ length: Math.ceil(w / (sw * 0.8)) + 1 }, (_, i) =>
+              img(PIT_SPIKES.src, sw, sh, i * sw * 0.8 - 10, h - sh, `ps${String(i)}`),
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+/** Traps standing on the road, each centred on its stretch. */
+function Traps({ state, camX }: { state: RunnerState; camX: number }) {
+  return (
+    <>
+      {state.gaps.map((g) => {
+        if (g.kind === 'pit' || g.x1 < camX - 100 || g.x0 > camX + VIEW_W + 100) return null;
+        const art = TRAPS[g.kind];
+        const k = 0.85;
+        const w = art.w * k;
+        const h = art.h * k;
+        const x = (g.x0 + g.x1) / 2 - w / 2 - camX;
+        return img(art.src, w, h, x, FEET_Y + 14 - h, `t${String(g.x0)}`);
+      })}
+    </>
+  );
 }
 
 function Ghosts({ state, camX, t }: { state: RunnerState; camX: number; t: number }) {
@@ -166,21 +220,21 @@ function Ghosts({ state, camX, t }: { state: RunnerState; camX: number; t: numbe
   );
 }
 
-function Hero({ state, t }: { state: RunnerState; t: number }) {
+function Hero({ state, t, sheets }: { state: RunnerState; t: number; sheets: HeroSheets }) {
   const pose = poseAt(state, t);
   const speed = speedAt(state, t);
   const jump = state.jump;
   const combo = state.beaten > 0 && state.beaten % COMBO_EVERY === 0;
   const sheet =
     pose === 'jump'
-      ? HERO.jump
+      ? sheets.jump
       : pose === 'attack'
         ? combo
-          ? HERO.combo
-          : HERO.attack
+          ? sheets.combo
+          : sheets.attack
         : pose === 'run'
-          ? HERO.run
-          : HERO.walk;
+          ? sheets.run
+          : sheets.walk;
   // Faster typing: faster steps. A jump plays its 4 frames over the jump's time.
   const fps =
     pose === 'stand'
@@ -191,7 +245,7 @@ function Hero({ state, t }: { state: RunnerState; t: number }) {
           ? 11
           : Math.max(5, Math.min(14, speed / 18));
   const playKey = pose === 'jump' ? jump?.start : pose === 'attack' ? (state.attackAt ?? 0) : pose;
-  const y = FEET_Y - HERO_SIZE * (1 - HERO_PAD) - heroY(state, t) * JUMP_HEIGHT;
+  const y = FEET_Y - HERO_SIZE * (1 - HERO_PAD) - heroY(state, t);
   return (
     <div className="absolute" style={{ left: HERO_SCREEN_X - HERO_SIZE / 2, top: y }}>
       <Sprite
@@ -210,14 +264,23 @@ function Hero({ state, t }: { state: RunnerState; t: number }) {
 export function Scene({
   state,
   t,
+  hero,
   children,
 }: {
   state: RunnerState;
   t: number;
+  hero: HeroSheets;
   /** Shown over the top of the stage (the scores), at normal size. */
   children?: ReactNode;
 }) {
   const { ref, scale } = useStageScale();
+  // Load every pose before it is needed, so the hero never blinks out when the pose changes.
+  useEffect(() => {
+    for (const src of [hero.walk, hero.run, hero.jump, hero.attack, hero.combo]) {
+      const pic = new Image();
+      pic.src = src;
+    }
+  }, [hero]);
   const camX = state.heroX - HERO_SCREEN_X;
   return (
     <div
@@ -232,9 +295,11 @@ export function Scene({
         style={{ width: VIEW_W, height: VIEW_H, transform: `scale(${String(scale)})` }}
       >
         <BackWall camX={camX} />
+        <Pits state={state} camX={camX} />
         <Floor state={state} camX={camX} />
+        <Traps state={state} camX={camX} />
         <Ghosts state={state} camX={camX} t={t} />
-        <Hero state={state} t={t} />
+        <Hero state={state} t={t} sheets={hero} />
       </div>
       {children ? (
         <div className="absolute inset-x-0 top-2 flex justify-center px-2">{children}</div>
